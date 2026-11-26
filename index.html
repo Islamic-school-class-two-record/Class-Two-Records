@@ -387,6 +387,18 @@ button.ad-box:hover{border-color:var(--accent);transform:translateY(-2px)}
 .tc-go{margin-top:auto;font-weight:700;color:var(--accent);font-size:13px}
 .hsearch-x{display:none}
 @media(max-width:899px){.hk b{font-size:21px}.pbig{font-size:38px}}
+/* ---------- v4 ---------- */
+.tpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.tpcard{border-radius:22px;padding:14px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:var(--shadow)}
+.tpcard.p1{background:linear-gradient(160deg,rgba(245,158,11,.22),var(--card) 62%);border-color:rgba(245,158,11,.5)}
+.tpcard.p2{background:linear-gradient(160deg,rgba(148,163,184,.28),var(--card) 62%);border-color:rgba(148,163,184,.55)}
+.tpcard.p3{background:linear-gradient(160deg,rgba(234,120,60,.2),var(--card) 62%);border-color:rgba(234,138,70,.5)}
+.tp-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}.tp-h b{display:block;font-size:16px}.tp-h small{color:var(--mut);font-size:12.5px}
+.sbox{display:flex;align-items:center;gap:10px;background:var(--input);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:12px;color:var(--mut)}
+.sbox input{border:0!important;background:transparent!important;box-shadow:none!important;flex:1;padding:11px 0}
+.mk-head{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:15px}
+#bDone .absb{display:none}
+.at-row .nm small{display:block}
 @page{margin:8mm}
 @media print{
  .side,.head,.bnav,.chips,.spanel,.noprint,.scrim,.foot,.csec,.tabs,#toast,.orbs{display:none!important}
@@ -415,7 +427,7 @@ button.ad-box:hover{border-color:var(--accent);transform:translateY(-2px)}
 <button class="savepill" id="savepill" onclick="savePage()" hidden=""><span class="sdot"></span> Unsaved changes · Save</button>
 <div id="toast" class=""></div>
 
-<script id="embedded" type="application/json">{"sample":false,"updatedAt":1795701071641,"settings":{"school":"Your School Name","cls":"Two","section":"A","teacher":"Teacher Name","startMonth":"2026-04","pass":40,"theme":"auto","subjects":[{"name":"Urdu","max":20},{"name":"English","max":20},{"name":"Mathematics","max":20},{"name":"Islamiyat","max":20},{"name":"Science","max":20},{"name":"Social Studies","max":20}],"grades":[{"min":80,"g":"A+","r":"Excellent"},{"min":70,"g":"A","r":"Very Good"},{"min":60,"g":"B","r":"Good"},{"min":50,"g":"C","r":"Satisfactory"},{"min":40,"g":"D","r":"Needs Improvement"},{"min":0,"g":"F","r":"Fail"}]},"students":[{"id":"50111wo","roll":1,"name":"محمد وقاص","father":"محمد انور","gender":"boy"},{"id":"gup50b3","roll":2,"name":"محمد ارسلان","father":"محمد رمضان","gender":"boy"},{"id":"twkyd1j","roll":3,"name":"رونق علی","father":"محمد سلیم","gender":"boy"},{"id":"7ao6aqy","roll":4,"name":"وارث علی","father":"بشیر احمد","gender":"boy"},{"id":"s7kewco","roll":5,"name":"دعا فاطمہ","father":"محمد یونس","gender":"girl"},{"id":"ujr2p93","roll":6,"name":"صنم بی بی","father":"لیاقت علی","gender":"girl"},{"id":"oax2317","roll":7,"name":"حیا زہرا","father":"جمشید اقبال","gender":"girl"},{"id":"mwwpuiq","roll":8,"name":"حسن علی","father":"فیاض حسین","gender":"boy"},{"id":"zv3diuz","roll":9,"name":"عالیہ زینب","father":"فدا حسین","gender":"girl"},{"id":"2rgvfx1","roll":10,"name":"نازیہ سلیم","father":"سلیم اختر","gender":"girl"},{"id":"fl50e6q","roll":11,"name":"مہرین بی بی","father":"غلام رسول","gender":"girl"},{"id":"8qee0hk","roll":12,"name":"ثنا بی بی","father":"غلام رسول","gender":"girl"},{"id":"i7bh3ej","roll":13,"name":"مدثرہ بی بی","father":"غلام حسین","gender":"girl"},{"id":"zs8p3gv","roll":14,"name":"محمد قاسم","father":"دُر محمد","gender":"boy"},{"id":"i0pkc40","roll":15,"name":"محمد احسن","father":"محمد ایوب","gender":"boy"},{"id":"bf6h6bp","roll":16,"name":"اُسوہ حنیف","father":"محمد حنیف ساغر","gender":"girl"},{"id":"b4tgk68","roll":17,"name":"محمد مبین","father":"محمد بخش","gender":"boy"},{"id":"eksxlbd","roll":18,"name":"منزہ ریاض","father":"محمد ریاض","gender":"girl"},{"id":"z1i6vag","roll":19,"name":"تہذیب بی بی","father":"منور حسین","gender":"girl"},{"id":"59lnbxl","roll":20,"name":"زینب بی بی","father":"نصیر احمد","gender":"girl"},{"id":"dlolsk9","roll":21,"name":"محمد مبشر","father":"نذیر احمد","gender":"boy"},{"id":"jt1x9gg","roll":22,"name":"مہوش رحمٰن","father":"عبدالرحمن","gender":"girl"},{"id":"3f5njz3","roll":23,"name":"زینت بی بی","father":"نذر حسین","gender":"girl"},{"id":"fq1qvy8","roll":24,"name":"طیبہ بلال","father":"محمد بلال","gender":"girl"},{"id":"jxrpcj6","roll":25,"name":"عبد الہادی","father":"محمد سلیم","gender":"boy"},{"id":"ib6e55i","roll":26,"name":"باسط علی","father":"نصیر احمد","gender":"boy"},{"id":"5e23bcn","roll":27,"name":"نوکر عباس","father":"مجاہد حسین","gender":"boy"},{"id":"nwer6ko","roll":28,"name":"شیراز رضا","father":"ظفر اقبال","gender":"boy"},{"id":"95mz3dc","roll":29,"name":"لاریب اعجاز","father":"اعجاز حُسین","gender":"girl"},{"id":"3vqpfr1","roll":30,"name":"محمد حفیظ","father":"عبد الحمید","gender":"boy"},{"id":"4eb9izu","roll":31,"name":"قیان عباس","father":"محمد رمضان","gender":"boy"},{"id":"ngo44pp","roll":32,"name":"امیر حمزہ","father":"محمد نواز","gender":"boy"},{"id":"2h18qr9","roll":33,"name":"علیشہ اختر","father":"اختر عباس","gender":"girl"},{"id":"6hnug7y","roll":34,"name":"نعمان ریاض","father":"ریاض احمد","gender":"boy"},{"id":"3ocly1f","roll":35,"name":"محمد ساحل","father":"صفدر عباس","gender":"boy"}],"att":{"2026-11-26":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-25":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"A","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}}},"tests":[{"id":"gh5jswf","month":"2026-11","date":"2026-11-11","title":"Math chapter 3","subjects":[{"k":"czkv7nt","name":"Mathematics","max":60}],"marks":{"50111wo":{"czkv7nt":45},"gup50b3":{"czkv7nt":53},"twkyd1j":{"czkv7nt":60},"7ao6aqy":{"czkv7nt":56},"s7kewco":{"czkv7nt":52},"ujr2p93":{"czkv7nt":52},"oax2317":{"czkv7nt":59},"mwwpuiq":{"czkv7nt":40},"fl50e6q":{"czkv7nt":57},"8qee0hk":{"czkv7nt":58},"i7bh3ej":{"czkv7nt":54},"zs8p3gv":{"czkv7nt":60},"i0pkc40":{"czkv7nt":50},"bf6h6bp":{"czkv7nt":59},"b4tgk68":{"czkv7nt":59},"eksxlbd":{"czkv7nt":60},"dlolsk9":{"czkv7nt":43},"jt1x9gg":{"czkv7nt":32},"3f5njz3":{"czkv7nt":56},"fq1qvy8":{"czkv7nt":51},"jxrpcj6":{"czkv7nt":48},"ib6e55i":{"czkv7nt":57},"5e23bcn":{"czkv7nt":45},"nwer6ko":{"czkv7nt":45},"95mz3dc":{"czkv7nt":60},"3vqpfr1":{"czkv7nt":51},"4eb9izu":{"czkv7nt":45},"2h18qr9":{"czkv7nt":54},"6hnug7y":{"czkv7nt":53},"3ocly1f":{"czkv7nt":51}}},{"id":"ffdob7i","month":"2026-11","date":"2026-11-21","title":"English chapter one","subjects":[{"k":"tiz93im","name":"English","max":54}],"marks":{"50111wo":{"tiz93im":40},"gup50b3":{"tiz93im":21},"7ao6aqy":{"tiz93im":54},"s7kewco":{"tiz93im":32},"ujr2p93":{"tiz93im":38},"oax2317":{"tiz93im":47},"mwwpuiq":{"tiz93im":30},"fl50e6q":{"tiz93im":53},"8qee0hk":{"tiz93im":54},"zs8p3gv":{},"i0pkc40":{"tiz93im":35},"bf6h6bp":{"tiz93im":53},"eksxlbd":{"tiz93im":53},"59lnbxl":{"tiz93im":47},"dlolsk9":{"tiz93im":54},"3f5njz3":{"tiz93im":54},"ib6e55i":{"tiz93im":54},"nwer6ko":{"tiz93im":50},"95mz3dc":{"tiz93im":54},"3vqpfr1":{"tiz93im":30},"4eb9izu":{"tiz93im":32},"2h18qr9":{"tiz93im":47},"6hnug7y":{"tiz93im":27},"3ocly1f":{"tiz93im":50}}}],"viewer":{"hideClass":false,"exportedAt":"2026-11-26"}}</script>
+<script id="embedded" type="application/json">{"sample":false,"updatedAt":1795727052186,"settings":{"school":"Your School Name","cls":"Two","section":"A","teacher":"Teacher Name","startMonth":"2026-04","pass":40,"theme":"auto","subjects":[{"name":"Urdu","max":20},{"name":"English","max":20},{"name":"Mathematics","max":20},{"name":"Islamiyat","max":20},{"name":"Science","max":20},{"name":"Social Studies","max":20}],"grades":[{"min":80,"g":"A+","r":"Excellent"},{"min":70,"g":"A","r":"Very Good"},{"min":60,"g":"B","r":"Good"},{"min":50,"g":"C","r":"Satisfactory"},{"min":40,"g":"D","r":"Needs Improvement"},{"min":0,"g":"F","r":"Fail"}]},"students":[{"id":"50111wo","roll":1,"name":"محمد وقاص","father":"محمد انور","gender":"boy","phone":"03457113799"},{"id":"gup50b3","roll":2,"name":"محمد ارسلان","father":"محمد رمضان","gender":"boy","phone":"03487008639"},{"id":"twkyd1j","roll":3,"name":"رونق علی","father":"محمد سلیم","gender":"boy","phone":"03460713382"},{"id":"7ao6aqy","roll":4,"name":"وارث علی","father":"بشیر احمد","gender":"boy","phone":"03337733472"},{"id":"s7kewco","roll":5,"name":"دعا فاطمہ","father":"محمد یونس","gender":"girl","phone":"03486986726"},{"id":"ujr2p93","roll":6,"name":"صنم بی بی","father":"لیاقت علی","gender":"girl"},{"id":"oax2317","roll":7,"name":"حیا زہرا","father":"جمشید اقبال","gender":"girl","phone":"03121606477"},{"id":"mwwpuiq","roll":8,"name":"حسن علی","father":"فیاض حسین","gender":"boy","phone":"03401681898"},{"id":"zv3diuz","roll":9,"name":"عالیہ زینب","father":"فدا حسین","gender":"girl"},{"id":"2rgvfx1","roll":10,"name":"نازیہ سلیم","father":"سلیم اختر","gender":"girl","phone":"03421728215"},{"id":"fl50e6q","roll":11,"name":"مہرین بی بی","father":"غلام رسول","gender":"girl","phone":"03486704428"},{"id":"8qee0hk","roll":12,"name":"ثنا بی بی","father":"غلام رسول","gender":"girl","phone":"03486704428"},{"id":"i7bh3ej","roll":13,"name":"مدثرہ بی بی","father":"غلام حسین","gender":"girl","phone":"03318637502"},{"id":"zs8p3gv","roll":14,"name":"محمد قاسم","father":"دُر محمد","gender":"boy","phone":"03410489063"},{"id":"i0pkc40","roll":15,"name":"محمد احسن","father":"محمد ایوب","gender":"boy"},{"id":"bf6h6bp","roll":16,"name":"اُسوہ حنیف","father":"محمد حنیف ساغر","gender":"girl"},{"id":"b4tgk68","roll":17,"name":"محمد مبین","father":"محمد بخش","gender":"boy"},{"id":"eksxlbd","roll":18,"name":"منزہ ریاض","father":"محمد ریاض","gender":"girl"},{"id":"z1i6vag","roll":19,"name":"تہذیب بی بی","father":"منور حسین","gender":"girl"},{"id":"59lnbxl","roll":20,"name":"زینب بی بی","father":"نصیر احمد","gender":"girl","phone":"03339399095"},{"id":"dlolsk9","roll":21,"name":"محمد مبشر","father":"نذیر احمد","gender":"boy","phone":"03448506149"},{"id":"jt1x9gg","roll":22,"name":"مہوش رحمٰن","father":"عبدالرحمن","gender":"girl","phone":"03338596947"},{"id":"3f5njz3","roll":23,"name":"زینت بی بی","father":"نذر حسین","gender":"girl","phone":"03461687248"},{"id":"fq1qvy8","roll":24,"name":"طیبہ بلال","father":"محمد بلال","gender":"girl","phone":"03326769218"},{"id":"jxrpcj6","roll":25,"name":"عبد الہادی","father":"محمد سلیم","gender":"boy","phone":"03441753875"},{"id":"ib6e55i","roll":26,"name":"باسط علی","father":"نصیر احمد","gender":"boy","phone":"03346935502"},{"id":"5e23bcn","roll":27,"name":"نوکر عباس","father":"مجاہد حسین","gender":"boy","phone":"03326751745"},{"id":"nwer6ko","roll":28,"name":"شیراز رضا","father":"ظفر اقبال","gender":"boy","phone":"03446443436"},{"id":"95mz3dc","roll":29,"name":"لاریب اعجاز","father":"اعجاز حُسین","gender":"girl","phone":"03442745105"},{"id":"3vqpfr1","roll":30,"name":"محمد حفیظ","father":"عبد الحمید","gender":"boy","phone":"03466587313"},{"id":"4eb9izu","roll":31,"name":"قیان عباس","father":"محمد رمضان","gender":"boy","phone":"03452548030"},{"id":"ngo44pp","roll":32,"name":"امیر حمزہ","father":"محمد نواز","gender":"boy","phone":"03467327649"},{"id":"2h18qr9","roll":33,"name":"علیشہ اختر","father":"اختر عباس","gender":"girl"},{"id":"6hnug7y","roll":34,"name":"نعمان ریاض","father":"ریاض احمد","gender":"boy"},{"id":"3ocly1f","roll":35,"name":"محمد ساحل","father":"صفدر عباس","gender":"boy"}],"att":{"2026-11-26":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-25":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"A","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}}},"tests":[{"id":"gh5jswf","month":"2026-11","date":"2026-11-11","title":"Math chapter 3","subjects":[{"k":"czkv7nt","name":"Mathematics","max":60}],"marks":{"50111wo":{"czkv7nt":45},"gup50b3":{"czkv7nt":53},"twkyd1j":{"czkv7nt":60},"7ao6aqy":{"czkv7nt":56},"s7kewco":{"czkv7nt":52},"ujr2p93":{"czkv7nt":52},"oax2317":{"czkv7nt":59},"mwwpuiq":{"czkv7nt":40},"fl50e6q":{"czkv7nt":57},"8qee0hk":{"czkv7nt":58},"i7bh3ej":{"czkv7nt":54},"zs8p3gv":{"czkv7nt":60},"i0pkc40":{"czkv7nt":50},"bf6h6bp":{"czkv7nt":59},"b4tgk68":{"czkv7nt":59},"eksxlbd":{"czkv7nt":60},"dlolsk9":{"czkv7nt":43},"jt1x9gg":{"czkv7nt":32},"3f5njz3":{"czkv7nt":56},"fq1qvy8":{"czkv7nt":51},"jxrpcj6":{"czkv7nt":48},"ib6e55i":{"czkv7nt":57},"5e23bcn":{"czkv7nt":45},"nwer6ko":{"czkv7nt":45},"95mz3dc":{"czkv7nt":60},"3vqpfr1":{"czkv7nt":51},"4eb9izu":{"czkv7nt":45},"2h18qr9":{"czkv7nt":54},"6hnug7y":{"czkv7nt":53},"3ocly1f":{"czkv7nt":51}}},{"id":"ffdob7i","month":"2026-11","date":"2026-11-21","title":"English chapter one","subjects":[{"k":"tiz93im","name":"English","max":54}],"marks":{"50111wo":{"tiz93im":40},"gup50b3":{"tiz93im":21},"7ao6aqy":{"tiz93im":54},"s7kewco":{"tiz93im":32},"ujr2p93":{"tiz93im":38},"oax2317":{"tiz93im":47},"mwwpuiq":{"tiz93im":30},"fl50e6q":{"tiz93im":53},"8qee0hk":{"tiz93im":54},"zs8p3gv":{},"i0pkc40":{"tiz93im":35},"bf6h6bp":{"tiz93im":53},"eksxlbd":{"tiz93im":53},"59lnbxl":{"tiz93im":47},"dlolsk9":{"tiz93im":54},"3f5njz3":{"tiz93im":54},"ib6e55i":{"tiz93im":54},"nwer6ko":{"tiz93im":50},"95mz3dc":{"tiz93im":54},"3vqpfr1":{"tiz93im":30},"4eb9izu":{"tiz93im":32},"2h18qr9":{"tiz93im":47},"6hnug7y":{"tiz93im":27},"3ocly1f":{"tiz93im":50}}}],"viewer":{"hideClass":false,"exportedAt":"2026-11-27"}}</script>
 <script>
 "use strict";
 const KEY='classTwoMarksRegister.v1',TKEY='classTwoTheme';
@@ -626,7 +638,7 @@ function doBack(){
 function goBack(){if(histOK&&navHist.length)history.back();else doBack()}
 window.addEventListener('popstate',()=>{if(navHist.length)doBack()});
 const PAGENAV='<div class="pagenav noprint"><button class="btn sm" onclick="goBack()">← Back</button><button class="btn sm" onclick="go(\'dash\')">⌂ Home</button></div>';
-function go(name){if(!(view.name===name&&(name!=='dash'||!selStudent)))pushNav();view={name};drawer(false);if(name==='dash')selStudent=null;render();window.scrollTo(0,0)}
+function go(name){Object.keys(SQ).forEach(k=>delete SQ[k]);if(!(view.name===name&&(name!=='dash'||!selStudent)))pushNav();view={name};drawer(false);if(name==='dash')selStudent=null;render();window.scrollTo(0,0)}
 function setMonth(k){selMonth=k;render()}
 function setTab(t){tab=t;render()}
 function pick(id){pushNav();selStudent=id;tab='results';render();window.scrollTo(0,0)}
@@ -637,8 +649,8 @@ window.matchMedia('(max-width:899px)').addEventListener&&window.matchMedia('(max
 
 function navItems(){
   const L=(RO&&hc())?[]:[['leader','trophy','Leaderboard']];
-  return RO?[['dash','home','Dashboard'],['attendance','cal','Attendance'],['monthly','chart','Test Reports'],...L]
-    :[['dash','home','Dashboard'],['addstudent','userplus','Add Student'],['marks','edit','Enter Marks'],['attendance','cal','Attendance'],['monthly','chart','Test Reports'],...L,['records','db','Manage Records'],['settings','gear','Settings']];
+  return RO?[['dash','home','Dashboard'],['students','users','Students'],['attendance','cal','Attendance'],['monthly','chart','Test Reports'],...L]
+    :[['dash','home','Dashboard'],['addstudent','userplus','Add Student'],['students','users','Students'],['marks','edit','Enter Marks'],['attendance','cal','Attendance'],['monthly','chart','Test Reports'],...L,['records','db','Manage Records'],['settings','gear','Settings']];
 }
 function chrome(){
   const s=S(),dark=effTheme()==='dark';
@@ -664,9 +676,10 @@ function render(){
   if(!chipKeys().includes(selMonth))selMonth=defMonth();
   document.title=(RO?'Results – ':'')+(S().school||'')+' · Class '+S().cls;
   chrome();
-  const f={dash:vDash,addstudent:vAddStudent,marks:vMarks,monthly:vMonthly,records:vRecords,settings:vSettings,leader:vLeader,attendance:vAttendance,tests:vTests,test:vTestDetail}[view.name]||vDash;
+  const f={dash:vDash,addstudent:vAddStudent,marks:vMarks,monthly:vMonthly,records:vRecords,settings:vSettings,leader:vLeader,attendance:vAttendance,tests:vTests,test:vTestDetail,students:vStudents}[view.name]||vDash;
   $('main').innerHTML=(view.name!=='dash'?PAGENAV:'')+(!RO&&data.sample&&view.name!=='settings'?`<div class="note"><span><b>Sample data is showing</b> so you can see how it works.</span><button class="btn sm" onclick="startFresh()">Clear sample &amp; start fresh</button></div>`:'')+f();
   if(view.name==='leader')drawLB();
+  applySearches();
   if(goTest){const e=$('tb_'+goTest);goTest=null;if(e&&e.nextElementSibling){e.nextElementSibling.open=true;setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'start'}),80)}}
   const a=document.querySelector('.cm.on');if(a){const c=a.parentElement;c.scrollLeft=a.offsetLeft-c.offsetLeft-c.clientWidth/2+a.clientWidth/2}
 }
@@ -740,17 +753,16 @@ function vDash(){
   if(!t)return `<div class="empty" style="margin-bottom:18px">No test results yet.${RO?'':`<br><br><button class="btn pri" onclick="go('marks')">+ Enter marks</button>`}</div>`+(H?'':attHomeCard());
   const I=testInfo(t),tmax=t.subjects.reduce((a,x)=>a+x.max,0);
   const hk=(k,v,l)=>`<button class="hk" onclick="homeStat('${k}')"><b>${v}</b><span>${l}</span></button>`;
-  let h=`<section class="hero"><div><span class="eyebrow">${ic('clock',14)} Latest test</span><h2>${esc(t.title)}</h2>
+  let h=homeSearch()+`<section class="hero"><div><span class="eyebrow">${ic('clock',14)} Latest test</span><h2>${esc(t.title)}</h2>
     <p>${esc(t.date?sdate(t.date):mlabel(t.month))} · ${t.subjects.map(x=>esc(x.name)).join(', ')} · out of ${tmax}</p>
     <div class="hero-btns"><button class="hbtn w" onclick="openTestDetail('${t.id}')">${ic('chart',18)} Open test report →</button></div></div>
     <div class="hero-kpis">${H?`<div class="hk"><b>${I.part.length}</b><span>Appeared</span></div><div class="hk"><b>${I.rows.length}</b><span>Class strength</span></div>`
      :hk('part',`${I.part.length}/${I.rows.length}`,'Participants')+hk('pass',`${I.pass.length}/${I.part.length}`,'Passed')+hk('high',mkLabel(I.hi),'Highest')+hk('low',mkLabel(I.lo),'Lowest')}</div></section>`;
   if(!H){
     const keys=[...new Set(I.part.map(I.K))].sort((a,b)=>b-a).slice(0,3);
-    h+=`<div class="hgrid2">`+attHomeCard()+`<div class="card pad"><div class="ch-t"><i class="am">${ic('trophy',18)}</i>Latest Test Toppers</div>`+
-     (keys.length?keys.map((k,i)=>{const m=I.part.filter(r=>I.K(r)===k);
-       return `<div class="tgrp"><span class="medal m${i+1} sm">${i+1}</span><b>${['1st','2nd','3rd'][i]} position</b><span class="mut">· ${mkLabel(m)} · ${fp(k)}</span></div>`+
-        m.map(r=>`<div class="trow r${i+1}" onclick="openStudent('${r.s.id}')">${avatar(r.s,38)}<div class="nm">${esc(r.s.name)}<small>Roll ${esc(r.s.roll)}</small></div>${pill(r.c.pct,fp(r.c.pct))}</div>`).join('')}).join(''):`<div class="mut">No marks yet.</div>`)+`</div></div>`;
+    h+=attHomeCard()+`<div class="h3s">Latest Test Toppers · ${esc(t.title)}</div>`+(keys.length?`<div class="tpgrid">`+keys.map((k,i)=>{const m=I.part.filter(r=>I.K(r)===k);
+      return `<div class="tpcard p${i+1}"><div class="tp-h"><span class="medal m${i+1}">${i+1}</span><div><b>${['1st','2nd','3rd'][i]} position</b><small>${mkLabel(m)} · ${fp(k)}</small></div></div>`+
+       m.map(r=>`<div class="trow" onclick="openStudent('${r.s.id}')">${avatar(r.s,38)}<div class="nm">${esc(r.s.name)}<small>Roll ${esc(r.s.roll)}</small></div>${pill(r.c.pct,fp(r.c.pct))}</div>`).join('')+`</div>`}).join('')+`</div>`:`<div class="mut">No marks yet.</div>`);
   }
   return h;
 }
@@ -762,7 +774,7 @@ function vDetail(sid,showBack){
   let h=showBack?`<div class="bar noprint"><button class="btn" onclick="goBack()">← Back</button><button class="btn" onclick="go('dash')">⌂ Home</button><span class="sp"></span><button class="btn" onclick="window.print()">${ic('print',16)} Print</button></div>`:'';
   h+=`<div class="only-print"><b>${esc(S().school)}</b> · Class ${esc(S().cls)} ${esc(S().section)} · Teacher: ${esc(S().teacher)}</div>
    <div class="card prof"><div class="pavw" style="border-color:var(--${tone(ov[sid])<=1?'t0f':'accent'})">${avatar(s,72)}</div>
-    <div><h2>${esc(s.name)}</h2><div class="mut" style="font-size:15px">Class: ${esc(S().cls)}<i>|</i>Roll No: ${esc(s.roll)}${H||rk[sid]==null?'':'<i>|</i>Rank '+rk[sid]+'/'+data.students.length}</div>${s.father?`<div class="mut">Father: ${esc(s.father)}</div>`:''}</div>
+    <div><h2>${esc(s.name)}</h2><div class="mut" style="font-size:15px">Class: ${esc(S().cls)}<i>|</i>Roll No: ${esc(s.roll)}${H||rk[sid]==null?'':'<i>|</i>Rank '+rk[sid]+'/'+data.students.length}</div>${s.father?`<div class="mut">Father: ${esc(s.father)}</div>`:''}${s.phone?`<div class="ph" style="margin-top:6px"><span class="mut">Parent: ${esc(s.phone)}</span><a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',15)} Call</a></div>`:''}</div>
     <div class="proft"><div class="tile ${tc(pp)}"><span>Previous Exam<br>Result</span><b>${fp(pp)}</b></div>
     <div class="tile ${tc(mp)}"><span>${key==='prev'?'Previous Exam':'This Month Percentage'}<br><small>(${esc(mlabel(key))})</small></span><b>${tone(mp)>=0&&tone(mp)<=1?TROPHY(30):''}${fp(mp)}</b></div></div></div>`;
   h+=`<div class="tabs noprint">${[['results','Test Results','star'],['monthly','Monthly Summary','chart'],['prev','Previous Records','clock']].map(([t,l,i])=>`<button class="${tab===t?'on':''}" onclick="setTab('${t}')">${ic(i,18)} ${l}</button>`).join('')}<button onclick="openAtt('${sid}')">${ic('cal',18)} Attendance</button>
@@ -899,8 +911,8 @@ function vTestDetail(){
   return `<div class="bar"><h2>${esc(t.title)}</h2><span class="sp"></span>${act}<button class="btn noprint" onclick="window.print()">${ic('print',16)} Print</button></div>
    <p class="mut" style="margin:-6px 2px 14px">${esc(sdate(t.date))}${t.date?' · ':''}${t.subjects.map(x=>esc(x.name)+' ('+x.max+')').join(', ')}</p>
    ${H?'':`<div class="stats"><div class="stat"><b>${I.rows.length}</b><span>Students in class</span></div><div class="stat"><b>${I.part.length}</b><span>Participants</span></div><div class="stat"><b>${I.pass.length}</b><span>Passed</span></div><div class="stat"><b>${I.fail.length}</b><span>Failed</span></div></div>`}
-   <div class="card"><div class="tw"><table><thead><tr><th>Roll</th><th class="l">Student</th>${t.subjects.map(s=>`<th>${esc(s.name)}<br><small>out of ${s.max}</small></th>`).join('')}<th>Total</th><th>%</th><th>Remarks</th>${H?'':'<th>Rank</th>'}</tr></thead><tbody>`+
-    st.map(s=>{const c=calc(t,s.id),m=t.marks[s.id]||{};return `<tr><td>${esc(s.roll)}</td><td class="l"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a></td>`+
+   ${sbox('td','#tdb tr','Search student…')}<div class="card"><div class="tw"><table><thead><tr><th>Roll</th><th class="l">Student</th>${t.subjects.map(s=>`<th>${esc(s.name)}<br><small>out of ${s.max}</small></th>`).join('')}<th>Total</th><th>%</th><th>Remarks</th>${H?'':'<th>Rank</th>'}</tr></thead><tbody id="tdb">`+
+    st.map(s=>{const c=calc(t,s.id),m=t.marks[s.id]||{};return `<tr data-q="${stuQ(s)}"><td>${esc(s.roll)}</td><td class="l"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a></td>`+
       t.subjects.map(x=>{const v=num(m[x.k]);return `<td class="${v!==null&&v/x.max*100<S().pass?'bad':''}">${v===null?'<span class="mut">A</span>':fn(v)}</td>`}).join('')+
       `<td>${c.max?fn(c.got)+' / '+c.max:'–'}</td><td class="${isBad(c.pct)?'bad':''}">${fp(c.pct)}</td><td>${c.max?pill(c.pct,esc(remarkOf(c.pct))):'–'}</td>${H?'':`<td>${tr[s.id]??'–'}</td>`}</tr>`}).join('')+
     `</tbody>${H?'':`<tfoot><tr><td></td><td class="l">Class average</td>${t.subjects.map(()=>'<td></td>').join('')}<td></td><td>${fp(classPct([t]))}</td><td></td><td></td></tr></tfoot>`}</table></div></div>
@@ -956,10 +968,10 @@ let D=null;
 function openTest(key,id){
   if(RO)return;
   const old=id&&data.tests.find(x=>x.id===id);
-  if(old){D={id:old.id,month:old.month,title:old.title,date:old.date,marks:JSON.parse(JSON.stringify(old.marks)),subs:old.subjects.map(s=>({k:s.k,name:s.name,max:s.max,on:true}))}}
+  if(old){D={id:old.id,month:old.month,title:old.title,date:old.date,marks:JSON.parse(JSON.stringify(old.marks)),abs:Object.assign({},old.abs||{}),subs:old.subjects.map(s=>({k:s.k,name:s.name,max:s.max,on:true}))}}
   else{
     const d=today().slice(0,7)===key?today():(key==='prev'?'':key+'-01');
-    D={id:uid(),month:key,title:key==='prev'?'Previous Exam':'Routine Test',date:d,marks:{},subs:S().subjects.map(s=>({k:uid(),name:s.name,max:s.max,on:true}))};
+    D={id:uid(),month:key,title:key==='prev'?'Previous Exam':'Routine Test',date:d,marks:{},abs:{},subs:S().subjects.map(s=>({k:uid(),name:s.name,max:s.max,on:true}))};
   }
   drawModal();
 }
@@ -972,8 +984,10 @@ function drawModal(){
    <div class="grid2"><label class="f">Test name<input id="dTitle" value="${esc(D.title)}"></label>${dateF}</div>
    <p style="margin:14px 0 6px"><b>Subjects in this test</b> <span class="mut">– tick the ones tested, set the marks each is out of</span></p>
    <div id="subs"></div><button class="btn sm" onclick="addSub()">+ Add another subject</button>
-   <p style="margin:16px 0 6px"><b>Enter marks</b> <span class="mut">– leave blank if absent</span></p>
-   <div class="card tw" id="grid"></div>
+   <p style="margin:16px 0 6px"><b>Enter marks</b> <span class="mut">– type marks and press Enter. Finished students move to the Done list; use “Absent” if a student didn't take the test.</span></p>
+   <div id="grid">${sbox('mk','#bRem tr,#bDone tr','Search student to enter marks…')}
+    <div class="mk-head"><b>Remaining</b><span class="pill t3" id="cRem">0</span></div><div class="card tw"><table><thead id="hRem"></thead><tbody id="bRem"></tbody></table><div class="mut" id="remEmpty" style="padding:14px;text-align:center">All students are done ✓</div></div>
+    <div class="mk-head"><b>Done</b><span class="pill t0" id="cDone">0</span></div><div class="card tw"><table><thead id="hDone"></thead><tbody id="bDone"></tbody></table><div class="mut" id="doneEmpty" style="padding:14px;text-align:center">No student done yet</div></div></div>
    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn grn" onclick="saveTest()">Save test</button></div>
   </div></div>`;
   drawSubs();drawGrid();
@@ -985,14 +999,29 @@ function drawSubs(){
 }
 function addSub(){D.subs.push({k:uid(),name:'New subject',max:20,on:true});drawSubs();drawGrid()}
 function hdr(){document.querySelectorAll('[data-h]').forEach(e=>{const s=D.subs.find(x=>x.k===e.dataset.h);if(s)e.firstChild.textContent=s.name})}
+function gridHead(){const on=D.subs.filter(s=>s.on);return `<tr><th class="l stk">Student</th>${on.map(s=>`<th data-h="${s.k}">${esc(s.name)}</th>`).join('')}<th>Total</th><th>%</th><th></th></tr>`}
+function isDone(sid){if(D.abs[sid])return true;const on=D.subs.filter(s=>s.on);if(!on.length)return false;const m=D.marks[sid]||{};return on.every(x=>m[x.k]!=null&&m[x.k]!=='')}
+function rowHtml(s,o){
+  const on=D.subs.filter(x=>x.on),q=stuQ(s);
+  const nm=`<td class="l stk"><b>${esc(s.roll)}.</b> ${esc(s.name)}</td>`;
+  if(D.abs[s.id])return `<tr id="r_${s.id}" data-q="${q}" data-o="${o}">${nm}<td colspan="${on.length+2}"><span class="pill t5">Absent from test</span></td><td><button class="btn sm" onclick="undoAbs('${s.id}')">Undo</button></td></tr>`;
+  return `<tr id="r_${s.id}" data-q="${q}" data-o="${o}">${nm}`+on.map(x=>{const v=(D.marks[s.id]||{})[x.k];
+    return `<td><input type="number" inputmode="decimal" step="any" min="0" data-s="${s.id}" data-k="${x.k}" value="${v==null?'':v}" oninput="setMark(this)" onchange="chk('${s.id}')" onkeydown="enterNext(event,this)"></td>`}).join('')+
+   `<td id="t_${s.id}"></td><td id="p_${s.id}"></td><td><button class="btn sm red absb" onclick="markAbs('${s.id}')">Absent</button></td></tr>`;
+}
 function drawGrid(){
-  const on=D.subs.filter(s=>s.on),st=studs();
+  const st=studs();
   if(!st.length){$('grid').innerHTML='<div class="empty">Add students first.</div>';return}
-  $('grid').innerHTML=`<table><thead><tr><th class="l stk" style="background:var(--head)">Student</th>${on.map(s=>`<th data-h="${s.k}">${esc(s.name)}</th>`).join('')}<th>Total</th><th>%</th></tr></thead><tbody>`+
-   st.map(s=>`<tr><td class="l stk"><b>${esc(s.roll)}.</b> ${esc(s.name)}</td>`+on.map(x=>{const v=(D.marks[s.id]||{})[x.k];
-     return `<td><input type="number" inputmode="decimal" step="any" min="0" data-s="${s.id}" data-k="${x.k}" value="${v==null?'':v}" oninput="setMark(this)" onkeydown="enterNext(event,this)"></td>`}).join('')+
-   `<td id="t_${s.id}"></td><td id="p_${s.id}"></td></tr>`).join('')+`</tbody></table>`;
-  liveAll();
+  const rem=st.filter(s=>!isDone(s.id)),done=st.filter(s=>isDone(s.id)),idx={};st.forEach((s,i)=>idx[s.id]=i);
+  $('hRem').innerHTML=$('hDone').innerHTML=gridHead();
+  $('bRem').innerHTML=rem.map(s=>rowHtml(s,idx[s.id])).join('');
+  $('bDone').innerHTML=done.slice().reverse().map(s=>rowHtml(s,idx[s.id])).join('');
+  liveAll();counts();applySearches();
+}
+function counts(){
+  const r=$('bRem').children.length,d=$('bDone').children.length;
+  $('cRem').textContent=r;$('cDone').textContent=d;
+  $('remEmpty').style.display=r?'none':'';$('doneEmpty').style.display=d?'none':'';
 }
 function setMark(el){
   const sid=el.dataset.s,k=el.dataset.k;(D.marks[sid]=D.marks[sid]||{});
@@ -1005,10 +1034,19 @@ function live(sid){
   a.textContent=c.max?fn(c.got)+' / '+c.max:'–';b.textContent=fp(c.pct);b.style.color=isBad(c.pct)?'var(--red)':'';
 }
 function liveAll(){studs().forEach(s=>live(s.id));
-  document.querySelectorAll('#grid input[data-k]').forEach(el=>{const mx=D.subs.find(s=>s.k===el.dataset.k).max;el.classList.toggle('err',el.value!==''&&(Number(el.value)>mx||Number(el.value)<0))})}
+  document.querySelectorAll('#modal input[data-k]').forEach(el=>{const mx=D.subs.find(s=>s.k===el.dataset.k).max;el.classList.toggle('err',el.value!==''&&(Number(el.value)>mx||Number(el.value)<0))})}
+function chk(sid){
+  const tr=$('r_'+sid);if(!tr)return;const done=isDone(sid),inDone=tr.parentNode.id==='bDone';
+  if(done&&!inDone){$('bDone').insertBefore(tr,$('bDone').firstChild);toast('✓ '+(studs().find(s=>s.id===sid)||{}).name+' – done')}
+  else if(!done&&inDone){const o=+tr.dataset.o,b=$('bRem');let ref=null;for(const r of b.children){if(+r.dataset.o>o){ref=r;break}}b.insertBefore(tr,ref)}
+  counts();
+}
+function markAbs(sid){D.abs[sid]=true;delete D.marks[sid];drawGrid()}
+function undoAbs(sid){delete D.abs[sid];drawGrid()}
 function enterNext(e,el){
   if(e.key!=='Enter')return;e.preventDefault();
-  const col=[...document.querySelectorAll(`#grid input[data-k="${el.dataset.k}"]`)];const n=col[col.indexOf(el)+1];if(n){n.focus();n.select()}
+  const body=el.closest('tbody'),all=[...body.querySelectorAll('input[data-k]')],n=all[all.indexOf(el)+1];
+  if(n){n.focus();n.select()}else el.blur();
 }
 function closeModal(){$('modal').innerHTML='';D=null}
 function saveTest(){
@@ -1020,7 +1058,8 @@ function saveTest(){
   for(const s of studs())for(const x of on){const v=num((D.marks[s.id]||{})[x.k]);if(v!==null&&(v<0||v>x.max)){alert(`${s.name}: ${x.name} marks must be between 0 and ${x.max}.`);return}}
   const marks={};
   Object.keys(D.marks).forEach(sid=>{marks[sid]={};on.forEach(x=>{const v=num(D.marks[sid][x.k]);if(v!==null)marks[sid][x.k]=v})});
-  const t={id:D.id,month:D.month,date:D.date,title:D.title,subjects:on.map(s=>({k:s.k,name:s.name.trim(),max:s.max})),marks};
+  const abs={};Object.keys(D.abs||{}).forEach(id=>{if(D.abs[id]&&!(marks[id]&&Object.keys(marks[id]).length))abs[id]=true});
+  const t={id:D.id,month:D.month,date:D.date,title:D.title,subjects:on.map(s=>({k:s.k,name:s.name.trim(),max:s.max})),marks,abs};
   const i=data.tests.findIndex(x=>x.id===t.id);if(i>=0)data.tests[i]=t;else data.tests.push(t);
   persist();closeModal();render();toast('Test saved');
 }
@@ -1053,11 +1092,11 @@ function bulkAdd(){
 function editStu(id,f,v){const s=data.students.find(x=>x.id===id);s[f]=f==='roll'?(num(v)??v):v.trim();persist();render()}
 function delStu(id){const s=data.students.find(x=>x.id===id);
   if(!confirm('Remove '+s.name+'? Their marks in all tests will also be removed.'))return;
-  data.students=data.students.filter(x=>x.id!==id);data.tests.forEach(t=>delete t.marks[id]);Object.values(data.att).forEach(r=>{if(r.s)delete r.s[id]});if(selStudent===id)selStudent=null;persist();render()}
+  data.students=data.students.filter(x=>x.id!==id);data.tests.forEach(t=>{delete t.marks[id];if(t.abs)delete t.abs[id]});Object.values(data.att).forEach(r=>{if(r.s)delete r.s[id]});if(selStudent===id)selStudent=null;persist();render()}
 function vRecords(){
   const st=studs(),pv=testsOf('prev');
   return `<div class="bar"><h2>Manage Records</h2></div>`+
-   box('Students',st.length+' students','',st.length?st.map(s=>`<div class="srow" style="padding:10px 14px"><input value="${esc(s.roll)}" aria-label="Roll" onchange="editStu('${s.id}','roll',this.value)">
+   box('Students',st.length+' students','',st.length?sbox('rec','.srow','Search student…')+st.map(s=>`<div class="srow" data-q="${stuQ(s)}" style="padding:10px 14px"><input value="${esc(s.roll)}" aria-label="Roll" onchange="editStu('${s.id}','roll',this.value)">
     <input value="${esc(s.name)}" aria-label="Name" onchange="editStu('${s.id}','name',this.value)"><input value="${esc(s.father)}" placeholder="Father's name" onchange="editStu('${s.id}','father',this.value)"><input type="tel" value="${esc(s.phone||'')}" placeholder="Parent phone" onchange="editStu('${s.id}','phone',this.value)">
     <select onchange="editStu('${s.id}','gender',this.value)"><option value="girl" ${s.gender==='girl'?'selected':''}>Girl</option><option value="boy" ${s.gender==='boy'?'selected':''}>Boy</option><option value="" ${!s.gender?'selected':''}>Initial</option></select>
     <span><button class="btn sm" onclick="openStudent('${s.id}')">Report</button> <button class="btn sm red" onclick="delStu('${s.id}')">Remove</button></span></div>`).join(''):`<div class="empty" style="margin:12px">No students yet.</div>`)+
@@ -1110,7 +1149,6 @@ async function exportViewer(mode){
   v.tests.forEach(t=>{const m={};ids.forEach(id=>{if(t.marks[id])m[id]=t.marks[id]});t.marks=m});
   v.tests=v.tests.filter(t=>Object.values(t.marks).some(m=>Object.keys(m).length));
   Object.values(v.att||{}).forEach(r=>{const m={};ids.forEach(id=>{if(r.s&&r.s[id])m[id]=r.s[id]});r.s=m});
-  v.students.forEach(x=>{delete x.phone});
   v.viewer={hideClass:!(whole&&$('xRank').checked),exportedAt:today()};
   v.updatedAt=Date.now();
   const name='Class-Two-Results-'+(some&&ids.length===1?(data.students.find(s=>s.id===ids[0]).name.replace(/\s+/g,'-')+'-'):'')+today()+'.html';
@@ -1139,6 +1177,29 @@ function vSettings(){
     <input type="text" placeholder="Remark" value="${esc(g.r||DEFREM[Math.min(5,i)])}" onchange="S().grades[${i}].r=this.value.trim();persist()"></div>`).join(''),true,true);
 }
 function setS(k,v,t){S()[k]=t==='number'?(num(v)??S()[k]):v;persist();render()}
+
+/* ---------- search helpers ---------- */
+const SQ={};
+const stuQ=s=>esc(([s.name,s.father,s.roll,s.phone].join(' ')).toLowerCase());
+function flt(inp){const q=inp.value.trim().toLowerCase();document.querySelectorAll(inp.dataset.sel).forEach(el=>{el.style.display=(!q||(el.dataset.q||'').includes(q))?'':'none'})}
+function applySearches(){document.querySelectorAll('input[data-sel]').forEach(flt)}
+const sbox=(id,sel,ph)=>`<div class="sbox">${ic('search',18)}<input type="search" id="sq_${id}" data-sel="${sel}" value="${esc(SQ[id]||'')}" placeholder="${ph}" oninput="SQ['${id}']=this.value;flt(this)" autocomplete="off"></div>`;
+function hsearchHtml(){
+  const q=sq.trim().toLowerCase();if(!q)return '';const t=lastTest();
+  const list=studs().filter(s=>stuQ(s).includes(esc(q))).slice(0,8);
+  if(!list.length)return `<div class="mut" style="padding:10px 4px">No student found.</div>`;
+  return `<div class="sgrid" style="margin-top:12px">`+list.map(s=>{const p=t?calc(t,s.id).pct:null;return `<button class="scard" onclick="pick('${s.id}')">${avatar(s,42)}<div class="nm">${esc(s.name)}<small>Roll ${esc(s.roll)}</small></div>${pill(p,fp(p))}</button>`}).join('')+`</div>`;
+}
+function onHq(v){sq=v;$('hres').innerHTML=hsearchHtml()}
+const homeSearch=()=>`<div class="card pad hs"><div class="hsearch" style="margin:0">${ic('search',20)}<input id="sqi" type="search" placeholder="Search student…" value="${esc(sq)}" oninput="onHq(this.value)" autocomplete="off"></div><div id="hres">${hsearchHtml()}</div></div>`;
+/* ---------- students & parent phone numbers ---------- */
+function vStudents(){
+  const st=studs();
+  let h=`<div class="bar"><h2>${ic('users',26)} Students</h2><span class="mut">${st.length} students</span></div>`;
+  if(!st.length)return h+`<div class="empty">No students yet.</div>`;
+  return h+sbox('stu','.at-row.sr','Search by name, roll or phone…')+`<div class="card at-list">`+st.map(s=>
+   `<div class="at-row sr" data-q="${stuQ(s)}">${avatar(s,40)}<div class="nm"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a><small>Roll ${esc(s.roll)}${s.father?' · '+esc(s.father):''}</small><small>${s.phone?'📞 '+esc(s.phone):'No phone number saved'}</small></div>${s.phone?`<a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',15)} Call</a>`:''}${RO?'':`<button class="btn sm" onclick="editPhone('${s.id}')">${s.phone?'Edit':'+ Phone'}</button>`}</div>`).join('')+`</div>`;
+}
 
 /* ================= ATTENDANCE: daily register + weekly / monthly / overall reports ================= */
 let at={tab:'mark',date:today(),per:'month',wk:today(),mo:today().slice(0,7),who:'class',sort:'roll'};
@@ -1172,10 +1233,10 @@ function vAttMark(){
    ${RO?'':`<div class="at-sum"><button class="btn sm pri" onclick="attAll('P')">✓ All present</button><button class="btn sm" onclick="attHol()">${hol?'Remove holiday':'Mark holiday'}</button>${r?`<button class="btn sm red" onclick="attClear()">Clear day</button>`:''}<span class="sp"></span>${marked?`<button class="btn sm grn" onclick="attExport('img')">${ic('share',15)} Share picture</button><button class="btn sm" onclick="attExport('pdf')">PDF</button>`:''}</div>`}</div>`;
   if(!st.length)return h+`<div class="empty">Add students first.<br><br><button class="btn pri" onclick="go('addstudent')">+ Add students</button></div>`;
   if(hol)return h+`<div class="empty">Marked as a holiday – this day is not counted in attendance.</div>`;
-  return h+`<div class="card at-list">`+st.map(s=>{const c=attC(d,s.id)||'';
-    const ph=(c==='A'&&!RO)?`<div class="ph">${s.phone?`<a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',15)} Call ${esc(s.phone)}</a><a class="lk" onclick="editPhone('${s.id}')">edit</a>`:`<a class="lk" onclick="editPhone('${s.id}')">+ Add parent phone</a>`}</div>`:'';
+  return h+sbox('att','.at-row','Search student…')+`<div class="card at-list">`+st.map(s=>{const c=attC(d,s.id)||'';
+    const ph=(c==='A')?`<div class="ph">${s.phone?`<a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',15)} Call ${esc(s.phone)}</a>${RO?'':`<a class="lk" onclick="editPhone('${s.id}')">edit</a>`}`:(RO?'':`<a class="lk" onclick="editPhone('${s.id}')">+ Add parent phone</a>`)}</div>`:'';
     const ctl=RO?(c?`<span class="pill ${c==='P'?'t0':c==='A'?'t5':'t3'}">${ATC[c]}</span>`:'<span class="mut">–</span>'):`<div class="tg">${['P','A','L'].map(k=>`<button class="${c===k?'on '+k:''}" onclick="attMark('${s.id}','${k}')" aria-label="${ATC[k]}">${k}</button>`).join('')}</div>`;
-    return `<div class="at-row ${c==='A'?'abs':''}">${avatar(s,38)}<div class="nm">${esc(s.name)}<small>Roll ${esc(s.roll)}</small>${ph}</div>${ctl}</div>`}).join('')+
+    return `<div class="at-row ${c==='A'?'abs':''}" data-q="${stuQ(s)}">${avatar(s,38)}<div class="nm">${esc(s.name)}<small>Roll ${esc(s.roll)}</small>${ph}</div>${ctl}</div>`}).join('')+
    `</div>${RO?'':`<p class="mut" style="text-align:center">P = Present · A = Absent · L = Leave · arrived late? just tap P again · saved automatically</p>`}`;
 }
 function vAttendance(){
