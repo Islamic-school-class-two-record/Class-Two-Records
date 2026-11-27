@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#eef1ff">
-<title>Class Two Results</title>
+<title>Class Two Marks Register</title>
 <style>
 :root{
  --bg:#eef1ff;--card:rgba(255,255,255,.60);--solid:#f6f7ff;--sheet:rgba(255,255,255,.93);
@@ -302,7 +303,7 @@ td input{text-align:center;min-width:62px;padding:8px 6px}
 .at-list{overflow:hidden}
 .at-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line)}
 .at-row:last-child{border-bottom:0}
-.at-row .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.at-row .nm{flex:1;min-width:0;font-weight:700;overflow:visible;white-space:nowrap}
 .at-row .nm small{display:block;font-weight:400;color:var(--mut);font-size:12px}
 .tg{display:flex;gap:6px}
 .tg button{width:46px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--soft);color:var(--mut);font-weight:800;cursor:pointer;transition:.15s}
@@ -378,6 +379,7 @@ button.ad-box:hover{border-color:var(--accent);transform:translateY(-2px)}
 .rcard:hover{transform:translateY(-3px);border-color:var(--accent)}
 .rcard .ri{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff;margin-bottom:8px}
 .rcard.c1 .ri{background:linear-gradient(135deg,#f59e0b,#f43f5e)}.rcard.c2 .ri{background:var(--grad)}.rcard.c3 .ri{background:linear-gradient(135deg,#10b981,#22d3ee)}.rcard.c4 .ri{background:linear-gradient(135deg,#ef4444,#f97316)}
+.rcard.c5 .ri{background:linear-gradient(135deg,#3b82f6,#06b6d4)}.rcard.c6 .ri{background:linear-gradient(135deg,#f59e0b,#eab308)}
 .rcard b{font-size:28px;font-weight:800;letter-spacing:-.02em}.rcard small{color:var(--mut);font-size:12.5px;margin-top:4px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .tcardx{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:20px;padding:14px 16px;background:var(--card);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:.18s}
@@ -399,8 +401,161 @@ button.ad-box:hover{border-color:var(--accent);transform:translateY(-2px)}
 .mk-head{display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:15px}
 #bDone .absb{display:none}
 .at-row .nm small{display:block}
+/* ---------- motion ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes drift2{to{transform:translate3d(-14%,-8%,0) scale(1.15)}}
+@keyframes flashRow{from{background:color-mix(in srgb,var(--green) 30%,transparent)}to{background:transparent}}
+@keyframes popBtn{0%{transform:scale(.78)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+main.enter>*{animation:fadeUp .55s cubic-bezier(.2,.7,.2,1) both}
+main.enter>*:nth-child(2){animation-delay:.05s}main.enter>*:nth-child(3){animation-delay:.1s}main.enter>*:nth-child(4){animation-delay:.15s}
+main.enter>*:nth-child(5){animation-delay:.2s}main.enter>*:nth-child(6){animation-delay:.25s}main.enter>*:nth-child(n+7){animation-delay:.3s}
+main.enter :is(.rcards,.tpgrid,.tgrid,.stats,.hero-kpis,.mstat,.ad-grid)>*{animation:fadeUp .55s cubic-bezier(.2,.7,.2,1) both}
+main.enter :is(.rcards,.tpgrid,.tgrid,.stats,.hero-kpis,.mstat,.ad-grid)>*:nth-child(1){animation-delay:.18s}
+main.enter :is(.rcards,.tpgrid,.tgrid,.stats,.hero-kpis,.mstat,.ad-grid)>*:nth-child(2){animation-delay:.25s}
+main.enter :is(.rcards,.tpgrid,.tgrid,.stats,.hero-kpis,.mstat,.ad-grid)>*:nth-child(3){animation-delay:.32s}
+main.enter :is(.rcards,.tpgrid,.tgrid,.stats,.hero-kpis,.mstat,.ad-grid)>*:nth-child(4){animation-delay:.39s}
+main.enter :is(.rcards,.tpgrid,.tgrid,.stats,.hero-kpis,.mstat,.ad-grid)>*:nth-child(n+5){animation-delay:.46s}
+main.enter .pbar i{transform-origin:left;animation:growX 1s cubic-bezier(.2,.7,.2,1) .25s both}
+main.enter :is(.at-list,.lst)>*{animation:fadeIn .5s ease both}
+.hero::after{animation:drift2 9s ease-in-out infinite alternate}
+.overlay{animation:fadeIn .22s ease}
+.sheet{animation:sheetUp .32s cubic-bezier(.2,.8,.2,1)}
+.lbc{animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+#toast{transform:translateX(-50%) translateY(14px)}#toast.on{transform:translateX(-50%) translateY(0)}
+.bnav button{transition:background .2s,color .2s,transform .2s}
+.btn:active,.hbtn:active,button.hk:active,.rcard:active,.tcardx:active,.scard:active,button.ad-box:active,.trow:active,.lrow:active,.si:active{transform:scale(.97)!important}
+.tg button.pop{animation:popBtn .34s cubic-bezier(.2,.8,.3,1.3)}
+tr.flash td{animation:flashRow 1.2s ease-out}
+.theming *,.theming *::before,.theming *::after{transition:background-color .35s,color .35s,border-color .35s,fill .35s,box-shadow .35s!important}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-18deg)}60%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes slideR{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes ringPulse{0%{box-shadow:0 0 0 0 rgba(99,102,241,.5)}100%{box-shadow:0 0 0 14px rgba(99,102,241,0)}}
+@keyframes shimmerBg{to{background-position:-200% 0}}
+@keyframes gradMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes zoomIn{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.hero{background-size:180% 180%;animation:gradMove 14s ease-in-out infinite}
+.hero>div:first-child::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);animation:shine 5.5s ease-in-out infinite;pointer-events:none}
+.brand svg{animation:floaty 4s ease-in-out infinite}
+.medal:not(.sm){animation:floaty 3s ease-in-out infinite}
+.savepill{animation:floaty 2.4s ease-in-out infinite}
+.cm.on{animation:ringPulse 1.4s ease-out 1}
+.bnav button.on{animation:popBtn .35s cubic-bezier(.2,.8,.3,1.3)}
+.pill{transition:transform .15s}.pill:hover{transform:scale(1.06)}
+.btn.pri:hover,.abtn:hover,.hbtn:hover{box-shadow:0 14px 28px -10px rgba(99,102,241,.9)}
+.card,.stat,.bx{transition:transform .2s,box-shadow .2s,border-color .2s}
+.stat:hover,.hk:hover{transform:translateY(-3px)}
+.tpcard{transition:transform .2s}.tpcard:hover{transform:translateY(-4px)}
+#toast{transition:.38s cubic-bezier(.2,.9,.3,1.4)}
+main.enter tbody tr,main.enter .at-row,main.enter .lrow,main.enter .trow,main.enter .scard,main.enter .si{animation:slideR .45s cubic-bezier(.2,.7,.2,1) both}
+main.enter tbody tr:nth-child(1),main.enter .at-row:nth-child(1),main.enter .lrow:nth-child(1),main.enter .trow:nth-child(1),main.enter .scard:nth-child(1),main.enter .si:nth-child(1){animation-delay:0.10s}
+main.enter tbody tr:nth-child(2),main.enter .at-row:nth-child(2),main.enter .lrow:nth-child(2),main.enter .trow:nth-child(2),main.enter .scard:nth-child(2),main.enter .si:nth-child(2){animation-delay:0.14s}
+main.enter tbody tr:nth-child(3),main.enter .at-row:nth-child(3),main.enter .lrow:nth-child(3),main.enter .trow:nth-child(3),main.enter .scard:nth-child(3),main.enter .si:nth-child(3){animation-delay:0.18s}
+main.enter tbody tr:nth-child(4),main.enter .at-row:nth-child(4),main.enter .lrow:nth-child(4),main.enter .trow:nth-child(4),main.enter .scard:nth-child(4),main.enter .si:nth-child(4){animation-delay:0.22s}
+main.enter tbody tr:nth-child(5),main.enter .at-row:nth-child(5),main.enter .lrow:nth-child(5),main.enter .trow:nth-child(5),main.enter .scard:nth-child(5),main.enter .si:nth-child(5){animation-delay:0.26s}
+main.enter tbody tr:nth-child(6),main.enter .at-row:nth-child(6),main.enter .lrow:nth-child(6),main.enter .trow:nth-child(6),main.enter .scard:nth-child(6),main.enter .si:nth-child(6){animation-delay:0.30s}
+main.enter tbody tr:nth-child(7),main.enter .at-row:nth-child(7),main.enter .lrow:nth-child(7),main.enter .trow:nth-child(7),main.enter .scard:nth-child(7),main.enter .si:nth-child(7){animation-delay:0.34s}
+main.enter tbody tr:nth-child(8),main.enter .at-row:nth-child(8),main.enter .lrow:nth-child(8),main.enter .trow:nth-child(8),main.enter .scard:nth-child(8),main.enter .si:nth-child(8){animation-delay:0.38s}
+main.enter tbody tr:nth-child(9),main.enter .at-row:nth-child(9),main.enter .lrow:nth-child(9),main.enter .trow:nth-child(9),main.enter .scard:nth-child(9),main.enter .si:nth-child(9){animation-delay:0.42s}
+main.enter tbody tr:nth-child(10),main.enter .at-row:nth-child(10),main.enter .lrow:nth-child(10),main.enter .trow:nth-child(10),main.enter .scard:nth-child(10),main.enter .si:nth-child(10){animation-delay:0.46s}
+main.enter tbody tr:nth-child(11),main.enter .at-row:nth-child(11),main.enter .lrow:nth-child(11),main.enter .trow:nth-child(11),main.enter .scard:nth-child(11),main.enter .si:nth-child(11){animation-delay:0.50s}
+main.enter tbody tr:nth-child(12),main.enter .at-row:nth-child(12),main.enter .lrow:nth-child(12),main.enter .trow:nth-child(12),main.enter .scard:nth-child(12),main.enter .si:nth-child(12){animation-delay:0.54s}
+main.enter tbody tr:nth-child(n+13){animation-delay:.6s}
+.lbc{transition:transform .3s,box-shadow .3s}.lbc:hover{transform:translateY(-6px) scale(1.012);box-shadow:0 36px 70px -26px rgba(67,56,202,.7)}
+.lbprev .lbc{animation:zoomIn .7s cubic-bezier(.2,.8,.2,1) both}.lbprev .lbc:nth-child(2){animation-delay:.18s}.lbprev .lbc:nth-child(3){animation-delay:.34s}.lbprev .lbc:nth-child(4){animation-delay:.5s}
+#lbPrev .empty{background:linear-gradient(90deg,var(--card),var(--soft),var(--card));background-size:200% 100%;animation:shimmerBg 1.4s linear infinite}
+
+
+.at-row .nm .nmt{display:block;overflow:hidden;text-overflow:ellipsis}
+.at-row .nm .rl{font-weight:500;font-size:12px;color:var(--mut);text-transform:none;letter-spacing:0}
+.at-row .nm .nmt{font-size:14px}
+.at-row .nm .rl{font-size:11px}
+.at-row .ph{display:flex;align-items:center;margin:12px 0 4px;padding:0;white-space:normal}
+.at-row .ph .cw{position:relative;display:inline-flex}
+.at-row .ph .callb{flex:none;white-space:nowrap;padding:3px 9px;font-size:10.5px;gap:4px;box-shadow:0 3px 8px -4px rgba(5,150,105,.6)}
+.at-row .ph .callb svg{width:10px;height:10px;flex:none}
+.at-row .ph .fn{background:rgba(254,240,138,.95);color:#78350f;padding:0 6px;border-radius:999px;font-weight:800;font-size:10px;display:inline-block;vertical-align:middle;white-space:nowrap}
+.at-row .ph .ntag{position:absolute;right:2px;bottom:100%;margin-bottom:1px;display:inline-flex;align-items:center;gap:3px;background:none;border:0;box-shadow:none;padding:0;z-index:2;animation:tagIn .35s ease both}
+.at-row .ph .pn{font-size:9px;font-weight:700;letter-spacing:.2px;direction:ltr;white-space:nowrap;line-height:1.2;color:var(--mut)}
+.at-row .ph .cpy{width:12px;height:12px;border-radius:0;border:0;background:none;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:none}
+.at-row .ph .cpy svg{width:11px;height:11px}
+.at-row .ph .cpy:active{transform:scale(.8);color:#059669}
+.at-row .ph .cw .ph-e{position:absolute;right:-7px;bottom:-8px;width:16px;height:16px;font-size:9px;z-index:2;box-shadow:0 2px 6px -2px rgba(15,23,42,.4)}
+@keyframes tagIn{from{opacity:0;transform:translateY(-6px) scale(.9)}to{opacity:1;transform:none}}
+.at-row .ph .ph-e{flex:none;font-size:12px;font-weight:700;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.75);border:1px solid var(--line)}
+.at-row .ph .ph-e.add{width:auto;padding:0 10px;border-radius:999px}
+.at-row .nm small.phl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;white-space:normal;margin-top:2px}
+.ftag{background:rgba(254,240,138,.95);color:#78350f;font-weight:800;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid rgba(217,119,6,.25)}
+html[data-theme=dark] .ftag{background:rgba(250,204,21,.18);color:#fde68a;border-color:rgba(250,204,21,.35)}
+.at-row.sr{gap:9px}
+.at-row.sr .callb{padding:5px 10px;font-size:12px;gap:4px}
+.at-row.sr .callb svg{width:12px;height:12px}
+.at-row.sr .btn.sm{padding:5px 10px;font-size:12px;min-height:0}
+.at-row .nm small.phl{flex-wrap:nowrap;font-size:12px;gap:5px}
+.at-row .nm small.phl .ftag{font-size:11px;padding:0 7px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.at-row .ph .cw .ph-e{right:-8px;bottom:-8px}
+.at-row.sr{align-items:center;gap:12px;padding:12px 14px}
+.at-row.sr .nm{white-space:normal;overflow:visible;line-height:1.35}
+.at-row.sr .sn{font-size:16px;font-weight:800;text-decoration:none;color:var(--ink,inherit)}
+.at-row.sr .nr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.at-row.sr .rl2{font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+.at-row.sr .fl{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:13px;font-weight:600;color:var(--ink,inherit)}
+.at-row.sr .fl .so{font-size:10px;font-weight:800;letter-spacing:.6px;color:#92400e;background:rgba(254,240,138,.95);border-radius:6px;padding:1px 6px}
+.at-row.sr .phl2{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.at-row.sr .phl2 svg{color:#059669;flex:none}
+.at-row.sr .callb{padding:7px 13px;font-size:12.5px}
+.at-row.sr .btn.sm{padding:7px 12px;font-size:12.5px}
+html[data-theme=dark] .at-row.sr .fl .so{background:rgba(250,204,21,.2);color:#fde68a}
+.at-row.sr.clk{cursor:pointer;transition:background .15s,transform .15s}.at-row.sr.clk:active{transform:scale(.99);background:var(--soft)}
+.clkr{cursor:pointer}.clkr:active td{background:var(--soft)}
+.at-row.clk{cursor:pointer}
+.at-row.sr .nr{display:block}
+.at-row.sr .nr .sn{display:inline;font-size:16px;font-weight:800;color:var(--ink,inherit)}
+.at-row.sr .nr .rl2{display:inline;margin-left:6px;white-space:nowrap}
+.at-row.sr .fl span[dir]{color:#7c3aed;font-weight:700}
+.at-row.sr .phl2{color:#047857;font-weight:700}
+.at-row.sr .phl2 svg{color:#047857}
+html[data-theme=dark] .at-row.sr .fl span[dir]{color:#c4b5fd}
+html[data-theme=dark] .at-row.sr .phl2,html[data-theme=dark] .at-row.sr .phl2 svg{color:#6ee7b7}
+@media(max-width:420px){.at-row.sr{gap:9px;padding:12px 10px}.at-row.sr .callb{padding:6px 11px;font-size:12px}.at-row.sr .callb svg{display:none}.at-row.sr .btn.sm{padding:6px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- compact colourful month chips + tidy toolbar ---------- */
+.cm{--c1:#6366f1;--c2:#8b5cf6;min-width:68px;padding:7px 12px;border-radius:14px;background:color-mix(in srgb,var(--c1) 13%,var(--card));border:1px solid color-mix(in srgb,var(--c1) 32%,transparent);box-shadow:none}
+.cm b{font-size:13.5px;line-height:1.2;color:var(--txt)}.cm span{font-size:11px;color:var(--mut)}
+.cm:hover{border-color:var(--c1)}
+.cm.on{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent;box-shadow:0 9px 18px -9px var(--c1)}
+.cm.on b,.cm.on span{color:#fff}
+.cm.dim{opacity:.62}.cm.on.dim{opacity:1}
+.cm.mc1{--c1:#6366f1;--c2:#8b5cf6}.cm.mc2{--c1:#ec4899;--c2:#f43f5e}.cm.mc3{--c1:#10b981;--c2:#14b8a6}.cm.mc4{--c1:#f59e0b;--c2:#f97316}
+.cm.mc5{--c1:#0ea5e9;--c2:#6366f1}.cm.mc6{--c1:#8b5cf6;--c2:#d946ef}.cm.mc7{--c1:#ef4444;--c2:#f97316}.cm.mc8{--c1:#14b8a6;--c2:#06b6d4}
+.cm.mc9{--c1:#3b82f6;--c2:#6366f1}.cm.mc10{--c1:#f97316;--c2:#eab308}.cm.mc11{--c1:#6366f1;--c2:#06b6d4}.cm.mc12{--c1:#ec4899;--c2:#8b5cf6}
+.cm.mcp{--c1:#64748b;--c2:#94a3b8}
+.chips{gap:8px;padding:2px 2px 12px}
+.csec{font-size:11.5px;margin-bottom:6px}
+.rtool{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.rtool .seg{flex:none}
+.racts{display:flex;gap:8px;margin-left:auto}
+.abtn{border:0;cursor:pointer;color:#fff;font:inherit;font-weight:700;font-size:13.5px;padding:10px 16px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;transition:.18s;box-shadow:0 10px 20px -11px rgba(0,0,0,.45)}
+.abtn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.abtn.a-add{background:linear-gradient(135deg,#4f46e5,#8b5cf6)}
+.abtn.a-lb{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.abtn.a-pr{background:linear-gradient(135deg,#0d9488,#22d3ee)}
+@media(max-width:899px){
+ .rtool{display:grid;grid-template-columns:1fr;gap:10px}
+ .rtool .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.rtool .seg button{padding:10px 8px}
+ .racts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin:0}
+ .abtn{padding:11px 6px;font-size:13px;border-radius:13px}
+ .cm{min-width:62px;padding:6px 10px}
+}
 @page{margin:8mm}
 @media print{
+ *,*::before,*::after{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
+ html,body,.app,.mainwrap,main{height:auto!important;min-height:0!important;overflow:visible!important;display:block!important;position:static!important}
+ .orbs,.orbs i,.hero>div:first-child::after{display:none!important}
+ .at-row,.srow,tr,.trow,.lrow{break-inside:avoid;page-break-inside:avoid}
  .side,.head,.bnav,.chips,.spanel,.noprint,.scrim,.foot,.csec,.tabs,#toast,.orbs{display:none!important}
  *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
  html[data-theme]{--txt:#000;--mut:#444;--line:#999;--card:#fff;--solid:#fff;--soft:#eee;--hover:#fff;--boxhead:#ddd;--tf:#000}
@@ -424,10 +579,10 @@ button.ad-box:hover{border-color:var(--accent);transform:translateY(-2px)}
 </div>
 <nav class="bnav" id="bnav"></nav>
 <div id="modal"></div>
-<button class="savepill" id="savepill" onclick="savePage()" hidden=""><span class="sdot"></span> Unsaved changes · Save</button>
-<div id="toast" class=""></div>
+<button class="savepill" id="savepill" hidden onclick="savePage()"><span class="sdot"></span> Unsaved changes · Save</button>
+<div id="toast"></div>
 
-<script id="embedded" type="application/json">{"sample":false,"updatedAt":1795727052186,"settings":{"school":"Your School Name","cls":"Two","section":"A","teacher":"Teacher Name","startMonth":"2026-04","pass":40,"theme":"auto","subjects":[{"name":"Urdu","max":20},{"name":"English","max":20},{"name":"Mathematics","max":20},{"name":"Islamiyat","max":20},{"name":"Science","max":20},{"name":"Social Studies","max":20}],"grades":[{"min":80,"g":"A+","r":"Excellent"},{"min":70,"g":"A","r":"Very Good"},{"min":60,"g":"B","r":"Good"},{"min":50,"g":"C","r":"Satisfactory"},{"min":40,"g":"D","r":"Needs Improvement"},{"min":0,"g":"F","r":"Fail"}]},"students":[{"id":"50111wo","roll":1,"name":"محمد وقاص","father":"محمد انور","gender":"boy","phone":"03457113799"},{"id":"gup50b3","roll":2,"name":"محمد ارسلان","father":"محمد رمضان","gender":"boy","phone":"03487008639"},{"id":"twkyd1j","roll":3,"name":"رونق علی","father":"محمد سلیم","gender":"boy","phone":"03460713382"},{"id":"7ao6aqy","roll":4,"name":"وارث علی","father":"بشیر احمد","gender":"boy","phone":"03337733472"},{"id":"s7kewco","roll":5,"name":"دعا فاطمہ","father":"محمد یونس","gender":"girl","phone":"03486986726"},{"id":"ujr2p93","roll":6,"name":"صنم بی بی","father":"لیاقت علی","gender":"girl"},{"id":"oax2317","roll":7,"name":"حیا زہرا","father":"جمشید اقبال","gender":"girl","phone":"03121606477"},{"id":"mwwpuiq","roll":8,"name":"حسن علی","father":"فیاض حسین","gender":"boy","phone":"03401681898"},{"id":"zv3diuz","roll":9,"name":"عالیہ زینب","father":"فدا حسین","gender":"girl"},{"id":"2rgvfx1","roll":10,"name":"نازیہ سلیم","father":"سلیم اختر","gender":"girl","phone":"03421728215"},{"id":"fl50e6q","roll":11,"name":"مہرین بی بی","father":"غلام رسول","gender":"girl","phone":"03486704428"},{"id":"8qee0hk","roll":12,"name":"ثنا بی بی","father":"غلام رسول","gender":"girl","phone":"03486704428"},{"id":"i7bh3ej","roll":13,"name":"مدثرہ بی بی","father":"غلام حسین","gender":"girl","phone":"03318637502"},{"id":"zs8p3gv","roll":14,"name":"محمد قاسم","father":"دُر محمد","gender":"boy","phone":"03410489063"},{"id":"i0pkc40","roll":15,"name":"محمد احسن","father":"محمد ایوب","gender":"boy"},{"id":"bf6h6bp","roll":16,"name":"اُسوہ حنیف","father":"محمد حنیف ساغر","gender":"girl"},{"id":"b4tgk68","roll":17,"name":"محمد مبین","father":"محمد بخش","gender":"boy"},{"id":"eksxlbd","roll":18,"name":"منزہ ریاض","father":"محمد ریاض","gender":"girl"},{"id":"z1i6vag","roll":19,"name":"تہذیب بی بی","father":"منور حسین","gender":"girl"},{"id":"59lnbxl","roll":20,"name":"زینب بی بی","father":"نصیر احمد","gender":"girl","phone":"03339399095"},{"id":"dlolsk9","roll":21,"name":"محمد مبشر","father":"نذیر احمد","gender":"boy","phone":"03448506149"},{"id":"jt1x9gg","roll":22,"name":"مہوش رحمٰن","father":"عبدالرحمن","gender":"girl","phone":"03338596947"},{"id":"3f5njz3","roll":23,"name":"زینت بی بی","father":"نذر حسین","gender":"girl","phone":"03461687248"},{"id":"fq1qvy8","roll":24,"name":"طیبہ بلال","father":"محمد بلال","gender":"girl","phone":"03326769218"},{"id":"jxrpcj6","roll":25,"name":"عبد الہادی","father":"محمد سلیم","gender":"boy","phone":"03441753875"},{"id":"ib6e55i","roll":26,"name":"باسط علی","father":"نصیر احمد","gender":"boy","phone":"03346935502"},{"id":"5e23bcn","roll":27,"name":"نوکر عباس","father":"مجاہد حسین","gender":"boy","phone":"03326751745"},{"id":"nwer6ko","roll":28,"name":"شیراز رضا","father":"ظفر اقبال","gender":"boy","phone":"03446443436"},{"id":"95mz3dc","roll":29,"name":"لاریب اعجاز","father":"اعجاز حُسین","gender":"girl","phone":"03442745105"},{"id":"3vqpfr1","roll":30,"name":"محمد حفیظ","father":"عبد الحمید","gender":"boy","phone":"03466587313"},{"id":"4eb9izu","roll":31,"name":"قیان عباس","father":"محمد رمضان","gender":"boy","phone":"03452548030"},{"id":"ngo44pp","roll":32,"name":"امیر حمزہ","father":"محمد نواز","gender":"boy","phone":"03467327649"},{"id":"2h18qr9","roll":33,"name":"علیشہ اختر","father":"اختر عباس","gender":"girl"},{"id":"6hnug7y","roll":34,"name":"نعمان ریاض","father":"ریاض احمد","gender":"boy"},{"id":"3ocly1f","roll":35,"name":"محمد ساحل","father":"صفدر عباس","gender":"boy"}],"att":{"2026-11-26":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-25":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"A","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}}},"tests":[{"id":"gh5jswf","month":"2026-11","date":"2026-11-11","title":"Math chapter 3","subjects":[{"k":"czkv7nt","name":"Mathematics","max":60}],"marks":{"50111wo":{"czkv7nt":45},"gup50b3":{"czkv7nt":53},"twkyd1j":{"czkv7nt":60},"7ao6aqy":{"czkv7nt":56},"s7kewco":{"czkv7nt":52},"ujr2p93":{"czkv7nt":52},"oax2317":{"czkv7nt":59},"mwwpuiq":{"czkv7nt":40},"fl50e6q":{"czkv7nt":57},"8qee0hk":{"czkv7nt":58},"i7bh3ej":{"czkv7nt":54},"zs8p3gv":{"czkv7nt":60},"i0pkc40":{"czkv7nt":50},"bf6h6bp":{"czkv7nt":59},"b4tgk68":{"czkv7nt":59},"eksxlbd":{"czkv7nt":60},"dlolsk9":{"czkv7nt":43},"jt1x9gg":{"czkv7nt":32},"3f5njz3":{"czkv7nt":56},"fq1qvy8":{"czkv7nt":51},"jxrpcj6":{"czkv7nt":48},"ib6e55i":{"czkv7nt":57},"5e23bcn":{"czkv7nt":45},"nwer6ko":{"czkv7nt":45},"95mz3dc":{"czkv7nt":60},"3vqpfr1":{"czkv7nt":51},"4eb9izu":{"czkv7nt":45},"2h18qr9":{"czkv7nt":54},"6hnug7y":{"czkv7nt":53},"3ocly1f":{"czkv7nt":51}}},{"id":"ffdob7i","month":"2026-11","date":"2026-11-21","title":"English chapter one","subjects":[{"k":"tiz93im","name":"English","max":54}],"marks":{"50111wo":{"tiz93im":40},"gup50b3":{"tiz93im":21},"7ao6aqy":{"tiz93im":54},"s7kewco":{"tiz93im":32},"ujr2p93":{"tiz93im":38},"oax2317":{"tiz93im":47},"mwwpuiq":{"tiz93im":30},"fl50e6q":{"tiz93im":53},"8qee0hk":{"tiz93im":54},"zs8p3gv":{},"i0pkc40":{"tiz93im":35},"bf6h6bp":{"tiz93im":53},"eksxlbd":{"tiz93im":53},"59lnbxl":{"tiz93im":47},"dlolsk9":{"tiz93im":54},"3f5njz3":{"tiz93im":54},"ib6e55i":{"tiz93im":54},"nwer6ko":{"tiz93im":50},"95mz3dc":{"tiz93im":54},"3vqpfr1":{"tiz93im":30},"4eb9izu":{"tiz93im":32},"2h18qr9":{"tiz93im":47},"6hnug7y":{"tiz93im":27},"3ocly1f":{"tiz93im":50}}}],"viewer":{"hideClass":false,"exportedAt":"2026-11-27"}}</script>
+<script id="embedded" type="application/json">{"sample":false,"updatedAt":1795754720249,"settings":{"school":"Islamic Public School","cls":"Two","section":"A","teacher":"Muhammad Farooq","startMonth":"2026-04","pass":40,"theme":"auto","subjects":[{"name":"Urdu","max":20},{"name":"English","max":20},{"name":"Mathematics","max":20},{"name":"Islamiyat","max":20},{"name":"Science","max":20},{"name":"Social Studies","max":20}],"grades":[{"min":80,"g":"A+","r":"Excellent"},{"min":70,"g":"A","r":"Very Good"},{"min":60,"g":"B","r":"Good"},{"min":50,"g":"C","r":"Satisfactory"},{"min":40,"g":"D","r":"Needs Improvement"},{"min":0,"g":"F","r":"Fail"}]},"students":[{"id":"50111wo","roll":1,"name":"محمد وقاص","father":"محمد انور","gender":"boy","phone":"03457113799"},{"id":"gup50b3","roll":2,"name":"محمد ارسلان","father":"محمد رمضان","gender":"boy","phone":"03487008639"},{"id":"twkyd1j","roll":3,"name":"رونق علی","father":"محمد سلیم","gender":"boy","phone":"03460713382"},{"id":"7ao6aqy","roll":4,"name":"وارث علی","father":"بشیر احمد","gender":"boy","phone":"03337733472"},{"id":"s7kewco","roll":5,"name":"دعا فاطمہ","father":"محمد یونس","gender":"girl","phone":"03486986726"},{"id":"ujr2p93","roll":6,"name":"صنم بی بی","father":"لیاقت علی","gender":"girl"},{"id":"oax2317","roll":7,"name":"حیا زہرا","father":"جمشید اقبال","gender":"girl","phone":"03121606477"},{"id":"mwwpuiq","roll":8,"name":"حسن علی","father":"فیاض حسین","gender":"boy","phone":"03401681898"},{"id":"zv3diuz","roll":9,"name":"عالیہ زینب","father":"فدا حسین","gender":"girl"},{"id":"2rgvfx1","roll":10,"name":"نازیہ سلیم","father":"سلیم اختر","gender":"girl","phone":"03421728215"},{"id":"fl50e6q","roll":11,"name":"مہرین بی بی","father":"غلام رسول","gender":"girl","phone":"03434288052"},{"id":"8qee0hk","roll":12,"name":"ثنا بی بی","father":"غلام رسول","gender":"girl","phone":"03434288052"},{"id":"i7bh3ej","roll":13,"name":"مدثرہ بی بی","father":"غلام حسین","gender":"girl","phone":"03318637502"},{"id":"zs8p3gv","roll":14,"name":"محمد قاسم","father":"دُر محمد","gender":"boy","phone":"03410489063"},{"id":"i0pkc40","roll":15,"name":"محمد احسن","father":"محمد ایوب","gender":"boy"},{"id":"bf6h6bp","roll":16,"name":"اُسوہ حنیف","father":"محمد حنیف ساغر","gender":"girl"},{"id":"b4tgk68","roll":17,"name":"محمد مبین","father":"محمد بخش","gender":"boy"},{"id":"eksxlbd","roll":18,"name":"منزہ ریاض","father":"محمد ریاض","gender":"girl"},{"id":"z1i6vag","roll":19,"name":"تہذیب بی بی","father":"منور حسین","gender":"girl"},{"id":"59lnbxl","roll":20,"name":"زینب بی بی","father":"نصیر احمد","gender":"girl","phone":"03339399095"},{"id":"dlolsk9","roll":21,"name":"محمد مبشر","father":"نذیر احمد","gender":"boy","phone":"03448506149"},{"id":"jt1x9gg","roll":22,"name":"مہوش رحمٰن","father":"عبدالرحمن","gender":"girl","phone":"03338596947"},{"id":"3f5njz3","roll":23,"name":"زینت بی بی","father":"نذر حسین","gender":"girl","phone":"03461687248"},{"id":"fq1qvy8","roll":24,"name":"طیبہ بلال","father":"محمد بلال","gender":"girl","phone":"03326769218"},{"id":"jxrpcj6","roll":25,"name":"عبد الہادی","father":"محمد سلیم","gender":"boy","phone":"03441753875"},{"id":"ib6e55i","roll":26,"name":"باسط علی","father":"نصیر احمد","gender":"boy","phone":"03346935502"},{"id":"5e23bcn","roll":27,"name":"نوکر عباس","father":"مجاہد حسین","gender":"boy","phone":"03326751745"},{"id":"nwer6ko","roll":28,"name":"شیراز رضا","father":"ظفر اقبال","gender":"boy","phone":"03446443436"},{"id":"95mz3dc","roll":29,"name":"لاریب اعجاز","father":"اعجاز حُسین","gender":"girl","phone":"03442745105"},{"id":"3vqpfr1","roll":30,"name":"محمد حفیظ","father":"عبد الحمید","gender":"boy","phone":"03466587313"},{"id":"4eb9izu","roll":31,"name":"قیان عباس","father":"محمد رمضان","gender":"boy","phone":"03452548030"},{"id":"ngo44pp","roll":32,"name":"امیر حمزہ","father":"محمد نواز","gender":"boy","phone":"03467327649"},{"id":"2h18qr9","roll":33,"name":"علیشہ اختر","father":"اختر عباس","gender":"girl"},{"id":"6hnug7y","roll":34,"name":"نعمان ریاض","father":"ریاض احمد","gender":"boy"},{"id":"3ocly1f","roll":35,"name":"محمد ساحل","father":"صفدر عباس","gender":"boy"}],"att":{"2026-11-26":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-25":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}},"2026-11-02":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-03":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"A","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"A","6hnug7y":"P","3ocly1f":"P"}},"2026-11-04":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-05":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"A","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"A","95mz3dc":"P","3vqpfr1":"A","4eb9izu":"P","ngo44pp":"A","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-06":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"A","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"A","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-10":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"A","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"A","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"A","fq1qvy8":"A","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-11":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-12":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"A","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-13":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"A","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-16":{"h":0,"s":{"50111wo":"A","gup50b3":"A","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"A","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"A","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"A","3ocly1f":"P"}},"2026-11-17":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-18":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"A","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}},"2026-11-19":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"A","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"A","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"A","3ocly1f":"A"}},"2026-11-20":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-23":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"A","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"A","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-24":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"A","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"A","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}},"2026-11-27":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}}},"tests":[{"id":"gh5jswf","month":"2026-11","date":"2026-11-11","title":"Math chapter 3","subjects":[{"k":"czkv7nt","name":"Mathematics","max":60}],"marks":{"zs8p3gv":{"czkv7nt":60},"twkyd1j":{"czkv7nt":60},"95mz3dc":{"czkv7nt":60},"eksxlbd":{"czkv7nt":60},"bf6h6bp":{"czkv7nt":59},"oax2317":{"czkv7nt":59},"b4tgk68":{"czkv7nt":59},"8qee0hk":{"czkv7nt":58},"3f5njz3":{"czkv7nt":56},"fl50e6q":{"czkv7nt":57},"2h18qr9":{"czkv7nt":54},"fq1qvy8":{"czkv7nt":51},"s7kewco":{"czkv7nt":52},"ib6e55i":{"czkv7nt":57},"7ao6aqy":{"czkv7nt":56},"6hnug7y":{"czkv7nt":53},"jxrpcj6":{"czkv7nt":48},"3ocly1f":{"czkv7nt":51},"3vqpfr1":{"czkv7nt":51},"i0pkc40":{"czkv7nt":50},"gup50b3":{"czkv7nt":53},"ujr2p93":{"czkv7nt":52},"50111wo":{"czkv7nt":45},"i7bh3ej":{"czkv7nt":54},"dlolsk9":{"czkv7nt":43},"nwer6ko":{"czkv7nt":45},"4eb9izu":{"czkv7nt":45},"mwwpuiq":{"czkv7nt":40},"5e23bcn":{"czkv7nt":45},"jt1x9gg":{"czkv7nt":32}}},{"id":"ffdob7i","month":"2026-11","date":"2026-11-21","title":"English chapter one","subjects":[{"k":"tiz93im","name":"English","max":54}],"marks":{"50111wo":{"tiz93im":40},"gup50b3":{"tiz93im":21},"7ao6aqy":{"tiz93im":54},"s7kewco":{"tiz93im":32},"ujr2p93":{"tiz93im":38},"mwwpuiq":{"tiz93im":30},"oax2317":{"tiz93im":47},"fl50e6q":{"tiz93im":53},"8qee0hk":{"tiz93im":54},"zs8p3gv":{},"i0pkc40":{"tiz93im":35},"bf6h6bp":{"tiz93im":53},"eksxlbd":{"tiz93im":53},"59lnbxl":{"tiz93im":47},"dlolsk9":{"tiz93im":54},"3f5njz3":{"tiz93im":54},"ib6e55i":{"tiz93im":54},"nwer6ko":{"tiz93im":50},"95mz3dc":{"tiz93im":54},"3vqpfr1":{"tiz93im":30},"4eb9izu":{"tiz93im":32},"2h18qr9":{"tiz93im":47},"6hnug7y":{"tiz93im":27},"3ocly1f":{"tiz93im":50}}}]}</script>
 <script>
 "use strict";
 const KEY='classTwoMarksRegister.v1',TKEY='classTwoTheme';
@@ -512,12 +667,18 @@ function defaultData(){
     ]};
 }
 
+/* ---------- CLOUD (Firebase) – paste your Firebase web config here ---------- */
+const FB_CONFIG={apiKey:"AIzaSyCZ4brV7OI7cqXwlGlbt-IfbezO-PBjRwo",authDomain:"islamic-school-69b0e.firebaseapp.com",projectId:"islamic-school-69b0e",storageBucket:"islamic-school-69b0e.firebasestorage.app",messagingSenderId:"797885392429",appId:"1:797885392429:web:a355091b731c08a1b2faa4"};
+const CLOUD=!!FB_CONFIG.apiKey;
+const PARENT=CLOUD&&new URLSearchParams(location.search).has('parent');
+let cst='connecting',cdb=null,cauth=null,ctimer=null,cloudReady=false;
 /* ---------- load / persist ---------- */
 let emb=null,ls=null,pending=null;
 try{emb=JSON.parse($('embedded').textContent)}catch(e){}
 let data,dirty=false;
-const RO=!!(emb&&emb.viewer);
-if(RO){data=emb}
+const RO=!!(emb&&emb.viewer)||PARENT;
+if(PARENT){const ds=defaultData();data={sample:false,updatedAt:0,loading:true,settings:(emb&&emb.settings)||ds.settings,students:[],tests:[],att:{},viewer:{hideClass:true,exportedAt:''}}}
+else if(RO){data=emb}
 else{
   try{ls=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   data=emb||defaultData();
@@ -529,13 +690,13 @@ function persist(){
   if(RO||pending)return;
   data.updatedAt=Date.now();dirty=true;
   try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
-  badge();
+  badge();cloudQueue();
 }
 function badge(){
   const b=$('badge'),d=$('dirtyl');
-  if(b){if(RO)b.style.display='none';else if(dirty){b.className='dirty';b.textContent='● Unsaved changes'}else{b.className='';b.textContent='✓ Saved to file'}}
+  if(b){if(RO)b.style.display='none';else if(CLOUD){const m={saved:['','☁ Saved online'],saving:['dirty','● Saving…'],error:['dirty','⚠ Not saved – check internet'],connecting:['','☁ Connecting…']}[cst]||['',''];b.className=m[0];b.textContent=m[1]}else if(dirty){b.className='dirty';b.textContent='● Unsaved changes'}else{b.className='';b.textContent='✓ Saved to file'}}
   if(d)d.textContent=dirty?'● Unsaved changes':'Editable';
-  const sp=$('savepill');if(sp)sp.hidden=!(dirty&&!RO);
+  const sp=$('savepill');if(sp)sp.hidden=!(dirty&&!RO&&!CLOUD);
 }
 function download(blobOrText,name,type){
   const blob=blobOrText instanceof Blob?blobOrText:new Blob([blobOrText],{type});
@@ -575,7 +736,7 @@ try{themePref=localStorage.getItem(TKEY)||(data.settings&&data.settings.theme)||
 const dm=window.matchMedia('(prefers-color-scheme: dark)');
 const effTheme=()=>themePref==='dark'?'dark':'light';
 function applyTheme(){document.documentElement.setAttribute('data-theme',effTheme());const m=document.querySelector('meta[name=theme-color]');if(m)m.content=effTheme()==='dark'?'#060a18':'#eef1ff'}
-function setTheme(p){themePref=p;try{localStorage.setItem(TKEY,p)}catch(e){}applyTheme();render()}
+function setTheme(p){document.documentElement.classList.add('theming');setTimeout(()=>document.documentElement.classList.remove('theming'),600);themePref=p;try{localStorage.setItem(TKEY,p)}catch(e){}applyTheme();render()}
 function toggleTheme(){setTheme(effTheme()==='dark'?'light':'dark')}
 dm.addEventListener&&dm.addEventListener('change',()=>{if(themePref==='auto'){applyTheme();render()}});
 applyTheme();
@@ -659,8 +820,8 @@ function chrome(){
    (RO?`<div class="rolebox">👁 Read-only results<small>Updated ${esc(data.viewer.exportedAt||'')}</small></div>`
    :`<div class="sx"><div class="sxh">${ic('save',16)} Export Options</div>
      <button class="xb g" onclick="savePage()">${ic('save',22)}<span>Save Admin File<small id="dirtyl">Editable</small></span></button>
-     <button class="xb p" onclick="drawer(false);openExport()">${ic('file',22)}<span>Export Version<small>For Parents</small></span></button></div>`)+
-   `<div class="sfoot"><button class="themebtn" onclick="toggleTheme()">${ic(dark?'sun':'moon',18)} ${dark?'Switch to Bright theme':'Switch to Dark theme'}</button></div>`;
+     <button class="xb p" onclick="drawer(false);openExport()">${ic('file',22)}<span>Export Version<small>For Parents</small></span></button>${CLOUD?`<button class="xb g" style="background:linear-gradient(135deg,#4338ca,#0ea5e9)" onclick="drawer(false);parentLink()">${ic('share',22)}<span>Parent link<small>Always up to date</small></span></button>`:''}</div>`)+
+   `<div class="sfoot"><button class="themebtn" onclick="toggleTheme()">${ic(dark?'sun':'moon',18)} ${dark?'Switch to Bright theme':'Switch to Dark theme'}</button>${CLOUD&&!RO?`<button class="themebtn" style="margin-top:8px" onclick="cloudSignOut()">Sign out</button>`:''}</div>`;
   $('head').innerHTML=`<button class="menu" onclick="drawer(true)" aria-label="Menu">${ic('menu',22)}</button>
    <div><h1>Class ${esc(s.cls)} Student Performance System</h1><p>Track Progress • Build Confidence</p></div><span class="sp"></span>
    <span id="badge"></span>
@@ -679,7 +840,7 @@ function render(){
   const f={dash:vDash,addstudent:vAddStudent,marks:vMarks,monthly:vMonthly,records:vRecords,settings:vSettings,leader:vLeader,attendance:vAttendance,tests:vTests,test:vTestDetail,students:vStudents}[view.name]||vDash;
   $('main').innerHTML=(view.name!=='dash'?PAGENAV:'')+(!RO&&data.sample&&view.name!=='settings'?`<div class="note"><span><b>Sample data is showing</b> so you can see how it works.</span><button class="btn sm" onclick="startFresh()">Clear sample &amp; start fresh</button></div>`:'')+f();
   if(view.name==='leader')drawLB();
-  applySearches();
+  applySearches();pageFx();
   if(goTest){const e=$('tb_'+goTest);goTest=null;if(e&&e.nextElementSibling){e.nextElementSibling.open=true;setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'start'}),80)}}
   const a=document.querySelector('.cm.on');if(a){const c=a.parentElement;c.scrollLeft=a.offsetLeft-c.offsetLeft-c.clientWidth/2+a.clientWidth/2}
 }
@@ -693,7 +854,7 @@ function box(title,meta,actions,body,open=true,pad=false){
 function monthChips(){
   return `<div class="csec">${ic('clock',20)} Select Month</div><div class="chips">`+chipKeys().map(k=>{
     const has=testsOf(k).length>0;const pv=k==='prev';
-    return `<button class="cm ${k===selMonth?'on':''} ${has?'':'dim'} ${pv?'pv':''}" onclick="setMonth('${k}')"><b>${pv?'Previous':MN[+k.slice(5)-1]}</b><span>${pv?'Record':k.slice(0,4)}</span></button>`}).join('')+`</div>`;
+    return `<button class="cm ${pv?'mcp':'mc'+(+k.slice(5))} ${k===selMonth?'on':''} ${has?'':'dim'} ${pv?'pv':''}" onclick="setMonth('${k}')"><b>${pv?'Previous':MN[+k.slice(5)-1]}</b><span>${pv?'Record':k.slice(0,4)}</span></button>`}).join('')+`</div>`;
 }
 
 /* ---------- dashboard ---------- */
@@ -745,6 +906,7 @@ function homeStat(kind){
   sheetList(kind==='high'?'Highest score':'Lowest score',`${esc(t.title)} · ${mkLabel(arr)}${arr.length?' · '+fp(arr[0].c.pct):''}`,[{rows:arr.map(r=>rowOf(r)),empty:'No marks yet.'}]);
 }
 function vDash(){
+  if(data.loading)return `<div class="empty">Loading results…</div>`;
   const st=studs();
   if(!st.length)return `<div class="empty">No students yet.${RO?'':`<br><br><button class="btn pri" onclick="go('addstudent')">+ Add students</button>`}</div>`;
   if(selStudent&&!st.find(s=>s.id===selStudent))selStudent=null;
@@ -845,8 +1007,8 @@ function quickSummary(sid){
 
 /* ---------- monthly results (whole class) ---------- */
 function vMonthly(){
-  let h=`<div class="bar"><h2>${ic('chart',26)} Test Reports</h2></div>`+monthChips()+`<div class="bar noprint"><div class="seg"><button class="${mTab==='month'?'on':''}" onclick="mTab='month';render()">Month report</button><button class="${mTab==='year'?'on':''}" onclick="mTab='year';render()">Year summary</button></div><span class="sp"></span>
-   ${RO||mTab==='year'?'':`<button class="btn pri" onclick="openTest('${selMonth}')">+ Add test</button>`}${hc()?'':`<button class="btn" onclick="lbOpen()">${ic('trophy',16)} Leaderboard</button>`}<button class="btn" onclick="window.print()">${ic('print',16)} Print</button></div>
+  let h=`<div class="bar"><h2>${ic('chart',26)} Test Reports</h2></div>`+monthChips()+`<div class="rtool noprint"><div class="seg"><button class="${mTab==='month'?'on':''}" onclick="mTab='month';render()">Month report</button><button class="${mTab==='year'?'on':''}" onclick="mTab='year';render()">Year summary</button></div>
+   <div class="racts">${RO||mTab==='year'?'':`<button class="abtn a-add" onclick="openTest('${selMonth}')">+ Add test</button>`}${hc()?'':`<button class="abtn a-lb" onclick="lbOpen()">${ic('trophy',17)} Leaderboard</button>`}<button class="abtn a-pr" onclick="window.print()">${ic('print',17)} Print</button></div></div>
    <div class="only-print"><b>${esc(S().school)}</b> · Class ${esc(S().cls)} ${esc(S().section)} · Teacher: ${esc(S().teacher)}</div>`;
   return h+(mTab==='month'?monthReport(selMonth):yearSummary());
 }
@@ -854,33 +1016,49 @@ let tdId=null;
 function monthStats(key){const ts=testsOf(key),st=studs(),rows=st.map(s=>({s,a:agg(ts,s.id)})).filter(r=>r.a.max>0);return{ts,st,rows,avg:classPct(ts)}}
 function prevMonthAvg(key){const ms=months().filter(k=>testsOf(k).length).sort(),i=ms.indexOf(key);return i>0?classPct(testsOf(ms[i-1])):null}
 const KK=a=>Math.round(a.pct*100)/100;
+function repTop3(key){
+  const ts=testsOf(key),st=studs(),m=monthStats(key);
+  if(!ts.length)return{list:[],mode:'top3'};
+  const infos=ts.map(t=>{const mp={};st.forEach(s=>{const c=calc(t,s.id);if(c.max>0)mp[s.id]=Math.round(c.pct*100)/100});return{mp,ks:[...new Set(Object.values(mp))].sort((a,b)=>b-a).slice(0,3)}});
+  const rk=m.rows.slice().sort((x,y)=>y.a.pct-x.a.pct);
+  let list=rk.filter(r=>infos.every(i=>i.mp[r.s.id]!=null&&i.ks.includes(i.mp[r.s.id])));
+  if(list.length)return{list,mode:'top3'};
+  list=rk.filter(r=>infos.every(i=>i.mp[r.s.id]!=null&&i.mp[r.s.id]>=90));
+  return{list,mode:'90'};
+}
 function repGroup(key,kind){
-  const m=monthStats(key),rk=m.rows.slice().sort((x,y)=>y.a.pct-x.a.pct);
-  if(kind==='hund')return rk.filter(r=>KK(r.a)>=100);
-  const n=5;
-  if(kind==='strong'){const c=rk[Math.min(n,rk.length)-1];return c?rk.filter(r=>r.a.pct>=c.a.pct):[]}
-  const w=rk.slice().reverse(),c=w[Math.min(n,w.length)-1];return c?w.filter(r=>r.a.pct<=c.a.pct):[];
+  const rk=monthStats(key).rows.slice().sort((x,y)=>y.a.pct-x.a.pct);
+  if(kind==='top3')return repTop3(key).list;
+  if(kind==='strong')return rk.filter(r=>r.a.pct>=90);
+  if(kind==='good')return rk.filter(r=>r.a.pct>=80&&r.a.pct<90);
+  if(kind==='avg')return rk.filter(r=>r.a.pct>=60&&r.a.pct<80);
+  return rk.filter(r=>r.a.pct<50).reverse();
 }
 function repList(kind){
   sheetCall="repList('"+kind+"')";
-  const key=selMonth,arr=repGroup(key,kind),ttl={hund:'Students with 100% marks',strong:'Strongest students',weak:'Weakest students'}[kind];
-  sheetList(ttl,esc(mlabel(key))+' · all tests combined',[{rows:arr.map(r=>({s:r.s,sub:fn(r.a.got)+' / '+r.a.max,r:pill(r.a.pct,fp(r.a.pct))})),empty:kind==='hund'?'Nobody has 100% this month yet.':'No marks yet.'}]);
+  const key=selMonth,arr=repGroup(key,kind);let ttl,emp,sub=esc(mlabel(key))+' · all tests combined';
+  if(kind==='top3'){const t3=repTop3(key);ttl=t3.mode==='top3'?'Always in top 3 positions':'Always above 90%';
+    sub=esc(mlabel(key))+(t3.mode==='top3'?' · students who stayed in the top 3 positions in all tests':' · nobody stayed in the top 3 in all tests, so these students stayed above 90% in all tests');emp='No student has managed this yet.'}
+  else{const T={strong:['Strongest students (90% and above)','Nobody is at 90% or above this month yet.'],good:['Good students (80% to below 90%)','No students in this range.'],avg:['Average students (60% to below 80%)','No students in this range.'],weak:['Weakest students (below 50%)','Nobody is below 50% this month. 🎉']};ttl=T[kind][0];emp=T[kind][1]}
+  sheetList(ttl,sub,[{rows:arr.map(r=>({s:r.s,sub:fn(r.a.got)+' / '+r.a.max,r:pill(r.a.pct,fp(r.a.pct))})),empty:emp}]);
 }
 function repHero(key){
   const m=monthStats(key);
   if(hc())return `<div class="stats"><div class="stat"><b>${m.st.length}</b><span>Students</span></div><button class="stat btnlike" onclick="go('tests')"><b>${m.ts.length}</b><span>Tests held · tap to view</span></button></div>`;
   const pv=key==='prev'?null:prevMonthAvg(key),d=m.avg!=null&&pv!=null?m.avg-pv:null;
-  const hund=repGroup(key,'hund'),strong=repGroup(key,'strong'),weak=repGroup(key,'weak');
-  const names=a=>a.length?a.slice(0,2).map(r=>esc(r.s.name)).join(', ')+(a.length>2?' +'+(a.length-2):''):'None yet';
+  const t3=repTop3(key),strong=repGroup(key,'strong'),good=repGroup(key,'good'),avg=repGroup(key,'avg'),weak=repGroup(key,'weak');
+  const names=(a,none)=>a.length?a.slice(0,2).map(r=>esc(r.s.name)).join(', ')+(a.length>2?' +'+(a.length-2):''):(none||'None');
   const card=(cls,ic_,val,lab,pre,fnc)=>`<button class="rcard ${cls}" onclick="${fnc}"><span class="ri">${ic(ic_,20)}</span><b>${val}</b><span class="rl">${lab}</span><small>${pre}</small></button>`;
   return `<div class="prog card pad"><div><span class="rl">Monthly overall progress · ${esc(mlabel(key))}</span><b class="pbig">${fp(m.avg)}</b></div>
     <div class="pbar"><i style="width:${Math.max(0,Math.min(100,m.avg||0))}%"></i></div>
     <div class="pmeta">${d==null?'<span class="mut">No earlier month to compare</span>':`<span class="pill ${d>=0?'t0':'t5'}">${d>=0?'▲ +':'▼ '}${r1(d)}% vs previous month</span>`}</div></div>
    <div class="rcards">`+
-    card('c1','star',hund.length,'Students with 100%',names(hund),"repList('hund')")+
-    card('c2','chart',m.ts.length,'Tests held','Tap to see all tests',"go('tests')")+
-    card('c3','trophy',strong.length?fp(strong[0].a.pct):'–','Strongest students',names(strong),"repList('strong')")+
-    card('c4','users',weak.length?fp(weak[0].a.pct):'–','Weakest students',names(weak),"repList('weak')")+`</div>`;
+    card('c1','star',t3.list.length,t3.mode==='top3'?'Always in top 3 positions':'Always above 90%',names(t3.list,'No one yet'),"repList('top3')")+
+    card('c3','trophy',strong.length,'Strongest · 90% & above',names(strong),"repList('strong')")+
+    card('c5','chart',good.length,'Good · 80% to below 90%',names(good),"repList('good')")+
+    card('c6','users',avg.length,'Average · 60% to below 80%',names(avg),"repList('avg')")+
+    card('c4','users',weak.length,'Weakest · below 50%',names(weak,'Nobody below 50%'),"repList('weak')")+
+    card('c2','chart',m.ts.length,'Tests held','Tap to see all tests',"go('tests')")+`</div>`;
 }
 function testCards(ts,onclick,big){
   const H=hc();
@@ -912,7 +1090,7 @@ function vTestDetail(){
    <p class="mut" style="margin:-6px 2px 14px">${esc(sdate(t.date))}${t.date?' · ':''}${t.subjects.map(x=>esc(x.name)+' ('+x.max+')').join(', ')}</p>
    ${H?'':`<div class="stats"><div class="stat"><b>${I.rows.length}</b><span>Students in class</span></div><div class="stat"><b>${I.part.length}</b><span>Participants</span></div><div class="stat"><b>${I.pass.length}</b><span>Passed</span></div><div class="stat"><b>${I.fail.length}</b><span>Failed</span></div></div>`}
    ${sbox('td','#tdb tr','Search student…')}<div class="card"><div class="tw"><table><thead><tr><th>Roll</th><th class="l">Student</th>${t.subjects.map(s=>`<th>${esc(s.name)}<br><small>out of ${s.max}</small></th>`).join('')}<th>Total</th><th>%</th><th>Remarks</th>${H?'':'<th>Rank</th>'}</tr></thead><tbody id="tdb">`+
-    st.map(s=>{const c=calc(t,s.id),m=t.marks[s.id]||{};return `<tr data-q="${stuQ(s)}"><td>${esc(s.roll)}</td><td class="l"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a></td>`+
+    st.map(s=>{const c=calc(t,s.id),m=t.marks[s.id]||{};return `<tr class="clkr" data-q="${stuQ(s)}" onclick="openStudent('${s.id}')"><td>${esc(s.roll)}</td><td class="l"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a></td>`+
       t.subjects.map(x=>{const v=num(m[x.k]);return `<td class="${v!==null&&v/x.max*100<S().pass?'bad':''}">${v===null?'<span class="mut">A</span>':fn(v)}</td>`}).join('')+
       `<td>${c.max?fn(c.got)+' / '+c.max:'–'}</td><td class="${isBad(c.pct)?'bad':''}">${fp(c.pct)}</td><td>${c.max?pill(c.pct,esc(remarkOf(c.pct))):'–'}</td>${H?'':`<td>${tr[s.id]??'–'}</td>`}</tr>`}).join('')+
     `</tbody>${H?'':`<tfoot><tr><td></td><td class="l">Class average</td>${t.subjects.map(()=>'<td></td>').join('')}<td></td><td>${fp(classPct([t]))}</td><td></td><td></td></tr></tfoot>`}</table></div></div>
@@ -926,7 +1104,7 @@ function monthReport(key){
   let h=repHero(key)+`<div class="h3s">Subject-wise test list · tap a test to open</div>`+testCards(ts,'openTestDetail',false);
   h+=`<div style="height:16px"></div>`+box('Month overview',`${esc(mlabel(key))} · ${ts.length} test${ts.length>1?'s':''} combined`,'',
    `<div class="tw"><table><thead><tr><th>Roll</th><th class="l">Student</th>`+ts.map(t=>`<th>${esc(t.title)}<br><small>${esc(sdate(t.date))}</small></th>`).join('')+`<th>Total</th><th>Month %</th><th>Remarks</th>${H?'':'<th>Rank</th>'}</tr></thead><tbody>`+
-   st.map(s=>{const a=agg(ts,s.id);return `<tr><td>${esc(s.roll)}</td><td class="l"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a></td>`+ts.map(t=>{const p=calc(t,s.id).pct;return `<td class="${isBad(p)?'bad':''}">${fp(p)}</td>`}).join('')+`<td>${a.max?fn(a.got)+' / '+a.max:'–'}</td><td class="${isBad(a.pct)?'bad':''}">${fp(a.pct)}</td><td>${a.max?pill(a.pct,esc(remarkOf(a.pct))):'–'}</td>${H?'':`<td>${rk[s.id]??'–'}</td>`}</tr>`}).join('')+`</tbody></table></div>`,false);
+   st.map(s=>{const a=agg(ts,s.id);return `<tr class="clkr" onclick="openStudent('${s.id}')"><td>${esc(s.roll)}</td><td class="l"><a class="lk">${esc(s.name)}</a></td>`+ts.map(t=>{const p=calc(t,s.id).pct;return `<td class="${isBad(p)?'bad':''}">${fp(p)}</td>`}).join('')+`<td>${a.max?fn(a.got)+' / '+a.max:'–'}</td><td class="${isBad(a.pct)?'bad':''}">${fp(a.pct)}</td><td>${a.max?pill(a.pct,esc(remarkOf(a.pct))):'–'}</td>${H?'':`<td>${rk[s.id]??'–'}</td>`}</tr>`}).join('')+`</tbody></table></div>`,false);
   const names=[];ts.forEach(t=>t.subjects.forEach(s=>{if(!names.includes(s.name))names.push(s.name)}));
   h+=box('Subject-wise %','All tests of the month combined','',
    `<div class="tw"><table><thead><tr><th>Roll</th><th class="l">Student</th>${names.map(n=>`<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>`+
@@ -943,7 +1121,7 @@ function yearSummary(){
    st.map(s=>{const d=ov[s.id]!=null&&pr[s.id]!=null?ov[s.id]-pr[s.id]:null;
      const tr=d==null?'–':(Math.abs(d)<0.05?'Same':d>0?`<b style="color:var(--t0f)">▲ +${r1(d)}%</b>`:`<b style="color:var(--t5f)">▼ ${r1(d)}%</b>`);
      const c=p=>`<td class="${isBad(p)?'bad':''}">${fp(p)}</td>`;
-     return `<tr><td>${esc(s.roll)}</td><td class="l"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a></td>${c(pr[s.id])}${mk.map(k=>c(agg(testsOf(k),s.id).pct)).join('')}<td><b>${fp(ov[s.id])}</b></td><td>${ov[s.id]==null?'–':pill(ov[s.id],esc(remarkOf(ov[s.id])))}</td>${H?'':`<td>${rk[s.id]??'–'}</td>`}<td>${tr}</td><td>${ov[s.id]==null?'–':isBad(ov[s.id])?'<span class="pill t5">Fail</span>':'<span class="pill t0">Pass</span>'}</td></tr>`}).join('')+
+     return `<tr class="clkr" onclick="openStudent('${s.id}')"><td>${esc(s.roll)}</td><td class="l"><a class="lk">${esc(s.name)}</a></td>${c(pr[s.id])}${mk.map(k=>c(agg(testsOf(k),s.id).pct)).join('')}<td><b>${fp(ov[s.id])}</b></td><td>${ov[s.id]==null?'–':pill(ov[s.id],esc(remarkOf(ov[s.id])))}</td>${H?'':`<td>${rk[s.id]??'–'}</td>`}<td>${tr}</td><td>${ov[s.id]==null?'–':isBad(ov[s.id])?'<span class="pill t5">Fail</span>':'<span class="pill t0">Pass</span>'}</td></tr>`}).join('')+
    `</tbody>${H?'':`<tfoot><tr><td></td><td class="l">Class average</td><td>${fp(classPct(pv))}</td>${mk.map(k=>`<td>${fp(classPct(testsOf(k)))}</td>`).join('')}<td>${fp(classPct(ro))}</td><td></td><td></td><td></td><td></td></tr></tfoot>`}</table></div>`);
 }
 
@@ -1037,7 +1215,7 @@ function liveAll(){studs().forEach(s=>live(s.id));
   document.querySelectorAll('#modal input[data-k]').forEach(el=>{const mx=D.subs.find(s=>s.k===el.dataset.k).max;el.classList.toggle('err',el.value!==''&&(Number(el.value)>mx||Number(el.value)<0))})}
 function chk(sid){
   const tr=$('r_'+sid);if(!tr)return;const done=isDone(sid),inDone=tr.parentNode.id==='bDone';
-  if(done&&!inDone){$('bDone').insertBefore(tr,$('bDone').firstChild);toast('✓ '+(studs().find(s=>s.id===sid)||{}).name+' – done')}
+  if(done&&!inDone){$('bDone').insertBefore(tr,$('bDone').firstChild);tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),1300);toast('✓ '+(studs().find(s=>s.id===sid)||{}).name+' – done')}
   else if(!done&&inDone){const o=+tr.dataset.o,b=$('bRem');let ref=null;for(const r of b.children){if(+r.dataset.o>o){ref=r;break}}b.insertBefore(tr,ref)}
   counts();
 }
@@ -1089,6 +1267,25 @@ function bulkAdd(){
   lines.forEach(l=>{const [n,f,p]=l.split(',');data.students.push({id:uid(),roll:nextRoll(),name:n.trim(),father:(f||'').trim(),phone:(p||'').trim(),gender:''})});
   persist();render();toast(lines.length+' students added');
 }
+function openStuEditor(id){
+  const s=data.students.find(x=>x.id===id);if(!s)return;
+  if(RO){openStudent(id);return}
+  $('modal').innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="sheet" style="max-width:520px"><h2>${avatar(s,34)} Student details<button class="btn sm" onclick="closeModal()">✕</button></h2>
+   <div class="grid2">
+    <label class="f">Student name<input id="seName" value="${esc(s.name)}" dir="auto"></label>
+    <label class="f">Roll no.<input id="seRoll" type="number" inputmode="numeric" value="${esc(s.roll)}"></label>
+    <label class="f">Father's name<input id="seFather" value="${esc(s.father||'')}" dir="auto"></label>
+    <label class="f">Parent phone<input id="sePhone" type="tel" inputmode="tel" value="${esc(s.phone||'')}"></label>
+    <label class="f">Avatar<select id="seGender"><option value="girl" ${s.gender==='girl'?'selected':''}>Girl</option><option value="boy" ${s.gender==='boy'?'selected':''}>Boy</option><option value="" ${!s.gender?'selected':''}>Initial only</option></select></label>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" onclick="saveStuEditor('${id}')">✓ Save</button><button class="btn" onclick="closeModal();openStudent('${id}')">${ic('chart',16)} View report</button><span class="sp"></span><button class="btn red" onclick="closeModal();delStu('${id}')">Remove</button></div></div></div>`;
+}
+function saveStuEditor(id){
+  const s=data.students.find(x=>x.id===id);if(!s)return;
+  const n=$('seName').value.trim();if(!n){alert('Please type the student name.');return}
+  s.name=n;s.roll=num($('seRoll').value)??$('seRoll').value.trim();s.father=$('seFather').value.trim();s.phone=$('sePhone').value.trim();s.gender=$('seGender').value;
+  persist();closeModal();render();toast('Student saved');
+}
 function editStu(id,f,v){const s=data.students.find(x=>x.id===id);s[f]=f==='roll'?(num(v)??v):v.trim();persist();render()}
 function delStu(id){const s=data.students.find(x=>x.id===id);
   if(!confirm('Remove '+s.name+'? Their marks in all tests will also be removed.'))return;
@@ -1106,8 +1303,54 @@ function vRecords(){
    box('Files &amp; backup','','',`<p class="mut" style="margin:0 0 10px">Everything you type is saved automatically in this browser. After updating marks, save <b>both</b> files:<br>
     • <b>Admin file</b> – your editable copy with all data. Keep it private.<br>• <b>Parent version</b> – read-only copy to send to parents (they can only view and search).</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn grn" onclick="savePage()">⬇ Save admin file</button><button class="btn pur" onclick="openExport()">Export parent version</button>
-    <button class="btn" onclick="exportJson()">Backup (.json)</button><label class="btn" style="margin:0">Restore backup<input type="file" accept=".json" style="display:none" onchange="importJson(this)"></label>
+    <button class="btn" onclick="exportJson()">Backup (.json)</button><label class="btn" style="margin:0">Restore backup<input type="file" accept=".json" style="display:none" onchange="importJson(this)"></label><label class="btn pri" style="margin:0">Recover data from older file<input type="file" accept=".html,.htm,.json" style="display:none" onchange="oldFile(this)"></label>
     <button class="btn red" onclick="wipe()">Delete all students &amp; tests</button></div>`,true,true);
+}
+/* ---------- recover data from an older admin file (.html or .json backup) ---------- */
+let oldPending=null;
+function oldFile(el){
+  const f=el.files&&el.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{
+    let d=null;const txt=String(r.result);
+    try{const m=txt.match(/<script id="embedded" type="application\/json">([\s\S]*?)<\/script>/);d=JSON.parse(m?m[1]:txt)}catch(e){}
+    el.value='';
+    if(!d||!Array.isArray(d.students)||!Array.isArray(d.tests)){alert('This file does not contain class register data.');return}
+    oldPending=d;
+    const wp=a=>a.filter(s=>s.phone).length;
+    $('modal').innerHTML=`<div class="overlay"><div class="sheet" style="max-width:520px"><h2>${ic('save',22)} Recover from older file<button class="btn sm" onclick="oldPending=null;closeModal()">✕</button></h2>
+     <p class="mut" style="margin-top:0">Nothing is deleted. Missing phone numbers, students, tests, marks and attendance days from the older file are added to your current data.</p>
+     <div class="mstat" style="grid-template-columns:repeat(2,1fr)"><div class="ms"><b>${d.students.length}</b><span>Students in older file</span></div><div class="ms"><b>${wp(d.students)}</b><span>Phone numbers in older file</span></div>
+     <div class="ms"><b>${data.students.length}</b><span>Students now</span></div><div class="ms"><b>${wp(data.students)}</b><span>Phone numbers now</span></div></div>
+     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button class="btn" onclick="oldPending=null;closeModal()">Cancel</button><button class="btn pri" onclick="mergeOld()">Merge into current data</button></div></div></div>`;
+  };
+  r.readAsText(f);
+}
+function mergeOld(){
+  const d=oldPending;if(!d)return;let aS=0,aP=0,aT=0,aM=0,aD=0;
+  const norm=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' '),map={};
+  d.students.forEach(o=>{
+    const c=data.students.find(x=>x.id===o.id)||data.students.find(x=>norm(x.name)===norm(o.name)&&String(x.roll)===String(o.roll))||data.students.find(x=>norm(x.name)===norm(o.name));
+    if(!c){const n=Object.assign({},o);data.students.push(n);map[o.id]=n.id;aS++;return}
+    map[o.id]=c.id;
+    if(o.phone&&!c.phone){c.phone=o.phone;aP++}
+    if(o.father&&!c.father)c.father=o.father;
+    if(o.gender&&!c.gender)c.gender=o.gender;
+  });
+  d.tests.forEach(ot=>{
+    const ct=data.tests.find(x=>x.id===ot.id);
+    if(!ct){const n=JSON.parse(JSON.stringify(ot)),m={},a={};Object.keys(n.marks||{}).forEach(id=>m[map[id]||id]=n.marks[id]);Object.keys(n.abs||{}).forEach(id=>a[map[id]||id]=true);n.marks=m;n.abs=a;data.tests.push(n);aT++;return}
+    Object.keys(ot.marks||{}).forEach(id=>{const cid=map[id]||id;if(Object.keys(ot.marks[id]||{}).length&&!(ct.marks[cid]&&Object.keys(ct.marks[cid]).length)){ct.marks[cid]=ot.marks[id];aM++}});
+  });
+  Object.keys(d.att||{}).forEach(day=>{
+    const o=d.att[day],c=data.att[day];
+    if(!c){const s={};Object.keys(o.s||{}).forEach(id=>s[map[id]||id]=o.s[id]);data.att[day]={h:o.h||0,s};aD++}
+    else{c.s=c.s||{};Object.keys(o.s||{}).forEach(id=>{const cid=map[id]||id;if(!c.s[cid])c.s[cid]=o.s[id]})}
+  });
+  const os=d.settings||{},cs=data.settings,dflt={school:'Your School Name',teacher:'Teacher Name'};let aSet=0;
+  ['school','teacher'].forEach(k=>{const ov=(os[k]||'').trim();if(ov&&ov!==dflt[k]&&(!(cs[k]||'').trim()||cs[k]===dflt[k])){cs[k]=ov;aSet++}});
+  ['cls','section','startMonth'].forEach(k=>{if(os[k]&&!cs[k]){cs[k]=os[k]}});
+  oldPending=null;persist();closeModal();render();
+  toast(`Merged: ${aP} phone numbers, ${aS} students, ${aT} tests, ${aD} attendance days${aSet?', school/teacher name':''} added`);
 }
 function exportJson(){download(JSON.stringify(data,null,1),'Class-Two-Backup-'+today()+'.json','application/json')}
 function importJson(el){
@@ -1182,6 +1425,22 @@ function setS(k,v,t){S()[k]=t==='number'?(num(v)??S()[k]):v;persist();render()}
 const SQ={};
 const stuQ=s=>esc(([s.name,s.father,s.roll,s.phone].join(' ')).toLowerCase());
 function flt(inp){const q=inp.value.trim().toLowerCase();document.querySelectorAll(inp.dataset.sel).forEach(el=>{el.style.display=(!q||(el.dataset.q||'').includes(q))?'':'none'})}
+let fxKey='',attPop='';
+function pageFx(){
+  const m=$('main');if(!m)return;
+  const k=view.name+'|'+(selStudent||'')+'|'+(view.name==='test'?tdId:'')+'|'+(view.name==='attendance'?at.tab:'');
+  if(k===fxKey)return;fxKey=k;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');countUp(m);
+}
+function countUp(root){
+  root.querySelectorAll('.hk b,.stat b,.rcard b,.pbig,.ms b,.adt,.tile b').forEach(el=>{
+    const t=el.textContent.trim(),m=t.match(/^(\d+(?:\.\d+)?)(%?)$/);if(!m)return;
+    const to=parseFloat(m[1]),dec=(m[1].split('.')[1]||'').length,suf=m[2],t0=performance.now();
+    const step=now=>{const p=Math.min(1,(now-t0)/900),e=1-Math.pow(1-p,3);if(p<1){el.textContent=(to*e).toFixed(dec)+suf;requestAnimationFrame(step)}else el.textContent=t};
+    el.textContent=(0).toFixed(dec)+suf;requestAnimationFrame(step);
+  });
+}
 function applySearches(){document.querySelectorAll('input[data-sel]').forEach(flt)}
 const sbox=(id,sel,ph)=>`<div class="sbox">${ic('search',18)}<input type="search" id="sq_${id}" data-sel="${sel}" value="${esc(SQ[id]||'')}" placeholder="${ph}" oninput="SQ['${id}']=this.value;flt(this)" autocomplete="off"></div>`;
 function hsearchHtml(){
@@ -1195,10 +1454,10 @@ const homeSearch=()=>`<div class="card pad hs"><div class="hsearch" style="margi
 /* ---------- students & parent phone numbers ---------- */
 function vStudents(){
   const st=studs();
-  let h=`<div class="bar"><h2>${ic('users',26)} Students</h2><span class="mut">${st.length} students</span></div>`;
+  let h=`<div class="bar"><h2>${ic('users',26)} Students</h2><span class="mut">${st.length} students</span><span class="sp"></span>${RO?'':`<label class="btn sm" style="margin:0">Recover phone numbers from older file<input type="file" accept=".html,.htm,.json" style="display:none" onchange="oldFile(this)"></label>`}</div>`;
   if(!st.length)return h+`<div class="empty">No students yet.</div>`;
   return h+sbox('stu','.at-row.sr','Search by name, roll or phone…')+`<div class="card at-list">`+st.map(s=>
-   `<div class="at-row sr" data-q="${stuQ(s)}">${avatar(s,40)}<div class="nm"><a class="lk" onclick="openStudent('${s.id}')">${esc(s.name)}</a><small>Roll ${esc(s.roll)}${s.father?' · '+esc(s.father):''}</small><small>${s.phone?'📞 '+esc(s.phone):'No phone number saved'}</small></div>${s.phone?`<a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',15)} Call</a>`:''}${RO?'':`<button class="btn sm" onclick="editPhone('${s.id}')">${s.phone?'Edit':'+ Phone'}</button>`}</div>`).join('')+`</div>`;
+   `<div class="at-row sr clk" data-q="${stuQ(s)}" onclick="openStudent('${s.id}')" role="button" tabindex="0">${avatar(s,44)}<div class="nm"><div class="nr"><a class="lk sn">${esc(s.name)}</a><span class="rl2">· Roll ${esc(s.roll)}</span></div>${s.father?`<small class="fl"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></small>`:''}<small class="phl2">${s.phone?`<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span dir="ltr">${esc(s.phone)}</span>`:'No phone number saved'}</small></div>${s.phone?`<a class="callb" href="tel:${esc(telOf(s.phone))}" onclick="event.stopPropagation()">${ic('phone',13)} Call</a>`:''}${RO?'':`<button class="btn sm" onclick="event.stopPropagation();openStuEditor('${s.id}')">${s.phone?'Edit':'+ Phone'}</button>`}</div>`).join('')+`</div>`;
 }
 
 /* ================= ATTENDANCE: daily register + weekly / monthly / overall reports ================= */
@@ -1215,28 +1474,38 @@ function attRange(){
 }
 const attDaysIn=r=>Object.keys(data.att).filter(d=>d>=r.from&&d<=r.to&&(data.att[d].h||Object.keys(data.att[d].s||{}).length)).sort();
 /* ---- daily marking ---- */
+const isWE=d=>{const w=dP(d).getDay();return w===0||w===6};
+const attWE=d=>{const r=data.att[d];return isWE(d)&&!(r&&(r.w||r.h||Object.keys(r.s||{}).length))};
+function attStep(d,n){let x=dAdd(d,n);for(let i=0;i<3&&attWE(x);i++)x=dAdd(x,n);return x}
+function attWork(){const r=data.att[at.date]||(data.att[at.date]={h:0,s:{}});r.w=1;persist();render()}
 function attSetDate(d){at.date=d||today();render()}
 function attEnsure(d){let r=data.att[d];if(!r)r=data.att[d]={h:0,s:{}};if(!r.s)r.s={};if(!Object.keys(r.s).length)studs().forEach(s=>r.s[s.id]='P');return r}
-function attMark(id,c){const r=attEnsure(at.date);r.h=0;r.s[id]=c;persist();render()}
+function attMark(id,c){const r=attEnsure(at.date);r.h=0;r.s[id]=c;attPop=id+c;persist();render();setTimeout(()=>{attPop=''},100)}
 function attAll(c){const r=attEnsure(at.date);r.h=0;studs().forEach(s=>r.s[s.id]=c);persist();render()}
 function attHol(){const d=at.date,r=data.att[d];if(r&&r.h){r.h=0;if(!Object.keys(r.s||{}).length)delete data.att[d]}else{const x=data.att[d]||(data.att[d]={h:0,s:{}});x.h=1}persist();render()}
 function attClear(){if(!data.att[at.date]||!confirm('Clear attendance for '+dLong(at.date)+'?'))return;delete data.att[at.date];persist();render()}
 function attOpenDay(d){at.tab='mark';at.date=d;go('attendance')}
 function editPhone(id){const s=data.students.find(x=>x.id===id);if(!s)return;const v=prompt('Parent phone number for '+s.name,s.phone||'');if(v===null)return;s.phone=v.trim();persist();render()}
+function copyNum(n){
+  const ok=()=>toast('Number copied: '+n);
+  const fb=()=>{try{const t=document.createElement('textarea');t.value=n;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();ok()}catch(e){prompt('Copy number',n)}};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(n).then(ok,fb);else fb();
+}
 const telOf=p=>String(p||'').replace(/[^\d+]/g,'');
 function vAttMark(){
-  const d=at.date,r=data.att[d],st=studs(),hol=r&&r.h,cnt={P:0,A:0,L:0};
+  const d=at.date,r=data.att[d],st=studs(),we=attWE(d),hol=(r&&r.h)||we,cnt={P:0,A:0,L:0};
   st.forEach(s=>{const c=attC(d,s.id);if(c)cnt[c]++});const marked=cnt.P+cnt.A+cnt.L;
-  let h=`<div class="card pad at-head"><div class="at-nav"><button class="btn iconb" onclick="attSetDate('${dAdd(d,-1)}')" aria-label="Previous day">‹</button><input type="date" value="${d}" onchange="attSetDate(this.value)"><button class="btn iconb" onclick="attSetDate('${dAdd(d,1)}')" aria-label="Next day">›</button>${d!==today()?`<button class="btn sm" onclick="attSetDate('')">Today</button>`:''}</div>
-   <div class="at-day"><b>${esc(dLong(d))}</b>${hol?'<span class="pill tn">Holiday</span>':marked?'':'<span class="pill t3">Not marked yet</span>'}</div>
+  let h=`<div class="card pad at-head"><div class="at-nav"><button class="btn iconb" onclick="attSetDate('${attStep(d,-1)}')" aria-label="Previous day">‹</button><input type="date" value="${d}" onchange="attSetDate(this.value)"><button class="btn iconb" onclick="attSetDate('${attStep(d,1)}')" aria-label="Next day">›</button>${d!==today()?`<button class="btn sm" onclick="attSetDate('')">Today</button>`:''}</div>
+   <div class="at-day"><b>${esc(dLong(d))}</b>${we?'<span class="pill tn">Weekend</span>':hol?'<span class="pill tn">Holiday</span>':marked?'':'<span class="pill t3">Not marked yet</span>'}</div>
    <div class="at-sum"><span class="pill t2">Total ${st.length}</span><span class="pill t0">Present ${cnt.P}</span><span class="pill t5">Absent ${cnt.A}</span><span class="pill t3">Leave ${cnt.L}</span></div>
-   ${RO?'':`<div class="at-sum"><button class="btn sm pri" onclick="attAll('P')">✓ All present</button><button class="btn sm" onclick="attHol()">${hol?'Remove holiday':'Mark holiday'}</button>${r?`<button class="btn sm red" onclick="attClear()">Clear day</button>`:''}<span class="sp"></span>${marked?`<button class="btn sm grn" onclick="attExport('img')">${ic('share',15)} Share picture</button><button class="btn sm" onclick="attExport('pdf')">PDF</button>`:''}</div>`}</div>`;
+   ${RO?'':`<div class="at-sum">${we?'':`<button class="btn sm pri" onclick="attAll('P')">✓ All present</button>`}${we?`<button class="btn sm" onclick="attWork()">Open as school day</button>`:`<button class="btn sm" onclick="attHol()">${hol?'Remove holiday':'Mark holiday'}</button>`}${r&&!we?`<button class="btn sm red" onclick="attClear()">Clear day</button>`:''}<span class="sp"></span>${marked?`<button class="btn sm grn" onclick="attExport('img')">${ic('share',15)} Share picture</button><button class="btn sm" onclick="attExport('pdf')">PDF</button>`:''}</div>`}</div>`;
   if(!st.length)return h+`<div class="empty">Add students first.<br><br><button class="btn pri" onclick="go('addstudent')">+ Add students</button></div>`;
+  if(we)return h+`<div class="empty"><div style="font-size:42px">🌴</div><b>${dP(d).getDay()===6?'Saturday':'Sunday'} – school is off</b><br>Weekends are marked automatically and are not counted in attendance.</div>`;
   if(hol)return h+`<div class="empty">Marked as a holiday – this day is not counted in attendance.</div>`;
   return h+sbox('att','.at-row','Search student…')+`<div class="card at-list">`+st.map(s=>{const c=attC(d,s.id)||'';
-    const ph=(c==='A')?`<div class="ph">${s.phone?`<a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',15)} Call ${esc(s.phone)}</a>${RO?'':`<a class="lk" onclick="editPhone('${s.id}')">edit</a>`}`:(RO?'':`<a class="lk" onclick="editPhone('${s.id}')">+ Add parent phone</a>`)}</div>`:'';
-    const ctl=RO?(c?`<span class="pill ${c==='P'?'t0':c==='A'?'t5':'t3'}">${ATC[c]}</span>`:'<span class="mut">–</span>'):`<div class="tg">${['P','A','L'].map(k=>`<button class="${c===k?'on '+k:''}" onclick="attMark('${s.id}','${k}')" aria-label="${ATC[k]}">${k}</button>`).join('')}</div>`;
-    return `<div class="at-row ${c==='A'?'abs':''}" data-q="${stuQ(s)}">${avatar(s,38)}<div class="nm">${esc(s.name)}<small>Roll ${esc(s.roll)}</small>${ph}</div>${ctl}</div>`}).join('')+
+    const ph=(c==='A')?`<div class="ph">${s.phone?`<span class="cw"><a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',12)} Call${s.father?` <b class="fn" dir="auto">${esc(s.father)}</b>`:' parent'}</a></span>`:(RO?'':`<a class="lk ph-e add" onclick="editPhone('${s.id}')">+ Add parent phone</a>`)}</div>`:'';
+    const ctl=RO?(c?`<span class="pill ${c==='P'?'t0':c==='A'?'t5':'t3'}">${ATC[c]}</span>`:'<span class="mut">–</span>'):`<div class="tg">${['P','A','L'].map(k=>`<button class="${c===k?'on '+k+(attPop===s.id+k?' pop':''):''}" onclick="attMark('${s.id}','${k}')" aria-label="${ATC[k]}">${k}</button>`).join('')}</div>`;
+    return `<div class="at-row clk ${c==='A'?'abs':''}" data-q="${stuQ(s)}" onclick="if(!event.target.closest('.tg,.callb'))openStuEditor('${s.id}')">${avatar(s,38)}<div class="nm"><span class="nmt">${esc(s.name)}<span class="rl"> · Roll ${esc(s.roll)}</span></span>${ph}</div>${ctl}</div>`}).join('')+
    `</div>${RO?'':`<p class="mut" style="text-align:center">P = Present · A = Absent · L = Leave · arrived late? just tap P again · saved automatically</p>`}`;
 }
 function vAttendance(){
@@ -1246,6 +1515,7 @@ function vAttendance(){
 }
 function attDayBox(d,label){
   const r=data.att[d],go_=`onclick="attOpenDay('${d}')"`;
+  if(attWE(d))return `<button class="ad-box" ${go_}><span class="adl">${label}</span><b class="adt">Weekend</b></button>`;
   if(r&&r.h)return `<button class="ad-box" ${go_}><span class="adl">${label}</span><b class="adt">Holiday</b></button>`;
   if(!(r&&Object.keys(r.s||{}).length))return `<button class="ad-box nm" ${go_}><span class="adl">${label}</span><b class="adt">Not marked</b></button>`;
   const c={P:0,A:0,L:0};studs().forEach(s=>{const x=attC(d,s.id);if(x)c[x]++});const n=c.P+c.A+c.L;
@@ -1321,7 +1591,7 @@ function attCal(sid,r){
   let h='<div class="acal">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="wd">${x}</div>`).join('');
   for(let d=a;d<=b;d=dAdd(d,1)){
     const inn=d>=r.from&&d<=r.to,rec=data.att[d];
-    let k='N',l='';if(inn&&rec){if(rec.h){k='H';l='Holiday'}else{const c=attC(d,sid);if(c){k=c;l=c}}}
+    let k='N',l='';if(inn&&attWE(d)){k='H';l='Off'}else if(inn&&rec){if(rec.h){k='H';l='Holiday'}else{const c=attC(d,sid);if(c){k=c;l=c}}}
     h+=`<div class="acell ${k} ${inn?'':'out'}"><b>${dP(d).getDate()}</b><i>${l}</i></div>`;
   }
   return h+'</div><div class="legend"><span><i class="ad P">P</i> Present</span><span><i class="ad A">A</i> Absent</span><span><i class="ad L">L</i> Leave</span><span><i class="ad H" style="background:var(--soft)">H</i> Holiday</span></div>';
@@ -1352,7 +1622,7 @@ function vAttReport(){
   return h;
 }
 function attHomeCard(){
-  const t=today(),y=dAdd(t,-1),rt=data.att[t],done=!!(rt&&(rt.h||Object.keys(rt.s||{}).length));
+  const t=today(),y=dAdd(t,-1),rt=data.att[t],done=attWE(t)||!!(rt&&(rt.h||Object.keys(rt.s||{}).length));
   return `<div class="card pad"><div class="ch-t"><i class="am">${ic('cal',18)}</i>Attendance</div><div class="ad-grid">${attDayBox(t,'Today')}${attDayBox(y,'Yesterday')}</div>
    <div class="ad-btns">${RO||done?'':`<button class="btn pri" onclick="at.tab='mark';at.date=today();go('attendance')">Take today's attendance</button>`}<button class="btn" onclick="at.tab='report';at.per='month';at.who='class';go('attendance')">Full attendance record →</button></div></div>`;
 }
@@ -1365,22 +1635,22 @@ const F_UR='"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic","S
 const pctTxt=p=>String(+(+p).toFixed(2))+'%';
 const isUr=s=>/[\u0590-\u08FF\uFB50-\uFEFF]/.test(s);
 function lbScopes(){
-  const o=months().concat(['prev']).filter(k=>testsOf(k).length).map(k=>[k,mlabel(k)]);
-  if(routine().length)o.push(['all','Overall – all tests']);return o;
+  const ok=t=>Object.values(t.marks||{}).some(m=>Object.keys(m).length);
+  return data.tests.filter(ok).sort((a,b)=>(b.date||b.month).localeCompare(a.date||a.month)).map(t=>[t.id,t.title+(t.date?' · '+sdate(t.date):'')]);
 }
 function lbCalc(){
-  const sc=lb.scope,ts=sc==='all'?routine():testsOf(sc);
+  const t=data.tests.find(x=>x.id===lb.scope)||lastTest(),ts=t?[t]:[];
   const rows=studs().map(s=>{const a=agg(ts,s.id);return{s,got:a.got,max:a.max,pct:a.pct}}).filter(r=>r.max>0);
   const K=r=>Math.round(r.pct*100)/100;
-  const keys=[...new Set(rows.map(K))].sort((a,b)=>b-a);
-  const groups=keys.slice(0,3).map(k=>{
+  const keys=[...new Set(rows.map(K))].sort((a,b)=>b-a).filter(k=>k>=lb.thr-1e-9).slice(0,3);
+  const groups=keys.map(k=>{
     const m=rows.filter(r=>K(r)===k),same=m.every(r=>r.got===m[0].got&&r.max===m[0].max);
     return{pct:k,members:m,same,title:same?fn(m[0].got)+' out of '+m[0].max:pctTxt(k)}});
   const top=new Set(groups.flatMap(g=>g.members.map(r=>r.s.id)));
   const rest=rows.filter(r=>!top.has(r.s.id)&&r.pct>=lb.thr-1e-9);
-  if(lb.sort==='marks')rest.sort((a,b)=>K(b)-K(a));
+  rest.sort((a,b)=>K(b)-K(a));
   const mx=[...new Set(rest.map(r=>r.max))];
-  return{groups,rest,restSame:mx.length===1,restMax:mx[0],label:sc==='all'?'Overall Result':mlabel(sc)};
+  return{groups,rest,restSame:mx.length===1,restMax:mx[0],test:t,label:t?t.title+(t.date?' · '+sdate(t.date):''):''};
 }
 /* ---------- drawing helpers ---------- */
 function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
@@ -1546,7 +1816,7 @@ function board1(d){
 /* ---------- board 2 : threshold list (paginated if long) ---------- */
 function plan2(d,o){
   o=Object.assign({y0:Y0,bottom:LH-330,minr:46,head:PH+PP*2,gap:30,gmax:50},o||{});
-  const grp=lb.rep3&&d.groups[2]?d.groups[2]:null,avail=o.bottom-o.y0,MINR=o.minr,HEAD=o.head,GAP=o.gap;
+  const grp=null,avail=o.bottom-o.y0,MINR=o.minr,HEAD=o.head,GAP=o.gap;
   if(!grp&&!d.rest.length)return[];
   const gCols=grp&&grp.members.length>8?2:1,gRows=grp?Math.ceil(grp.members.length/gCols):0;
   const gRowH=grp?Math.max(32,Math.min(o.gmax,(avail*.6-HEAD)/gRows)):0,gH=grp?HEAD+gRows*gRowH:0;
@@ -1673,29 +1943,287 @@ function board2Pro(d,p,idx,tot){
   proFooter(c);proFrame(c);return cv;
 }
 
+/* ---------- LEADERBOARD v3: latest-test good performers, richer design ---------- */
+const LD_PLAN={y0:486,bottom:LH-196,minr:50,head:96,gap:24,gmax:62};
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+const ldGold=(c,x0,x1)=>{const g=c.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#c99a2e');g.addColorStop(.5,'#f6e4a0');g.addColorStop(1,'#c99a2e');return g};
+function ldPage(c,kicker,title,pillTxt,ctx){
+  c.fillStyle='#fbfaf6';c.fillRect(0,0,LW,LH);
+  c.save();c.strokeStyle='rgba(11,27,63,.028)';c.lineWidth=1;for(let i=-LH;i<LW;i+=26){c.beginPath();c.moveTo(i,330);c.lineTo(i+LH,330+LH);c.stroke()}c.restore();
+  let g=c.createLinearGradient(0,0,LW,330);g.addColorStop(0,'#08153a');g.addColorStop(.55,'#12306b');g.addColorStop(1,'#0b1b3f');c.fillStyle=g;c.fillRect(0,0,LW,324);
+  g=c.createRadialGradient(LW/2,40,10,LW/2,40,560);g.addColorStop(0,'rgba(120,160,255,.38)');g.addColorStop(1,'rgba(120,160,255,0)');c.fillStyle=g;c.fillRect(0,0,LW,324);
+  c.save();c.strokeStyle='rgba(255,255,255,.045)';c.lineWidth=2;for(let i=-330;i<LW;i+=34){c.beginPath();c.moveTo(i,324);c.lineTo(i+324,0);c.stroke()}c.restore();
+  [[110,70,12],[190,150,7],[70,230,9],[1130,70,12],[1050,150,7],[1170,230,9],[300,40,6],[940,48,6]].forEach(a=>star5(c,a[0],a[1],a[2],'rgba(246,228,160,.85)',null));
+  c.fillStyle=ldGold(c,0,LW);c.fillRect(0,324,LW,6);c.fillStyle='rgba(201,154,46,.5)';c.fillRect(0,336,LW,2);
+  sp(c,8);txt(c,kicker.toUpperCase(),LW/2,62,21,{col:'#d9bd72',w:600,maxW:1000});
+  sp(c,4);txt(c,title.toUpperCase(),LW/2,140,86,{col:ldGold(c,260,980),w:800,maxW:1000});sp(c,0);
+  c.strokeStyle='rgba(246,228,160,.7)';c.lineWidth=2;[[LW/2-300,LW/2-26],[LW/2+26,LW/2+300]].forEach(l=>{c.beginPath();c.moveTo(l[0],204);c.lineTo(l[1],204);c.stroke()});
+  c.save();c.translate(LW/2,204);c.rotate(Math.PI/4);c.fillStyle='#f6e4a0';c.fillRect(-8,-8,16,16);c.restore();
+  c.font=`600 25px ${F_EN}`;const pw=Math.min(900,c.measureText(pillTxt).width+70);
+  rr(c,LW/2-pw/2,224,pw,48,24);c.fillStyle='rgba(255,255,255,.1)';c.fill();c.lineWidth=1.8;c.strokeStyle='rgba(246,228,160,.75)';c.stroke();
+  txt(c,pillTxt,LW/2,249,25,{col:'#fff',w:600,maxW:pw-50});
+  txt(c,ctx,LW/2,299,21,{col:'#aebfe0',w:500,maxW:1000});
+}
+function ldFooter(c){
+  const y=LH-100;c.lineWidth=1.5;c.strokeStyle='#9aa5bb';
+  [[110,420],[820,1130]].forEach(l=>{c.beginPath();c.moveTo(l[0],y);c.lineTo(l[1],y);c.stroke()});
+  txt(c,S().teacher||'',265,y-22,24,{f:SERIF,col:INK,w:700,maxW:290});
+  sp(c,2);txt(c,'CLASS TEACHER',265,y+26,16,{col:MUTC,w:600});txt(c,'PRINCIPAL',975,y+26,16,{col:MUTC,w:600});sp(c,0);
+  // seal
+  const cx=LW/2,cy=y-6;c.save();c.shadowColor='rgba(11,27,63,.3)';c.shadowBlur=14;c.shadowOffsetY=4;c.beginPath();c.arc(cx,cy,44,0,7);c.fillStyle=ldGold(c,cx-44,cx+44);c.fill();c.restore();
+  c.beginPath();c.arc(cx,cy,35,0,7);c.fillStyle=NAVY;c.fill();c.lineWidth=2;c.strokeStyle='#f6e4a0';c.stroke();
+  star5(c,cx,cy,20,'#f6e4a0',null);
+  sp(c,2);txt(c,'ISSUED '+sdate(today()).toUpperCase(),cx,y+50,14,{col:MUTC,w:600});sp(c,0);
+}
+function ldFrame(c){c.fillStyle=ldGold(c,0,LW);c.fillRect(0,LH-18,LW,5);c.fillStyle=NAVY;c.fillRect(0,LH-13,LW,13)}
+function ldRow(c,x,y,w,h,it,alt,accent){
+  const cy=y+h/2;
+  if(alt){rr(c,x,y,w,h-3,10);c.fillStyle='rgba(11,27,63,.04)';c.fill()}
+  const r=Math.min(19,h*.34);c.beginPath();c.arc(x+r+12,cy-1,r,0,7);c.fillStyle=accent;c.fill();
+  txt(c,String(it.n),x+r+12,cy,r*1.0,{col:'#fff',w:800});
+  const vs=Math.min(30,h*.46);c.direction='ltr';c.font=`800 ${vs}px ${F_EN}`;const vw=Math.max(c.measureText(it.v).width,60);
+  txt(c,it.v,x+w-18,cy,vs,{col:NAVY,w:800,align:'right'});
+  let barW=0;
+  if(it.p!=null&&w>600){barW=170;const bx=x+w-18-vw-18-barW;rr(c,bx,cy-5,barW,10,5);c.fillStyle=HAIR;c.fill();
+    const g=c.createLinearGradient(bx,0,bx+barW,0);g.addColorStop(0,hexA(accent,.55));g.addColorStop(1,accent);rr(c,bx,cy-5,Math.max(8,barW*Math.max(0,Math.min(100,it.p))/100),10,5);c.fillStyle=g;c.fill()}
+  const nx0=x+r*2+34,nx1=x+w-18-vw-18-(barW?barW+18:0);nameTxt(c,it.name,(nx0+nx1)/2,cy,Math.min(36,h*.5),nx1-nx0);
+}
+function ldCard(c,o){
+  const H=PHD+4+PPD*2+o.rows*o.rowH;
+  c.save();c.shadowColor='rgba(11,27,63,.15)';c.shadowBlur=26;c.shadowOffsetY=9;rr(c,o.x,o.y,o.w,H,18);c.fillStyle='#fff';c.fill();c.restore();
+  c.save();rr(c,o.x,o.y,o.w,H,18);c.clip();
+  let g=c.createLinearGradient(o.x,0,o.x+o.w,0);g.addColorStop(0,hexA(o.accent,.20));g.addColorStop(1,hexA(o.accent,.04));c.fillStyle=g;c.fillRect(o.x,o.y,o.w,PHD);
+  c.fillStyle=o.accent;c.fillRect(o.x,o.y,10,H);c.fillStyle=hexA(o.accent,.55);c.fillRect(o.x+10,o.y+PHD,o.w,2);c.restore();
+  rr(c,o.x,o.y,o.w,H,18);c.lineWidth=1.5;c.strokeStyle=HAIR;c.stroke();
+  let tx=o.x+34;
+  if(o.badge){c.beginPath();c.arc(o.x+56,o.y+PHD/2,24,0,7);c.fillStyle=o.accent;c.fill();c.lineWidth=3;c.strokeStyle='#fff';c.stroke();txt(c,o.badge,o.x+56,o.y+PHD/2+1,26,{f:SERIF,col:'#fff',w:700});tx=o.x+94}
+  if(o.tag){sp(c,4);txt(c,o.tag,tx,o.y+19,14,{col:o.accent,w:800,align:'left'});sp(c,0)}
+  txt(c,o.title,tx,o.tag?o.y+46:o.y+PHD/2+1,o.tag?28:30,{col:NAVY,w:700,align:'left',maxW:o.w-(tx-o.x)-(o.right?210:30)});
+  if(o.right)txt(c,o.right,o.x+o.w-26,o.y+PHD/2+1,28,{col:o.accent,w:800,align:'right',maxW:200});
+  const cw=(o.w-28-(o.cols-1)*PPD)/o.cols;
+  o.items.forEach((it,i)=>{const col=o.cols>1?Math.floor(i/o.rows):0,r=o.cols>1?i%o.rows:i;
+    ldRow(c,o.x+14+col*(cw+PPD),o.y+PHD+4+PPD+r*o.rowH,cw,o.rowH-2,it,r%2===0,o.accent)});
+  return H;
+}
+const LDACC=['#b8923a','#7b889c','#a9693a'],LDPOS=['FIRST POSITION','SECOND POSITION','THIRD POSITION'],LDORD=['1','2','3'];
+function ldPodium(c,groups,yBase){
+  const order=[1,0,2].filter(i=>groups[i]),Hh=[262,226,198],W=310,gap=22,P=[['#f9e7a6','#b8923a'],['#f3f5f9','#8793a6'],['#f1c59c','#a9693a']];
+  let x=(LW-(order.length*W+(order.length-1)*gap))/2;
+  order.forEach(i=>{
+    const g=groups[i],h=Hh[i],y=yBase-h,cx=x+W/2;
+    c.save();c.shadowColor='rgba(11,27,63,.25)';c.shadowBlur=24;c.shadowOffsetY=10;rr(c,x,y,W,h,20);c.fillStyle=vg(c,y,y+h,P[i]);c.fill();c.restore();
+    c.save();rr(c,x,y,W,h,20);c.clip();c.fillStyle='rgba(255,255,255,.3)';c.beginPath();c.moveTo(x,y);c.lineTo(x+W*.75,y);c.lineTo(x,y+h*.8);c.closePath();c.fill();
+    txt(c,LDORD[i],cx,y+h-52,150,{f:SERIF,col:'rgba(11,27,63,.09)',w:700});c.restore();
+    rr(c,x,y,W,h,20);c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.85)';c.stroke();
+    c.beginPath();c.arc(cx,y+50,34,0,7);c.fillStyle=NAVY;c.fill();c.lineWidth=4;c.strokeStyle='#fff';c.stroke();
+    txt(c,LDORD[i],cx,y+52,38,{f:SERIF,col:i===0?'#f6e4a0':'#fff',w:700});
+    sp(c,4);txt(c,LDPOS[i],cx,y+108,16,{col:INK,w:800});sp(c,0);
+    txt(c,g.title,cx,y+138,30,{col:NAVY,w:800,maxW:W-30});
+    txt(c,pctTxt(g.pct)+'  ·  '+g.members.length+' student'+(g.members.length>1?'s':''),cx,y+168,20,{col:'rgba(11,27,63,.72)',w:600,maxW:W-30});
+    x+=W+gap;
+  });
+}
+function ldBoard1(d){
+  const[cv,c]=mkCanvas();ldPage(c,S().school||'Class Honour Board','Leaders Board',d.label,'Class '+S().cls+(S().section?' '+S().section:''));
+  const P=LD_PLAN;let y=360;
+  ldPodium(c,d.groups,y+262);y+=262+34;
+  const lay=d.groups.map(g=>{const cols=g.members.length>12?2:1;return{g,cols,rows:Math.ceil(g.members.length/cols)}});
+  const gap=22,tot=lay.reduce((a,l)=>a+l.rows,0);
+  const rowH=Math.max(32,Math.min(62,(P.bottom-y-lay.length*P.head-gap*(lay.length-1))/tot));
+  let n=0;
+  lay.forEach((l,gi)=>{
+    const items=l.g.members.map(r=>({n:++n,name:r.s.name,v:pctTxt(r.pct),p:r.pct}));
+    const H=ldCard(c,{x:100,y,w:1040,rows:l.rows,cols:l.cols,rowH,items,badge:LDORD[gi],tag:LDPOS[gi],accent:LDACC[gi],title:l.g.title,right:l.g.same?pctTxt(l.g.pct):l.g.members.length+' students'});
+    y+=H+gap;
+  });
+  ldFooter(c);ldFrame(c);return cv;
+}
+function ldBoard2(d,p,idx,tot){
+  const[cv,c]=mkCanvas();ldPage(c,'Good performers',lb.thr+'% & Above',d.label+(tot>1?`   ·   Page ${idx+1}/${tot}`:''),'Class '+S().cls+(S().section?' '+S().section:''));
+  const P=LD_PLAN;let y=356;
+  if(idx===0){
+    const all=d.groups.flatMap(g=>g.members).concat(d.rest),best=all.length?Math.max(...all.map(r=>r.pct)):null,low=all.length?Math.min(...all.map(r=>r.pct)):null;
+    const tl=[['Good performers',String(all.length),NAVY],['Highest',best==null?'–':pctTxt(best),'#1f7a52'],['Lowest on list',low==null?'–':pctTxt(low),'#b7791f']],tw=(1040-48)/3;
+    tl.forEach((b,i)=>{const bx=100+i*(tw+24);c.save();c.shadowColor='rgba(11,27,63,.13)';c.shadowBlur=18;c.shadowOffsetY=6;rr(c,bx,y,tw,92,16);c.fillStyle='#fff';c.fill();c.restore();
+      rr(c,bx,y,tw,92,16);c.lineWidth=1.5;c.strokeStyle=HAIR;c.stroke();c.fillStyle=b[2];c.fillRect(bx+16,y,tw-32,5);
+      txt(c,b[1],bx+tw/2,y+44,40,{col:b[2],w:800});sp(c,3);txt(c,b[0].toUpperCase(),bx+tw/2,y+76,14,{col:MUTC,w:700});sp(c,0)});
+  }
+  y=P.y0;
+  if(p.grp){
+    const gw=p.gCols===2?1040:700,items=p.grp.members.map((r,i)=>({n:i+1,name:r.s.name,v:p.grp.same?fn(r.got):pctTxt(r.pct),p:r.pct}));
+    ldCard(c,{x:(LW-gw)/2,y,w:gw,rows:p.gRows,cols:p.gCols,rowH:p.gRowH,items,badge:'3',tag:LDPOS[2],accent:LDACC[2],title:p.grp.title,right:p.grp.same?pctTxt(p.grp.pct):''});
+    y+=p.gH+P.gap;
+  }
+  if(p.items.length){
+    const rows=Math.ceil(p.items.length/2),rowH=Math.min(66,(P.bottom-y-P.head)/rows);
+    const items=p.items.map((r,i)=>({n:p.start+i+1,name:r.s.name,v:d.restSame?fn(r.got):pctTxt(r.pct),p:r.pct}));
+    y+=ldCard(c,{x:100,y,w:1040,rows,cols:2,rowH,items,tag:'HONOUR LIST',accent:'#1c3d86',title:lb.thr+'% and above'+(d.restSame?'  ·  out of '+d.restMax:''),right:d.rest.length+' students'})+P.gap;
+  }
+  if(idx===tot-1&&y+150<LH-210){
+    rr(c,100,y+10,1040,112,22);c.fillStyle=vg(c,y+10,y+122,['#12306b','#08153a']);c.fill();c.lineWidth=2.5;c.strokeStyle='rgba(246,228,160,.8)';c.stroke();
+    star5(c,170,y+66,20,'#f6e4a0',null);star5(c,1070,y+66,20,'#f6e4a0',null);
+    txt(c,'Congratulations!',LW/2,y+46,40,{f:SERIF,i:1,col:'#f6e4a0',w:700});txt(c,'Keep up the excellent work',LW/2,y+92,25,{col:'#fff',w:500});
+  }
+  ldFooter(c);ldFrame(c);return cv;
+}
+
+/* ---------- LEADERBOARD v4: matches the app theme (indigo / violet / sky, soft glass cards) ---------- */
+const TCC={ind:['#4338ca','#7c3aed','#0ea5e9'],vio:['#6d28d9','#9333ea','#ec4899']};
+const TCM=[{g:['#fde68a','#f59e0b'],t:'#78350f',a:'#b45309',n:'1',lab:'FIRST POSITION'},{g:['#f1f5f9','#94a3b8'],t:'#1e293b',a:'#475569',n:'2',lab:'SECOND POSITION'},{g:['#fdba74','#c2410c'],t:'#fff',a:'#c2410c',n:'3',lab:'THIRD POSITION'}];
+const TCH=100,TCV=16,TCP={y0:486,bottom:LH-176,minr:58,head:132,gap:22,gmax:68};
+const schoolTxt=()=>{const v=(S().school||'').trim();return v&&v!=='Your School Name'?v:''};
+const teacherTxt=()=>{const v=(S().teacher||'').trim();return v&&v!=='Teacher Name'?v:''};
+const classTxt=()=>'Class '+S().cls+(S().section?' '+S().section:'');
+function tcBg(c){
+  let g=c.createLinearGradient(0,0,LW,LH);g.addColorStop(0,'#eef1ff');g.addColorStop(.5,'#f7f3ff');g.addColorStop(1,'#e6f6ff');c.fillStyle=g;c.fillRect(0,0,LW,LH);
+  [[80,520,360,'rgba(129,140,248,.32)'],[1170,940,380,'rgba(103,232,249,.30)'],[260,1600,400,'rgba(244,184,255,.32)']].forEach(o=>{const r=c.createRadialGradient(o[0],o[1],10,o[0],o[1],o[2]);r.addColorStop(0,o[3]);r.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=r;c.fillRect(0,0,LW,LH)});
+  c.strokeStyle='rgba(99,102,241,.06)';c.lineWidth=1;for(let x=0;x<LW;x+=56){c.beginPath();c.moveTo(x,0);c.lineTo(x,LH);c.stroke()}for(let y=0;y<LH;y+=56){c.beginPath();c.moveTo(0,y);c.lineTo(LW,y);c.stroke()}
+  let sd=7;const rn=()=>(sd=(sd*9301+49297)%233280)/233280,cl=['#6366f1','#8b5cf6','#22d3ee','#f59e0b','#ec4899','#10b981'];
+  for(let i=0;i<70;i++){const x=rn()*LW,y=rn()*LH,z=5+rn()*9;c.save();c.translate(x,y);c.rotate(rn()*6.28);c.globalAlpha=.28+rn()*.3;c.fillStyle=cl[i%6];if(i%3===0){c.beginPath();c.arc(0,0,z/2,0,7);c.fill()}else c.fillRect(-z/2,-z/4,z,z/2);c.restore()}
+}
+function tcHero(c,cols,kicker,title,pillTxt,ctx){
+  const x=56,y=56,w=LW-112,h=282;
+  c.save();c.shadowColor='rgba(79,70,229,.45)';c.shadowBlur=44;c.shadowOffsetY=20;rr(c,x,y,w,h,42);
+  let g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,cols[0]);g.addColorStop(.5,cols[1]);g.addColorStop(1,cols[2]);c.fillStyle=g;c.fill();c.restore();
+  c.save();rr(c,x,y,w,h,42);c.clip();
+  [[x+w-60,y-70,340,'rgba(255,255,255,.34)'],[x+260,y+h+70,320,'rgba(34,211,238,.45)'],[x+60,y+40,200,'rgba(255,255,255,.14)']].forEach(o=>{const r=c.createRadialGradient(o[0],o[1],5,o[0],o[1],o[2]);r.addColorStop(0,o[3]);r.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=r;c.fillRect(x,y,w,h)});
+  c.restore();rr(c,x,y,w,h,42);c.lineWidth=3;const rg=c.createLinearGradient(x,y,x+w,y);rg.addColorStop(0,'#fde68a');rg.addColorStop(.5,'rgba(255,255,255,.7)');rg.addColorStop(1,'#f59e0b');c.strokeStyle=rg;c.stroke();rr(c,x+9,y+9,w-18,h-18,34);c.lineWidth=1.2;c.strokeStyle='rgba(255,255,255,.3)';c.stroke();
+  [[x+70,y+60,12],[x+w-80,y+70,14],[x+120,y+h-50,9],[x+w-150,y+h-60,10],[x+w/2-330,y+120,8],[x+w/2+330,y+110,8]].forEach(a=>star5(c,a[0],a[1],a[2],'rgba(255,255,255,.75)',null));
+  if(kicker){sp(c,5);c.font=`700 19px ${F_EN}`;const kw=Math.min(w-120,c.measureText(kicker.toUpperCase()).width+54);rr(c,LW/2-kw/2,y+30,kw,40,20);c.fillStyle='rgba(255,255,255,.18)';c.fill();c.lineWidth=1.5;c.strokeStyle='rgba(255,255,255,.4)';c.stroke();txt(c,kicker.toUpperCase(),LW/2,y+51,19,{col:'#fff',w:700,maxW:kw-30});sp(c,0)}
+  c.save();c.shadowColor='rgba(15,10,70,.35)';c.shadowBlur=18;c.shadowOffsetY=6;txt(c,title,LW/2,y+138,92,{col:'#fff',w:800,maxW:w-120});c.restore();
+  c.font=`700 25px ${F_EN}`;const pw=Math.min(w-160,c.measureText(pillTxt).width+64);
+  c.save();c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=18;c.shadowOffsetY=6;rr(c,LW/2-pw/2,y+185,pw,50,25);c.fillStyle='#fff';c.fill();c.restore();
+  txt(c,pillTxt,LW/2,y+211,25,{col:cols[0],w:700,maxW:pw-40});
+  txt(c,ctx,LW/2,y+260,20,{col:'rgba(255,255,255,.88)',w:600,maxW:w-120});
+}
+function tcFooter(c,note){
+  const y=LH-104;c.lineWidth=1.6;c.strokeStyle='rgba(99,102,241,.35)';
+  [[110,430],[810,1130]].forEach(l=>{c.beginPath();c.moveTo(l[0],y);c.lineTo(l[1],y);c.stroke()});
+  const t=teacherTxt();if(t)txt(c,t,270,y-20,25,{col:'#1e1b4b',w:700,maxW:300});
+  sp(c,3);txt(c,'CLASS TEACHER',270,y+26,15,{col:'#6b7396',w:700});txt(c,'PRINCIPAL',970,y+26,15,{col:'#6b7396',w:700});sp(c,0);
+  c.font=`700 19px ${F_EN}`;const txtv=note||(classTxt()+'  ·  '+sdate(today())),pw=c.measureText(txtv).width+48;
+  rr(c,LW/2-pw/2,y-24,pw,48,24);c.fillStyle='rgba(255,255,255,.85)';c.fill();c.lineWidth=1.5;c.strokeStyle='rgba(99,102,241,.25)';c.stroke();
+  txt(c,txtv,LW/2,y+1,19,{col:'#4338ca',w:700});
+  let g=c.createLinearGradient(0,0,LW,0);g.addColorStop(0,'#4338ca');g.addColorStop(.5,'#7c3aed');g.addColorStop(1,'#0ea5e9');c.fillStyle=g;c.fillRect(0,LH-12,LW,12);
+}
+function tcChip(c,x,y,w,h,it,g,tone){
+  rr(c,x,y,w,h,18);c.fillStyle='rgba(99,102,241,.06)';c.fill();c.lineWidth=1.5;c.strokeStyle='rgba(99,102,241,.16)';c.stroke();
+  const r=h*.33,cy=y+h/2;
+  c.beginPath();c.arc(x+r+14,cy,r,0,7);const gg=c.createLinearGradient(x,y,x+h,y+h);gg.addColorStop(0,g[0]);gg.addColorStop(1,g[1]);c.fillStyle=gg;c.fill();
+  txt(c,String(it.n),x+r+14,cy+1,Math.min(r*1.0,22),{col:'#fff',w:800});
+  const vs=Math.min(26,h*.4);c.direction='ltr';c.font=`800 ${vs}px ${F_EN}`;const pw=Math.max(c.measureText(it.v).width+30,70),ph=h*.58;
+  const px=x+w-pw-12;rr(c,px,cy-ph/2,pw,ph,ph/2);
+  c.fillStyle=tone==='g'?'rgba(22,163,74,.15)':'rgba(79,70,229,.14)';c.fill();c.lineWidth=1.3;c.strokeStyle=tone==='g'?'rgba(22,163,74,.35)':'rgba(79,70,229,.32)';c.stroke();
+  txt(c,it.v,px+pw/2,cy+1,vs,{col:tone==='g'?'#15803d':'#4338ca',w:800});
+  const nx0=x+r*2+34,nx1=px-12;nameTxt(c,it.name,(nx0+nx1)/2,cy,Math.min(34,h*.5),nx1-nx0);
+}
+function tcCard(c,o){
+  const H=TCH+TCV*2+o.rows*o.rowH,g=o.g||['#6366f1','#8b5cf6'],tc2=o.badgeCol||'#fff';
+  c.save();c.shadowColor=hexA(o.accent,.28);c.shadowBlur=38;c.shadowOffsetY=14;rr(c,o.x,o.y,o.w,H,30);c.fillStyle='#fff';c.fill();c.restore();
+  c.save();rr(c,o.x,o.y,o.w,H,30);c.clip();
+  let hg=c.createLinearGradient(o.x,0,o.x+o.w,0);hg.addColorStop(0,hexA(g[0],.34));hg.addColorStop(.6,hexA(g[1],.10));hg.addColorStop(1,hexA(g[1],.03));c.fillStyle=hg;c.fillRect(o.x,o.y,o.w,TCH);
+  let sg=c.createLinearGradient(0,o.y,0,o.y+H);sg.addColorStop(0,g[0]);sg.addColorStop(1,g[1]);c.fillStyle=sg;c.fillRect(o.x,o.y,12,H);
+  c.fillStyle=hexA(o.accent,.28);c.fillRect(o.x+12,o.y+TCH,o.w,2);
+  c.restore();
+  rr(c,o.x,o.y,o.w,H,30);c.lineWidth=2;c.strokeStyle=hexA(o.accent,.38);c.stroke();
+  const cy=o.y+TCH/2;
+  c.save();c.shadowColor=hexA(o.accent,.55);c.shadowBlur=18;c.shadowOffsetY=6;c.beginPath();c.arc(o.x+66,cy,34,0,7);const gg=c.createLinearGradient(o.x+32,cy-34,o.x+100,cy+34);gg.addColorStop(0,g[0]);gg.addColorStop(1,g[1]);c.fillStyle=gg;c.fill();c.restore();
+  c.beginPath();c.arc(o.x+66,cy,34,0,7);c.lineWidth=4;c.strokeStyle='#fff';c.stroke();
+  txt(c,o.badge||'★',o.x+66,cy+2,o.badge&&o.badge.length===1&&o.badge!=='★'?38:30,{col:tc2,w:900});
+  let pw=0,rt=o.right;
+  if(rt){c.font=`900 28px ${F_EN}`;c.direction='ltr';pw=Math.min(240,c.measureText(rt).width+44);
+    c.save();c.shadowColor=hexA(o.accent,.4);c.shadowBlur=14;c.shadowOffsetY=5;rr(c,o.x+o.w-pw-26,cy-26,pw,52,26);const pg=c.createLinearGradient(o.x,0,o.x+o.w,0);pg.addColorStop(0,g[0]);pg.addColorStop(1,g[1]);c.fillStyle=pg;c.fill();c.restore();
+    txt(c,rt,o.x+o.w-pw/2-26,cy+2,28,{col:tc2,w:900,maxW:pw-24})}
+  const tx=o.x+118,mw=o.w-118-(pw?pw+52:30);
+  if(o.tag){sp(c,3);txt(c,o.tag,tx,cy-18,30,{col:o.accent,w:900,align:'left',maxW:mw});sp(c,0);
+    txt(c,o.title,tx,cy+22,25,{col:'#475569',w:600,align:'left',maxW:mw})}
+  else txt(c,o.title,tx,cy+2,32,{col:'#1e1b4b',w:800,align:'left',maxW:mw});
+  const gapx=14,cw=(o.w-44-(o.cols-1)*gapx)/o.cols;
+  o.items.forEach((it,i)=>{const col=o.cols>1?Math.floor(i/o.rows):0,r=o.cols>1?i%o.rows:i;
+    tcChip(c,o.x+28+col*(cw+gapx),o.y+TCH+TCV+r*o.rowH,cw,o.rowH-10,it,g,o.tone)});
+  return H;
+}
+function tcPodium(c,groups,y0,tall){
+  const order=[1,0,2].filter(i=>groups[i]),Hh=[tall,tall-26,tall-40],W=316,gap=24;
+  let x=(LW-(order.length*W+(order.length-1)*gap))/2;
+  order.forEach(i=>{
+    const g=groups[i],m=TCM[i],h=Hh[i],y=y0+tall-h,cx=x+W/2;
+    c.save();c.shadowColor=i===0?'rgba(245,158,11,.4)':'rgba(67,56,202,.2)';c.shadowBlur=30;c.shadowOffsetY=12;rr(c,x,y,W,h,28);
+    const bg=c.createLinearGradient(x,y,x,y+h);bg.addColorStop(0,i===0?'rgba(254,243,199,.98)':'rgba(255,255,255,.96)');bg.addColorStop(1,'rgba(255,255,255,.94)');c.fillStyle=bg;c.fill();c.restore();
+    rr(c,x,y,W,h,28);c.lineWidth=2;c.strokeStyle=hexA(m.a,.4);c.stroke();
+    c.save();rr(c,x,y,W,h,28);c.clip();const tg=c.createLinearGradient(x,0,x+W,0);tg.addColorStop(0,m.g[0]);tg.addColorStop(1,m.g[1]);c.fillStyle=tg;c.fillRect(x,y,W,8);c.restore();
+    c.save();c.shadowColor=hexA(m.a,.5);c.shadowBlur=18;c.shadowOffsetY=6;c.beginPath();c.arc(cx,y+58,36,0,7);const mg=c.createLinearGradient(cx-36,y+22,cx+36,y+94);mg.addColorStop(0,m.g[0]);mg.addColorStop(1,m.g[1]);c.fillStyle=mg;c.fill();c.restore();
+    c.beginPath();c.arc(cx,y+58,36,0,7);c.lineWidth=3.5;c.strokeStyle='#fff';c.stroke();
+    txt(c,m.n,cx,y+60,42,{col:m.t,w:800});
+    if(i===0){c.save();c.translate(cx,y+14);c.beginPath();c.moveTo(-26,6);c.lineTo(-30,-14);c.lineTo(-14,-2);c.lineTo(0,-20);c.lineTo(14,-2);c.lineTo(30,-14);c.lineTo(26,6);c.closePath();c.fillStyle='#f59e0b';c.fill();c.lineWidth=2.5;c.strokeStyle='#fff';c.lineJoin='round';c.stroke();c.restore()}
+    sp(c,3);txt(c,m.lab,cx,y+118,22,{col:m.a,w:900,maxW:W-24});sp(c,0);
+    txt(c,g.title,cx,y+152,28,{col:'#334155',w:700,maxW:W-30});
+    txt(c,pctTxt(g.pct)+'  ·  '+g.members.length+' student'+(g.members.length>1?'s':''),cx,y+184,19,{col:'#64748b',w:600,maxW:W-30});
+    x+=W+gap;
+  });
+}
+function tcBoard1(d){
+  const[cv,c]=mkCanvas();tcBg(c);tcHero(c,TCC.ind,schoolTxt(),'Leaders Board',d.label,classTxt());
+  const tall=244;tcPodium(c,d.groups,372,tall);let y=372+tall+36;
+  const lay=d.groups.map(g=>{const cols=g.members.length>14?3:2;return{g,cols,rows:Math.ceil(g.members.length/cols)}});
+  const gap=22,tot=lay.reduce((a,l)=>a+l.rows,0),avail=LH-176-y;
+  const rowH=Math.max(46,Math.min(70,(avail-lay.length*(TCH+TCV*2)-gap*(lay.length-1))/tot));
+  let n=0;
+  lay.forEach((l,gi)=>{
+    const m=TCM[gi],items=l.g.members.map(r=>({n:++n,name:r.s.name,v:pctTxt(r.pct)}));
+    y+=tcCard(c,{x:100,y,w:1040,rows:l.rows,cols:l.cols,rowH,items,badge:m.n,badgeCol:m.t,g:m.g,tag:m.lab,accent:m.a,tone:'g',title:l.g.title,right:l.g.same?pctTxt(l.g.pct):l.g.members.length+' students'})+gap;
+  });
+  tcFooter(c);return cv;
+}
+function tcBoard2(d,p,idx,tot){
+  const[cv,c]=mkCanvas();tcBg(c);tcHero(c,TCC.vio,schoolTxt()||'After the top three',lb.thr+'% & Above',d.label+(tot>1?`  ·  Page ${idx+1}/${tot}`:''),classTxt()+'  ·  After Top 3 Positions');
+  const P=TCP;let y=364;
+  if(idx===0){
+    const n=d.rest.length,bx=100,bw=1040,bh=96;
+    c.save();c.shadowColor='rgba(124,58,237,.22)';c.shadowBlur=26;c.shadowOffsetY=8;rr(c,bx,y,bw,bh,28);c.fillStyle='rgba(255,255,255,.95)';c.fill();c.restore();
+    rr(c,bx,y,bw,bh,28);c.lineWidth=1.6;c.strokeStyle='rgba(124,58,237,.25)';c.stroke();
+    c.save();c.shadowColor='rgba(124,58,237,.45)';c.shadowBlur=16;c.shadowOffsetY=5;c.beginPath();c.arc(bx+68,y+bh/2,38,0,7);const cg=c.createLinearGradient(bx+30,y,bx+106,y+bh);cg.addColorStop(0,'#7c3aed');cg.addColorStop(1,'#ec4899');c.fillStyle=cg;c.fill();c.restore();
+    c.beginPath();c.arc(bx+68,y+bh/2,38,0,7);c.lineWidth=3.5;c.strokeStyle='#fff';c.stroke();
+    txt(c,String(n),bx+68,y+bh/2+2,n>99?30:40,{col:'#fff',w:800});
+    txt(c,(n===1?'student':'students')+' scored '+lb.thr+'% and above',bx+130,y+38,32,{col:'#1e1b4b',w:800,align:'left',maxW:bw-170});
+    txt(c,'Excluding the top 3 positions',bx+130,y+73,20,{col:'#6b7396',w:600,align:'left',maxW:bw-170});
+  }
+  y=P.y0;
+  if(p.items.length){
+    const rows=Math.ceil(p.items.length/2),rowH=Math.min(68,(P.bottom-y-P.head)/rows);
+    const items=p.items.map((r,i)=>({n:p.start+i+1,name:r.s.name,v:d.restSame?fn(r.got):pctTxt(r.pct)}));
+    y+=tcCard(c,{x:100,y,w:1040,rows,cols:2,rowH,items,badge:'★',g:['#7c3aed','#ec4899'],tag:'AFTER TOP 3 POSITIONS',accent:'#7c3aed',tone:'i',title:lb.thr+'% and above'+(d.restSame?'  ·  out of '+d.restMax:''),right:d.rest.length+(d.rest.length===1?' student':' students')})+P.gap;
+  }
+  if(idx===tot-1&&y+130<LH-190){
+    c.save();c.shadowColor='rgba(124,58,237,.4)';c.shadowBlur=26;c.shadowOffsetY=10;rr(c,100,y+6,1040,100,28);const g=c.createLinearGradient(100,0,1140,0);g.addColorStop(0,TCC.vio[0]);g.addColorStop(.6,TCC.vio[1]);g.addColorStop(1,TCC.vio[2]);c.fillStyle=g;c.fill();c.restore();
+    txt(c,'Congratulations!',LW/2,y+42,36,{col:'#fff',w:800});txt(c,'Keep up the excellent work',LW/2,y+80,22,{col:'rgba(255,255,255,.9)',w:600});
+  }
+  tcFooter(c);return cv;
+}
+
 /* ---------- view ---------- */
 function vLeader(){
   const sc=lbScopes();
   if(!data.students.length||!sc.length)return `<div class="bar"><h2>Leaderboard</h2></div><div class="empty">Add students and enter some marks first – the leaderboard is calculated automatically.</div>`;
-  if(!sc.some(x=>x[0]===lb.scope))lb.scope=[selMonth,...sc.map(x=>x[0]).reverse()].find(k=>sc.some(x=>x[0]===k));
-  lb.style='pro';lb.rep3=true;lb.sort='marks';
+  if(!sc.some(x=>x[0]===lb.scope))lb.scope=(lastTest()||{}).id||sc[0][0];
   return `<div class="bar"><h2>${ic('trophy',26)} Leaderboard</h2><span class="sp"></span>
    <button class="btn pri" onclick="lbPdf('download')">⬇ Download PDF</button>${canShareFile()?`<button class="btn grn" onclick="lbPdf('share')">Share</button>`:''}</div>
    <div class="card pad noprint"><div class="grid2">
-    <label class="f">Month<select onchange="lbSet('scope',this.value)">${sc.map(([k,l])=>`<option value="${k}" ${k===lb.scope?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
-    ${RO?'':`<label class="f">Honour list: students with at least (%)<input type="number" min="1" max="100" value="${lb.thr}" onchange="lbSet('thr',this.value)"></label>`}</div></div>
+    <label class="f">Test (latest is selected)<select onchange="lbSet('scope',this.value)">${sc.map(([k,l])=>`<option value="${k}" ${k===lb.scope?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+    </div>
+    <div class="lbhint">${ic('star',18)}<span>Shows only the good performers of the chosen test – the top three positions on page 1, then everyone else at or above ${lb.thr}% on page 2.</span></div></div>
    <div class="lbprev" id="lbPrev"><div class="empty">Preparing boards…</div></div>`;
 }
 function lbSet(k,v){lb[k]=k==='thr'?Math.min(100,Math.max(1,num(v)||80)):k==='rep3'?!!v:v;render()}
-function lbOpen(){lb.scope=mTab==='year'?'all':selMonth;go('leader')}
+function lbOpen(){const ts=mTab==='year'?[]:testsOf(selMonth).slice().sort((a,b)=>(b.date||b.month).localeCompare(a.date||a.month));lb.scope=ts.length?ts[0].id:(lastTest()||{}).id;go('leader')}
 async function drawLB(){
   const tok=++lbTok;let box=$('lbPrev');if(!box)return;
   const d=lbCalc();
-  if(!d.groups.length){lbPages=[];box.innerHTML='<div class="empty">No marks found for this selection yet.</div>';return}
+  if(!d.groups.length){lbPages=[];box.innerHTML=`<div class="empty">No student reached ${lb.thr}% in this test yet.</div>`;return}
   await loadKids();
   if(tok!==lbTok)return;box=$('lbPrev');if(!box)return;
-  const pro=lb.style==='pro',p2=plan2(d,pro?PRO_PLAN:{});
-  lbPages=[(pro?board1Pro:board1)(d),...p2.map((p,i)=>(pro?board2Pro:board2)(d,p,i,p2.length))];
+  const p2=plan2(d,TCP);
+  lbPages=[tcBoard1(d),...p2.map((p,i)=>tcBoard2(d,p,i,p2.length))];
   box.innerHTML='';lbPages.forEach(cv=>{cv.className='lbc';box.appendChild(cv)});
 }
 const canShareFile=()=>{try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]}))}catch(e){return false}};
@@ -1723,7 +2251,7 @@ async function lbPdf(mode){
   try{
     const imgs=[];
     for(const cv of lbPages){const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));imgs.push({data:new Uint8Array(await b.arrayBuffer()),w:cv.width,h:cv.height})}
-    const blob=buildPdf(imgs),lab=(lb.scope==='all'?'Overall':mlabel(lb.scope)).replace(/\s+/g,'-'),name='Class-'+S().cls+'-Leaderboard-'+lab+'-'+today()+'.pdf';
+    const blob=buildPdf(imgs),lab=((data.tests.find(x=>x.id===lb.scope)||{title:'Test'}).title).replace(/[^\w\u0600-\u06FF]+/g,'-'),name='Class-'+S().cls+'-Leaderboard-'+lab+'-'+today()+'.pdf';
     if(mode==='share'&&canShareFile()){
       try{await navigator.share({files:[new File([blob],name,{type:'application/pdf'})],title:'Leaderboard'});toast('Shared');return}
       catch(e){if(e&&e.name==='AbortError')return}
@@ -1732,9 +2260,96 @@ async function lbPdf(mode){
   }catch(e){toast('Could not create the PDF on this device')}
 }
 
-render();
-if(pending)offerRestore();
+/* ================= CLOUD: Firebase login, automatic saving, live parent view ================= */
+function loadScript(u){return new Promise((res,rej)=>{const e=document.createElement('script');e.src=u;e.onload=res;e.onerror=()=>rej(new Error('load'));document.head.appendChild(e)})}
+function cloudQueue(){
+  if(!CLOUD||RO||!cloudReady)return;
+  cst='saving';dirty=true;badge();clearTimeout(ctimer);ctimer=setTimeout(cloudSave,1200);
+}
+function pubData(){
+  const v=JSON.parse(JSON.stringify(data));delete v.viewer;delete v.loading;v.sample=false;
+  v.students.forEach(s=>{delete s.phone});
+  v.tests=v.tests.filter(t=>Object.values(t.marks||{}).some(m=>Object.keys(m).length));
+  v.viewer={hideClass:true,exportedAt:today()};v.updatedAt=Date.now();return v;
+}
+async function cloudSave(){
+  if(!cloudReady)return;clearTimeout(ctimer);
+  try{
+    const d=JSON.parse(JSON.stringify(data));delete d.viewer;delete d.loading;
+    await cdb.collection('register').doc('main').set({json:JSON.stringify(d),updatedAt:d.updatedAt||Date.now()});
+    await cdb.collection('public').doc('viewer').set({json:JSON.stringify(pubData()),updatedAt:Date.now()});
+    cst='saved';dirty=false;
+  }catch(e){cst='error';ctimer=setTimeout(cloudSave,10000)}
+  badge();
+}
+window.addEventListener('online',()=>{if(CLOUD&&!RO&&cst==='error')cloudSave()});
+function showLogin(msg){
+  $('modal').innerHTML=`<div class="overlay"><div class="sheet" style="max-width:420px"><h2>${ic('users',22)} Teacher login</h2>
+   <p class="mut" style="margin-top:0">Sign in to open and edit the class register.</p>
+   <label class="f">Email<input id="lgE" type="email" autocomplete="username"></label><br>
+   <label class="f">Password<input id="lgP" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+   <p id="lgM" style="color:var(--red);min-height:20px;margin:10px 0 0">${esc(msg||'')}</p>
+   <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:8px"><button class="btn" onclick="resetPw()">Forgot password</button><button class="btn pri" onclick="doLogin()">Sign in</button></div></div></div>`;
+}
+async function doLogin(){
+  const e=$('lgE').value.trim(),p=$('lgP').value;if(!e||!p){$('lgM').textContent='Enter email and password.';return}
+  $('lgM').textContent='Signing in…';
+  try{await cauth.signInWithEmailAndPassword(e,p)}catch(x){$('lgM').textContent='Wrong email or password.'}
+}
+async function resetPw(){
+  const e=($('lgE').value||'').trim()||prompt('Your teacher email');if(!e)return;
+  try{await cauth.sendPasswordResetEmail(e);$('lgM').style.color='var(--green)';$('lgM').textContent='Password reset email sent.'}catch(x){$('lgM').textContent='Could not send the email.'}
+}
+function cloudSignOut(){
+  if(!confirm('Sign out? Your data stays safe online.'))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  cauth.signOut().then(()=>location.reload());
+}
+function parentLink(){
+  const u=location.origin+location.pathname+'?parent';
+  if(navigator.share){navigator.share({title:'Class results',url:u}).catch(()=>{});return}
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Parent link copied'),()=>prompt('Parent link',u));else prompt('Parent link',u);
+}
+function teacherStart(){
+  cauth=firebase.auth();render();
+  cauth.onAuthStateChanged(async u=>{
+    if(!u){cloudReady=false;cst='connecting';badge();showLogin();return}
+    closeModal();cst='connecting';badge();
+    try{
+      const snap=await cdb.collection('register').doc('main').get();
+      if(snap.exists){
+        data=JSON.parse(snap.data().json);if(!data.att)data.att={};pending=null;
+        try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+        cloudReady=true;cst='saved';dirty=false;
+      }else{
+        const seed=pending||data;pending=null;data=seed;delete data.viewer;data.sample=false;data.updatedAt=Date.now();
+        cloudReady=true;await cloudSave();toast('Your existing data was uploaded to the cloud');
+      }
+      selMonth=defMonth();render();
+    }catch(e){
+      cauth.signOut();showLogin('This account is not allowed, or the cloud rules are not set up yet.');
+    }
+  });
+}
+function parentStart(){
+  cdb.collection('public').doc('viewer').onSnapshot(snap=>{
+    if(!snap.exists){data.loading=false;render();return}
+    const d=JSON.parse(snap.data().json);d.viewer=d.viewer||{hideClass:true,exportedAt:''};d.viewer.hideClass=true;
+    data=d;if(!chipKeys().includes(selMonth))selMonth=defMonth();render();
+  },()=>{data.loading=false;render();toast('Could not load results')});
+}
+async function boot(){
+  render();
+  if(!CLOUD){if(pending)offerRestore();return}
+  try{
+    const B='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+    await loadScript(B+'app-compat.js');
+    await Promise.all([loadScript(B+'firestore-compat.js')].concat(PARENT?[]:[loadScript(B+'auth-compat.js')]));
+    firebase.initializeApp(FB_CONFIG);cdb=firebase.firestore();
+  }catch(e){cst='error';badge();toast('Could not connect to the cloud. Check your internet and reload.');if(PARENT){data.loading=false;render()}return}
+  if(PARENT)parentStart();else teacherStart();
+}
+boot();
 </script>
-
-
-</body></html>
+</body>
+</html>
