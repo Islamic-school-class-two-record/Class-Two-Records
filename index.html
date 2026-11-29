@@ -1240,6 +1240,16 @@ button.ym.t0 small,button.ym.t3 small,button.ym.t5 small{color:var(--mut);font-w
 [data-theme=dark] .lbh-tag.gold .lbh-ct{color:#a5b4fc}
 [data-theme=dark] .lbh-tag.on .lbh-ct{color:#7dd3fc}
 .lbh-ct{font-weight:900}
+.atmt.cmp{margin:0 0 12px;padding:0;gap:0;background:transparent;border:0;box-shadow:none;display:flex;align-items:center;position:relative}
+.atmt.cmp .atmt-l{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--accent);pointer-events:none;display:flex;z-index:1}
+.atmt.cmp select{width:100%;padding:13px 16px 13px 46px;border-radius:16px;font-weight:800;font-size:15px}
+.ath{padding:16px 18px 18px;margin-bottom:6px}
+.ath-r{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ath-l{display:flex;flex-direction:column;line-height:1.15}
+.ath-k{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ath-v{font-size:44px;font-weight:900;letter-spacing:-.03em;margin:2px 0}
+.ath-l small{font-size:12.5px;color:var(--mut)}
+.ath-b{white-space:nowrap}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://apis.google.com/js/api.js?onload=__iframefcb613213" type="text/javascript" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script></head>
 <body>
@@ -2383,8 +2393,14 @@ function copyNum(n){
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(n).then(ok,fb);else fb();
 }
 const telOf=p=>String(p||'').replace(/[^\d+]/g,'');
+/* "yesterday" = the last school day before today on which attendance was taken (skips weekends/holidays/unmarked days) */
+function prevAttDay(){
+  let d=dAdd(today(),-1);
+  for(let i=0;i<45;i++){const r=data.att[d];if(r&&!r.h&&Object.keys(r.s||{}).length)return d;d=dAdd(d,-1)}
+  return dAdd(today(),-1);
+}
 function attYesterday(){
-  const d=dAdd(today(),-1),r=data.att[d],c={P:0,A:0,L:0};studs().forEach(x=>{const k=attC(d,x.id);if(k)c[k]++});
+  const d=prevAttDay(),r=data.att[d],c={P:0,A:0,L:0};studs().forEach(x=>{const k=attC(d,x.id);if(k)c[k]++});
   const n=c.P+c.A+c.L,why=attWE(d)?'Weekend':r&&r.h?'Holiday':n?'':'Not marked';
   return `<button class="card pad yday noprint" onclick="attOpenDay('${d}')"><span class="ydh"><b>Yesterday’s attendance</b><small>${esc(dLong(d))}</small></span>${why?`<span class="pill ${why==='Not marked'?'t3':'tn'}">${why}</span>`:atTiles([['t2','Marked',n],['t0','Present',c.P],['t5','Absent',c.A],['t3','Leave',c.L]])}</button>`;
 }
@@ -2410,7 +2426,7 @@ function vAttMark(){
 function vAttendance(){
   if(hc())at.tab='report';
   const seg=hc()?'':`<div class="seg segfull noprint" style="margin-bottom:14px"><button class="${at.tab==='mark'?'on':''}" onclick="at.tab='mark';render()">${RO?'Daily list':'Take attendance'}</button><button class="${at.tab==='report'?'on':''}" onclick="at.tab='report';at.who='class';at.per='month';at.mo=today().slice(0,7);at.q='';render()">Attendance Report</button></div>`;
-  return seg+(at.tab==='mark'&&!hc()?vAttMark():vAttReport());
+  return seg+(at.tab==='mark'&&!hc()?(HEAD?vAttDay():vAttMark()):vAttReport());
 }
 const atTiles=a=>`<div class="atg4">${a.map(([c,l,v])=>`<div class="pill ${c}"><b>${v}</b><small>${l}</small></div>`).join('')}</div>`;
 const atBtns=a=>a.length?`<div class="atbtn" style="grid-template-columns:repeat(${a.length},1fr)">${a.join('')}</div>`:'';
@@ -2521,7 +2537,7 @@ function attMonthSelect(){
 }
 function attMonthTop(){
   const mos=[...new Set([...months(),...attCalMonths(),today().slice(0,7),at.mo])].sort().reverse();
-  return `<label class="atmt noprint"><span class="atmt-l">${ic('cal',16)} Select month</span><select onchange="at.mo=this.value;render()">${mos.map(k=>`<option value="${k}" ${k===at.mo?'selected':''}>${esc(mlabel(k))}</option>`).join('')}</select></label>`;
+  return `<label class="atmt cmp noprint" aria-label="Select month"><span class="atmt-l">${ic('cal',18)}</span><select onchange="at.mo=this.value;render()">${mos.map(k=>`<option value="${k}" ${k===at.mo?'selected':''}>${esc(mlabel(k))}</option>`).join('')}</select></label>`;
 }
 function attStuCals(r,days){
   const work=days.filter(d=>!data.att[d].h),sd=attSchoolDays(r,days);
@@ -2548,12 +2564,10 @@ function attClassMain(r,days,work,sd){
   }
   let top=empty;
   if(rows.length){
-    const bar=v=>`<div class="kbar"><u style="width:${Math.max(0,Math.min(100,v))}%"></u></div>`;
-    top=`<div class="stats atst"><div class="stat k-ca ${attCls(avg)}"><i class="ki">${ic('chart',18)}</i><b>${fp(avg)}</b><span>Monthly class<br>attendance percentage</span>${bar(avg)}</div>
-     <button class="stat sbtn k-ls" onclick="attList()"><i class="ki">☰</i><b>${rows.length}</b><span>All students<br>monthly attendance</span><i class="sbh">Tap to see →</i></button></div>`;
+    const cl=attCls(avg);
+    top=`<div class="card ath"><div class="ath-r"><div class="ath-l"><span class="ath-k">Class attendance</span><b class="ath-v" style="color:var(--${cl}f)">${fp(avg)}</b><small>${sd} school day${sd===1?'':'s'}</small></div><button class="btn sm ath-b" onclick="attList()">All students ${ic('chart',14)}</button></div><div class="kbar"><u style="width:${Math.max(0,Math.min(100,avg))}%"></u></div></div>`;
   }
-  const ovh=`<div class="atov"><div class="atov-t">Class Attendance Overview</div><div class="atov-m">${ic('cal',16)}<mark>${esc(r.label)}</mark></div></div>`;
-  return attMonthTop()+ovh+top+`<div class="h3s dsec dsec-S"><span class="dsec-b"></span><span class="dsec-t">Student-wise attendance</span><span class="dsec-n">${rows.length}</span></div>`+attSearchBox('.mcal')+(days.length?attStuCals(r,days)+none:'');
+  return attMonthTop()+top+`<div class="h3s dsec dsec-S"><span class="dsec-b"></span><span class="dsec-t">Students</span><span class="dsec-n">${rows.length}</span></div>`+attSearchBox('.mcal')+(days.length?attStuCals(r,days)+none:'');
 }
 function attList(){
   const r=attRange(),days=attDaysIn(r),work=days.filter(d=>!data.att[d].h),sd=attSchoolDays(r,days),rk=overallRanks(),N=data.students.length;
@@ -2640,7 +2654,7 @@ function attAbsList(d,label){const r=data.att[d];if(!r||r.h||attWE(d)||!Object.k
   return `<div class="absTop"><b class="abs-red">${label} · Absent (${ab.length})</b>${ab.length?ab.map(s=>`<button class="chip red" onclick="openAtt('${s.id}')">${esc(s.name)}</button>`).join(''):'<span class="chip">Nobody absent ✓</span>'}</div>`}
 function vProfile(){return data.students.some(x=>x.id===selStudent)?vDetail(selStudent,true):`<div class="empty">Student not found.</div>`}
 function attHomeCard(){
-  const t=today(),y=dAdd(t,-1),rt=data.att[t],done=attWE(t)||!!(rt&&(rt.h||Object.keys(rt.s||{}).length));
+  const t=today(),y=prevAttDay(),rt=data.att[t],done=attWE(t)||!!(rt&&(rt.h||Object.keys(rt.s||{}).length));
   return `<div class="card pad"><div class="ch-t"><i class="am">${ic('cal',18)}</i>Attendance</div><p class="mut" style="margin:0 0 10px;font-size:12.5px">Tap Today or Yesterday to see the full list and absent students.</p><div class="ad-grid">${attDayBox(t,'Today')}${attDayBox(y,'Yesterday')}</div>
    <div class="ad-btns">${RO||done?'':`<button class="btn pri" onclick="at.tab='mark';at.date=today();go('attendance')">Take today's attendance</button>`}<button class="btn" onclick="at.tab='report';at.per='month';at.who='class';go('attendance')">Full attendance record →</button></div></div>`;
 }
