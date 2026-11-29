@@ -1191,6 +1191,55 @@ button.ym.t0 small,button.ym.t3 small,button.ym.t5 small{color:var(--mut);font-w
 /* day list: glass red absent cards */
 .dayrow.dr2.abs{background:linear-gradient(135deg,rgba(239,68,68,.10),rgba(244,63,94,.04) 55%,rgba(239,68,68,.08)),rgba(255,241,242,.38);border-color:rgba(220,38,38,.38);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 22px -18px rgba(220,38,38,.4)}
 [data-theme=dark] .dayrow.dr2.abs{background:linear-gradient(135deg,rgba(248,113,113,.13),rgba(244,63,94,.05) 55%,rgba(248,113,113,.10));border-color:rgba(248,113,113,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+
+/* ---------- leaderboard history cards ---------- */
+.lbh-s{margin:0 0 14px;padding:0 15px;border-radius:16px;border:2px solid color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 6%,var(--input))}
+.lbh-s input{border:0!important;background:transparent!important;box-shadow:none!important;flex:1;padding:13px 0;font-size:15px}
+.lbh-s:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.lbh-list{display:flex;flex-direction:column;gap:10px}
+.lbh-card{display:flex;align-items:center;gap:11px;padding:12px;border-radius:20px;cursor:pointer;background:linear-gradient(120deg,color-mix(in srgb,var(--green) 11%,var(--card)),var(--card) 70%);border:1.5px solid color-mix(in srgb,var(--green) 38%,transparent);box-shadow:var(--shadow);transition:transform .15s}
+.lbh-card:active{transform:scale(.985)}
+.lbh-card.none{background:var(--card);border-color:var(--line);opacity:.8}
+.lbh-rk{flex:none;width:28px;height:28px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--mut) 12%,transparent)}
+.lbh-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;direction:ltr}
+.lbh-in .nmt{display:block;font-weight:800;unicode-bidi:plaintext;text-align:left}
+.lbh-in .il2{justify-content:flex-start}
+.lbh-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.lbh-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;color:var(--mut);background:color-mix(in srgb,var(--mut) 12%,transparent);border:1px solid color-mix(in srgb,var(--mut) 26%,transparent)}
+.lbh-tag.on{color:var(--t0f);background:var(--t0b);border-color:color-mix(in srgb,var(--t0f) 35%,transparent)}
+.lbh-tag.gold{color:#b45309;background:color-mix(in srgb,var(--gold) 20%,transparent);border-color:color-mix(in srgb,var(--gold) 50%,transparent)}
+.lbh-bar{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--green) 16%,transparent);overflow:hidden;margin-top:4px}
+.lbh-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green),#22d3ee)}
+.lbh-n{flex:none;width:52px;text-align:center;padding:6px 0;border-radius:14px;background:var(--t0b);color:var(--t0f)}
+.lbh-n b{display:block;font-size:22px;line-height:1}.lbh-n small{font-size:10.5px;font-weight:700}
+.lbh-card.none .lbh-n{background:transparent;color:var(--mut)}
+.lbh-card{flex-wrap:wrap}
+.lbh-nw{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lbh-nl{font-size:10.5px;font-weight:800;line-height:1.15;text-align:center;color:var(--t0f)}
+.lbh-card.none .lbh-nl{color:var(--mut)}
+.lbh-nw .lbh-n{width:100%}
+.lbh-tag.gold i{font-style:normal;display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:99px;background:#d97706;color:#fff;font-size:12px;padding:0 5px}
+.lbh-cr{flex:1 1 100%;display:flex;flex-direction:column;gap:7px;margin-top:4px;padding-top:10px;border-top:1px dashed var(--line)}
+.lbh-crt{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.lbh-crm{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lbh-crs{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.lbh-crs b{font-size:20px;font-weight:800}.lbh-crs small{font-size:12.5px;color:var(--mut)}
+.lbh-rkp{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:800;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.lbh-cr .lbh-bar{margin-top:0;height:7px;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.lbh-cr .lbh-bar i{background:linear-gradient(90deg,var(--accent),#22d3ee)}
+.lbh-cr.top .lbh-bar{background:color-mix(in srgb,#f59e0b 18%,transparent)}.lbh-cr.top .lbh-bar i{background:linear-gradient(90deg,#eab308,#f97316)}
+.lbh-rb{display:inline-flex;align-items:center;gap:5px;padding:3px 13px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.lbh-rb.gold{color:#fff;background:linear-gradient(90deg,#eab308,#f97316);box-shadow:0 6px 14px -8px #f97316}
+.lbh-rb.star{color:#fff;background:linear-gradient(90deg,#6366f1,#22d3ee)}
+.lbh-rb.plain{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.lbh-tag.on i{font-style:normal;display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:99px;background:var(--t0f);color:#fff;font-size:12px;padding:0 5px}
+.lbh-tag i{margin:0 -1px}
+.lbh-tag.gold i,.lbh-tag.on i{min-width:0!important;height:auto!important;background:transparent!important;color:inherit!important;padding:0!important;font-size:inherit!important;display:inline!important;font-weight:900}
+.lbh-tag.gold .lbh-ct{color:#4338ca}
+.lbh-tag.on .lbh-ct{color:#0369a1}
+[data-theme=dark] .lbh-tag.gold .lbh-ct{color:#a5b4fc}
+[data-theme=dark] .lbh-tag.on .lbh-ct{color:#7dd3fc}
+.lbh-ct{font-weight:900}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://apis.google.com/js/api.js?onload=__iframefcb613213" type="text/javascript" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script></head>
 <body>
@@ -1305,7 +1354,7 @@ function defaultData(){
 /* ---------- CLOUD (Firebase) – paste your Firebase web config here ---------- */
 const FB_CONFIG={apiKey:"AIzaSyCZ4brV7OI7cqXwlGlbt-IfbezO-PBjRwo",authDomain:"islamic-school-69b0e.firebaseapp.com",projectId:"islamic-school-69b0e",storageBucket:"islamic-school-69b0e.firebasestorage.app",messagingSenderId:"797885392429",appId:"1:797885392429:web:a355091b731c08a1b2faa4"};
 const CLOUD=!!FB_CONFIG.apiKey;
-const PARENT=CLOUD&&new URLSearchParams(location.search).has('parent');
+const QS=new URLSearchParams(location.search),HEAD=CLOUD&&QS.has('head'),PARENT=CLOUD&&(QS.has('parent')||QS.has('head'));
 let cst='connecting',cdb=null,cauth=null,ctimer=null,cloudReady=false;
 /* ---------- load / persist ---------- */
 let emb=null,ls=null,devOK=true,fileStamp=0;
@@ -1474,10 +1523,10 @@ function chrome(){
   const s=S(),dark=effTheme()==='dark';
   $('side').innerHTML=`<div class="brand">${LOGO}<div><b>${esc(s.school)}</b><small>Learn • Grow • Excel</small></div></div>
    <div class="sn">${navItems().map(([v,i,l])=>`<button class="${navOn(v)?'on':''}" onclick="navTap('${v}')">${ic(i,20)}<span>${l}</span></button>`).join('')}</div>`+
-   (RO?`<div class="rolebox">👁 Read-only results<small>Updated ${esc(data.viewer.exportedAt||'')}</small></div>`
+   (RO?`<div class="rolebox">${HEAD?'👁 School Head view':'👁 Read-only results'}<small>Updated ${esc(data.viewer.exportedAt||'')}</small></div>`
    :`<div class="sx"><div class="sxh">${ic('save',16)} Export Options</div>
      <button class="xb g" onclick="savePage()">${ic('save',22)}<span>Save Admin File<small id="dirtyl">Editable</small></span></button>
-     <button class="xb p" onclick="drawer(false);openExport()">${ic('file',22)}<span>Export Version<small>For Parents</small></span></button>${CLOUD?`<button class="xb g" style="background:linear-gradient(135deg,#4338ca,#0ea5e9)" onclick="drawer(false);parentLink()">${ic('share',22)}<span>Parent link<small>Always up to date</small></span></button>`:''}</div>`)+
+     <button class="xb p" onclick="drawer(false);openExport()">${ic('file',22)}<span>Export Version<small>For Parents</small></span></button>${CLOUD?`<button class="xb g" style="background:linear-gradient(135deg,#4338ca,#0ea5e9)" onclick="drawer(false);parentLink()">${ic('share',22)}<span>Parent link<small>Always up to date</small></span></button><button class="xb g" style="background:linear-gradient(135deg,#b45309,#f59e0b)" onclick="drawer(false);headLink()">${ic('phone',22)}<span>Head link<small>With parent phone numbers</small></span></button>`:''}</div>`)+
    `<div class="sfoot"><div style="text-align:center;margin-bottom:10px"><span id="badge"></span></div><button class="themebtn" onclick="toggleTheme()">${ic(dark?'sun':'moon',18)} ${dark?'Switch to Bright theme':'Switch to Dark theme'}</button>${CLOUD&&!RO?`<button class="themebtn" style="margin-top:8px" onclick="cloudSignOut()">Sign out</button>`:''}</div>`;
   $('head').innerHTML='';
   const bn=RO?[['dash','home','Home'],['attendance','cal','Attendance'],['monthly','chart','Testing'],...(hc()?[]:[['leader','trophy','Leaders']])]:[['dash','home','Home'],['marks','edit','Marks'],['attendance','cal','Attendance'],['monthly','chart','Testing']];
@@ -1489,7 +1538,7 @@ function chrome(){
 function render(){
   upgradeGrades(); /* saved with the next real change */
   if(!chipKeys().includes(selMonth))selMonth=defMonth();
-  document.title=(RO?'Results – ':'')+(S().school||'')+' · Class '+S().cls;
+  document.title=(HEAD?'Head – ':RO?'Results – ':'')+(S().school||'')+' · Class '+S().cls;
   chrome();
   const f={dash:vDash,addstudent:vAddStudent,marks:vMarks,monthly:vMonthly,records:vRecords,settings:vSettings,leader:vLeader,attendance:vAttendance,attday:vAttDay,attdetail:vAttDetail,attcal:vAttCal,subject:vSubject,yprog:vYearProg,smonth:vSMonth,mdetail:vMDetail,lbhist:vLbHist,lbstu:vLbStu,tests:vTests,test:vTestDetail,students:vStudents,profile:vProfile,hlist:vHList,strength:vStrength}[view.name]||vDash;
   $('main').innerHTML=topBar()+'<div class="netbar noprint" id="netbar" hidden></div>'+(!RO&&data.sample&&view.name!=='settings'?`<div class="note"><span><b>Sample data is showing</b> so you can see how it works.</span><button class="btn sm" onclick="startFresh()">Clear sample &amp; start fresh</button></div>`:'')+f();
@@ -1552,7 +1601,7 @@ function sheetList(title,sub,groups){
 const rowOf=(r,extra)=>({s:r.s,sub:r.c.max?fn(r.c.got)+' / '+r.c.max:'',r:extra||pill(r.c.pct,fp(r.c.pct))});
 const failTag=r=>`<span class="pill t5">Failed · ${fp(r.c.pct)}</span>`;
 /* ---------- shared student cards (v2) ---------- */
-function callRow(s){return(!RO&&s.phone)?`<div class="cprow"><a class="callp" href="tel:${esc(telOf(s.phone))}" onclick="event.stopPropagation()">${ic('phone',14)} Call parent</a></div>`:''}
+function callRow(s){return((!RO||HEAD)&&s.phone)?`<div class="cprow"><a class="callp" href="tel:${esc(telOf(s.phone))}" onclick="event.stopPropagation()">${ic('phone',14)} Call parent</a></div>`:''}
 function sCard(s,o){o=o||{};
   const info=`<div class="il"><div class="il1"><b dir="auto">${esc(s.name)}</b></div>${s.father?`<div class="il2"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></div>`:''}<div class="il3">${o.rk?`<span class="rkp2${o.rp?' pl':''}">${o.rl||'Rank'} ${o.rk}</span>`:''}</div></div>`;
   return `<div class="sr3 ${o.cls||''}${o.tag?' hang':''}"${o.attr||''} onclick="openProfile('${s.id}')" role="button" tabindex="0">${o.tag||''}${o.stamp?`<span class="stamp${o.stampc?' sg':''}"${o.stampc?` style="color:${o.stampc};border-color:${o.stampc}"`:''} aria-hidden="true">${o.stamp}</span>`:''}${avatar(s,40)}${info}<div class="rt3">${o.right||''}</div>${o.ov?`<div class="ov3">Class Rank ${o.ov}</div>`:''}${o.rem?`<div class="rm3">${o.rem}</div>`:''}${o.call?`<div class="cf3">${callRow(s)}</div>`:''}</div>`;
@@ -1621,7 +1670,7 @@ function stuInfo(s,rk,H,link,ph){
    <div class="pn"><h2 class="c-name${link?' plink':''}" dir="auto"${go_}>${esc(s.name)}</h2></div>
    ${s.father?`<div class="pf"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span class="fn2" dir="auto">${esc(s.father)}</span></div>`:''}
    <div class="pm">${H||rk==null?'':`<span class="rkp">Class Rank ${rk}/${data.students.length}</span>`}</div>
-   ${ph&&s.phone&&!RO?`<div class="pph"><a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',14)} Call</a><span class="phn" dir="ltr">${esc(s.phone)}</span></div>`:''}</div>`;
+   ${ph&&s.phone&&(!RO||HEAD)?`<div class="pph"><a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',14)} Call</a><span class="phn" dir="ltr">${esc(s.phone)}</span></div>`:''}</div>`;
 }
 function stuHead(s,ovp,rk,H,link,ph){
   return `<div class="card prof2"><div class="pavw${link?' plink':''}"${link?` onclick="openProfile('${s.id}')"`:''} style="border-color:var(--${tone(ovp)<=1?'t0f':'accent'})">${avatar(s,72)}</div>${stuInfo(s,rk,H,link,ph)}</div>`;
@@ -2311,7 +2360,7 @@ function attDayRow(s,c){
   const rkCol=rk!=null?`<div class="ds"><small>Class Rank</small><span class="rktag">${rk}<small>/${data.students.length}</small></span></div>`:'';
   const lastBlk=t||rkCol?`<div class="dsg dsg-l"><span class="dsg-c">${t?'Last test':'Ranking'}</span><div class="dsg-r">${t?(lt&&lt.max>0?`<div class="ds"><small>Marks</small><span class="mkl">${fn(lt.got)} / ${lt.max}</span></div><div class="ds"><small>%age</small>${pill(lt.pct,fp(lt.pct))}</div>`:`<div class="ds"><small>Result</small><span class="pill tn">Absent</span></div>`):''}${rkCol}</div></div>`:'';
   const monBlk=`<div class="dsg dsg-m"><span class="dsg-c">This month</span><div class="dsg-r"><div class="ds"><small>Absent</small><span class="cp a"><b>${a.A}</b></span></div></div></div>`;
-  return `<div class="dayrow dr2${rm?' hasrm':''} ${abs?'abs':c==='L'?'lv':'pre'}" onclick="if(!event.target.closest('a'))openAtt('${s.id}')">${rmkTag}<div class="dr-top">${rk!=null&&rk<=3?crownAv(s,36,rk-1):avatar(s,36)}<div class="dr-id"><b class="dr-nm" dir="auto">${esc(s.name)}</b>${s.father?`<div class="il2"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></div>`:''}</div></div><div class="dr-stats">${lastBlk}${monBlk}</div>${abs&&s.phone&&!RO?`<div class="cf3">${callRow(s)}</div>`:''}</div>`;
+  return `<div class="dayrow dr2${rm?' hasrm':''} ${abs?'abs':c==='L'?'lv':'pre'}" onclick="if(!event.target.closest('a'))openAtt('${s.id}')">${rmkTag}<div class="dr-top">${rk!=null&&rk<=3?crownAv(s,36,rk-1):avatar(s,36)}<div class="dr-id"><b class="dr-nm" dir="auto">${esc(s.name)}</b>${s.father?`<div class="il2"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></div>`:''}</div></div><div class="dr-stats">${lastBlk}${monBlk}</div>${abs&&s.phone&&(!RO||HEAD)?`<div class="cf3">${callRow(s)}</div>`:''}</div>`;
 }
 function vAttDay(){
   const d=at.date,r=data.att[d],st=studs(),we=attWE(d),hol=!!(r&&r.h),x=attDayData(d),ok=x.marked&&!we&&!hol;
@@ -3351,9 +3400,23 @@ function openLbStu(id){pushNav();selStudent=id;view={name:'lbstu'};drawer(false)
 function vLbHist(){
   const H=lbHistory();
   if(!H.total)return `<div class="empty">No test results yet – the history appears after marks are entered.</div>`;
-  return `<p class="mut" style="margin:0 2px 12px">Counted when a student was in the top 3 positions or at ${lb.thr}% and above in a test. Strongest record first · ${H.total} test${H.total===1?'':'s'} in total.</p>`+
-   `<div class="card at-list">`+H.rows.map((r,i)=>`<div class="at-row clk" onclick="openLbStu('${r.s.id}')" role="button" tabindex="0"><span class="mut" style="width:24px;text-align:center;font-weight:700">${i+1}</span>${avatar(r.s,42)}<div class="nm" style="text-align:left;direction:ltr;align-items:flex-start"><span class="nmt" dir="auto" style="display:block;text-align:left;unicode-bidi:plaintext">${esc(r.s.name)}</span>${r.s.father?`<div class="il2" style="margin-top:3px;justify-content:flex-start"><b class="so">${r.s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(r.s.father)}</span></div>`:''}</div><span class="pill ${r.n?'t0':'tn'}">${r.n} time${r.n===1?'':'s'}</span></div>`).join('')+`</div>`;
+  const rk=overallRanks(),ro=routine();
+  const lp=r=>{let g=0,m=0;r.list.forEach(x=>{g+=x.got||0;m+=x.max||0});return m?g/m:0};
+  H.rows=[...H.rows].sort((a,b)=>b.n-a.n||(a.n?(Math.round((lp(b)-lp(a))*1e6)||b.top-a.top):(rk[a.s.id]??1e9)-(rk[b.s.id]??1e9))||(num(a.s.roll)??1e9)-(num(b.s.roll)??1e9));
+  const card=r=>{
+    const s=r.s,k=rk[s.id],p=overallOf(s.id),n=ro.filter(t=>calc(t,s.id).max>0).length,top=k!=null&&k<=3;
+    const O=n=>n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'})[n%10]||'th');
+    const T=n=>`<span class="lbh-ct"><i>${n}</i> time${n===1?'':'s'}</span>`;
+    const ab=r.n-r.top;
+    const posT=`<span class="lbh-tag gold">🏆 In top 3 positions ${T(r.top)}</span>`+((r.top>0&&ab===0)?'':`<span class="lbh-tag on">In ${fn(lb.thr)}%+ list ${T(ab)}</span>`);
+    const tags=posT;
+    return `<div class="lbh-card${r.n?'':' none'}" data-q="${stuQ(s)}" onclick="openLbStu('${s.id}')" role="button" tabindex="0">${avatar(s,46)}<div class="lbh-in"><span class="nmt" dir="auto">${esc(s.name)}</span>${s.father?`<div class="il2"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></div>`:''}${tags?`<div class="lbh-tags">${tags}</div>`:''}</div><div class="lbh-nw"><span class="lbh-nl">On leaderboard</span><span class="lbh-n"><b>${r.n}</b><small>time${r.n===1?'':'s'}</small></span></div></div>`;
+  };
+  return `<p class="mut" style="margin:0 2px 12px">Counted when a student was in the top 3 positions or at ${lb.thr}% and above in a test. Order: most leaderboard appearances first, equal appearances by marks in those tests, then by top 3 count · students never on the leaderboard come last, by class rank · ${H.total} test${H.total===1?'':'s'} in total.</p>`+
+   `<div class="sbox lbh-s noprint">${ic('search',18)}<input type="search" id="sq_lbh" data-sel=".lbh-card" value="${esc(SQ.lbh||'')}" placeholder="Search student in leaderboard history…" oninput="SQ.lbh=this.value;flt(this);lbhNone()" autocomplete="off"></div>`+
+   `<div class="lbh-list">`+H.rows.map(card).join('')+`</div><div class="empty" id="lbhnone" style="display:none">No student matches this search.</div>`;
 }
+function lbhNone(){const n=$('lbhnone');if(n)n.style.display=[...document.querySelectorAll('.lbh-card')].some(e=>e.style.display!=='none')?'none':''}
 function vLbStu(){
   const s=data.students.find(x=>x.id===selStudent);if(!s)return `<div class="empty">Student not found.</div>`;
   const H=lbHistory(),r=H.rows.find(x=>x.s.id===s.id)||{list:[],n:0,top:0};
@@ -3412,9 +3475,9 @@ function cloudQueue(){
   if(!CLOUD||RO)return;
   if(cloudReady){cst=navigator.onLine===false?'offline':'saving';badge();clearTimeout(ctimer);ctimer=setTimeout(cloudSave,1200)}
 }
-function pubData(){
+function pubData(keepPhone){
   const v=JSON.parse(JSON.stringify(data));delete v.viewer;delete v.loading;delete v.sync;v.sample=false;
-  v.students.forEach(s=>{delete s.phone});
+  if(!keepPhone)v.students.forEach(s=>{delete s.phone});
   v.tests=v.tests.filter(t=>Object.values(t.marks||{}).some(m=>Object.keys(m).length));
   v.viewer={hideClass:false,exportedAt:today()};v.updatedAt=Date.now();return v;
 }
@@ -3428,7 +3491,7 @@ async function cloudSave(){
   let again=false;
   try{
     const d=JSON.parse(JSON.stringify(data));delete d.viewer;delete d.loading;delete d.sync;
-    const pub=pubData(),main=cdb.collection('register').doc('main'),view=cdb.collection('public').doc('viewer');
+    const pub=pubData(),hpub=pubData(true),main=cdb.collection('register').doc('main'),view=cdb.collection('public').doc('viewer');
     data.sync.sent=sent;saveDevice();
     await withTimeout(cdb.runTransaction(async tx=>{
       const snap=await tx.get(main),cu=snap.exists?snap.data().updatedAt:null;
@@ -3436,6 +3499,7 @@ async function cloudSave(){
       if(snap.exists&&cu!==base&&cu!==sent&&cu!==prevSent)throw new Error('conflict');
       tx.set(main,{json:JSON.stringify(d),updatedAt:sent});
       tx.set(view,{json:JSON.stringify(pub),updatedAt:Date.now()});
+      tx.set(cdb.collection('public').doc('head'),{json:JSON.stringify(hpub),updatedAt:Date.now()});
     }));
     again=data.updatedAt!==sent;
     data.sync={base:sent,dirty:again};saveDevice();
@@ -3546,6 +3610,12 @@ function parentLink(){
   if(navigator.share){navigator.share({title:'Class results',url:u}).catch(()=>{});return}
   if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Parent link copied'),()=>prompt('Parent link',u));else prompt('Parent link',u);
 }
+async function headLink(){
+  const u=location.origin+location.pathname+'?head';
+  try{await withTimeout(cdb.collection('public').doc('head').set({json:JSON.stringify(pubData(true)),updatedAt:Date.now()}))}catch(e){toast('Could not update head data. Check internet / Firestore rules.')}
+  if(navigator.share){navigator.share({title:'Class results (Head)',url:u}).catch(()=>{});return}
+  if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Head link copied'),()=>prompt('Head link',u));else prompt('Head link',u);
+}
 function teacherStart(){
   cauth=firebase.auth();
   cauth.onAuthStateChanged(async u=>{
@@ -3556,7 +3626,7 @@ function teacherStart(){
   });
 }
 function parentStart(){
-  cdb.collection('public').doc('viewer').onSnapshot(snap=>{
+  cdb.collection('public').doc(HEAD?'head':'viewer').onSnapshot(snap=>{
     if(!snap.exists){data.loading=false;render();return}
     const d=JSON.parse(snap.data().json);d.viewer=d.viewer||{hideClass:false,exportedAt:''};d.viewer.hideClass=false;
     data=d;if(!chipKeys().includes(selMonth))selMonth=defMonth();render();
