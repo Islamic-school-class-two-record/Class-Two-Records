@@ -1960,7 +1960,7 @@ function vSMonth(){
   cal+='</div><div class="legend"><span><i class="ad P">✓</i> Passed</span><span><i class="ad A">✕</i> Failed</span><span><i class="ad L">M</i> Missed</span></div>';
   const list=ts.map(t=>{const c=calc(t,s.id),took=c.max>0;
     return `<div class="mtest"><div class="nm"><b>${esc(t.title)}</b><small>${esc(sdate(t.date))||'No date'}</small></div>${took?`<div class="tmk"><b class="${isBad(c.pct)?'bad':''}">${fn(c.got)} / ${c.max}</b>${pill(c.pct,fp(c.pct))}</div><div class="mrm"><span class="pill rmk ${tc(c.pct)}">${esc(remarkOf(c.pct))}</span></div>`:'<div class="tmk"><span class="pill t3">Missed</span></div>'}</div>`}).join('');
-  return fullHead(s)+`
+  return stuHead(s,overallOf(s.id),null,true,false)+`
    <label class="f noprint" style="margin-bottom:12px">Select month<select onchange="smSt.mo=this.value;render()">${mos.map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(mlabel(x))}</option>`).join('')}</select></label>
    <div class="card pad" style="margin-bottom:14px"><div class="calnav" style="justify-content:center"><b>${esc(mlabel(k))}</b></div>
    ${ts.length?`<div style="text-align:center;margin-bottom:10px"><span class="pill ${tc(m.pct)}">Month result ${fp(m.pct)}</span></div>${statRow(m)}`:`<div class="mut" style="text-align:center;margin-bottom:10px">No tests in this month.</div>`}${cal}</div>`+
@@ -2606,7 +2606,7 @@ const attCalMonths=()=>[...new Set(attDaysIn(attRangeFor('all')).map(d=>d.slice(
 function openAttCal(id,k){pushNav();calSt={id,mo:k||today().slice(0,7)};view={name:'attcal'};drawer(false);render();window.scrollTo(0,0)}
 /* attendance report header: name, parent and profile button */
 function attCalHead(s){
-  return stuHead(s,overallOf(s.id),null,hc(),true).replace('card prof2','card prof2 acr').replace(/<\/div>$/,`<button type="button" class="acr-go noprint" onclick="openProfile('${s.id}')"><span>Tap to see</span><span>Profile</span></button></div>`);
+  return stuHead(s,overallOf(s.id),null,true,false);
 }
 function vAttCal(){
   const s=data.students.find(x=>x.id===calSt.id);if(!s)return `<div class="empty">Student not found.</div>`;
