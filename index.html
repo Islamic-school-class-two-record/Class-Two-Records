@@ -1266,11 +1266,11 @@ button.ym.t0 small,button.ym.t3 small,button.ym.t5 small{color:var(--mut);font-w
 .tdn{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 10px;border-radius:99px;font-size:16px;font-weight:900;color:#fff;background:var(--c)}
 .tdn.pro{background:linear-gradient(135deg,#be185d,#ec4899);font-size:13.5px}
 </style>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://apis.google.com/js/api.js?onload=__iframefcb613213" type="text/javascript" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script></head>
+</head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="app">
- <aside class="side" id="side"></aside>
+ <aside class="side open" id="side"></aside>
  <div class="scrim" id="scrim" onclick="drawer(false)"></div>
  <div class="mainwrap">
   <header class="head" id="head"></header>
@@ -1280,10 +1280,10 @@ button.ym.t0 small,button.ym.t3 small,button.ym.t5 small{color:var(--mut);font-w
 </div>
 <nav class="bnav" id="bnav"></nav>
 <div id="modal"></div>
-<button class="savepill" id="savepill" onclick="savePage()" hidden=""><span class="sdot"></span> Save to file</button>
+
 <div id="toast" class=""></div>
 
-<script id="embedded" type="application/json">{"sample":false,"updatedAt":1796013420566,"settings":{"school":"Islamic Public School","cls":"Two","section":"A","teacher":"Muhammad Farooq","startMonth":"2026-04","pass":40,"theme":"auto","subjects":[{"name":"Urdu","max":20},{"name":"English","max":20},{"name":"Mathematics","max":20},{"name":"Islamiyat","max":20},{"name":"General Knowledge","max":20}],"grades":[{"min":90,"g":"A+","r":"Excellent"},{"min":80,"g":"A","r":"Very Good"},{"min":70,"g":"B","r":"Good"},{"min":60,"g":"C","r":"Satisfactory"},{"min":50,"g":"D","r":"Needs Improvement"},{"min":0,"g":"F","r":"Fail"}]},"students":[{"id":"50111wo","roll":1,"name":"محمد وقاص","father":"محمد انور","gender":"boy","phone":"03457113799"},{"id":"gup50b3","roll":2,"name":"محمد ارسلان","father":"محمد رمضان","gender":"boy","phone":"03487008639"},{"id":"twkyd1j","roll":3,"name":"رونق علی","father":"محمد سلیم","gender":"boy","phone":"03460713382"},{"id":"7ao6aqy","roll":4,"name":"وارث علی","father":"بشیر احمد","gender":"boy","phone":"03337733472"},{"id":"s7kewco","roll":5,"name":"دعا فاطمہ","father":"محمد یونس","gender":"girl","phone":"03486986726"},{"id":"ujr2p93","roll":6,"name":"صنم بی بی","father":"لیاقت علی","gender":"girl"},{"id":"oax2317","roll":7,"name":"حیا زہرا","father":"جمشید اقبال","gender":"girl","phone":"03121606477"},{"id":"mwwpuiq","roll":8,"name":"حسن علی","father":"فیاض حسین","gender":"boy","phone":"03401681898"},{"id":"zv3diuz","roll":9,"name":"عالیہ زینب","father":"فدا حسین","gender":"girl","phone":"03141612797"},{"id":"2rgvfx1","roll":10,"name":"نازیہ سلیم","father":"سلیم اختر","gender":"girl","phone":"03421728215"},{"id":"fl50e6q","roll":11,"name":"مہرین بی بی","father":"غلام رسول","gender":"girl","phone":"03434288052"},{"id":"8qee0hk","roll":12,"name":"ثنا بی بی","father":"غلام رسول","gender":"girl","phone":"03434288052"},{"id":"i7bh3ej","roll":13,"name":"مدثرہ بی بی","father":"غلام حسین","gender":"girl","phone":"03318637502"},{"id":"zs8p3gv","roll":14,"name":"محمد قاسم","father":"دُر محمد","gender":"boy","phone":"03410489063"},{"id":"i0pkc40","roll":15,"name":"محمد احسن","father":"محمد ایوب","gender":"boy"},{"id":"bf6h6bp","roll":16,"name":"اُسوہ حنیف","father":"محمد حنیف ساغر","gender":"girl"},{"id":"b4tgk68","roll":17,"name":"محمد مبین","father":"محمد بخش","gender":"boy","phone":"03177670124"},{"id":"eksxlbd","roll":18,"name":"منزہ ریاض","father":"محمد ریاض","gender":"girl"},{"id":"z1i6vag","roll":19,"name":"تہذیب بی بی","father":"منور حسین","gender":"girl"},{"id":"59lnbxl","roll":20,"name":"زینب بی بی","father":"نصیر احمد","gender":"girl","phone":"03339399095"},{"id":"dlolsk9","roll":21,"name":"محمد مبشر","father":"نذیر احمد","gender":"boy","phone":"03448506149"},{"id":"jt1x9gg","roll":22,"name":"مہوش رحمٰن","father":"عبدالرحمن","gender":"girl","phone":"03338596947"},{"id":"3f5njz3","roll":23,"name":"زینت بی بی","father":"نذر حسین","gender":"girl","phone":"03461687248"},{"id":"fq1qvy8","roll":24,"name":"طیبہ بلال","father":"محمد بلال","gender":"girl","phone":"03326769218"},{"id":"jxrpcj6","roll":25,"name":"عبد الہادی","father":"محمد سلیم","gender":"boy","phone":"03441753875"},{"id":"ib6e55i","roll":26,"name":"باسط علی","father":"نصیر احمد","gender":"boy","phone":"03346935502"},{"id":"5e23bcn","roll":27,"name":"نوکر عباس","father":"مجاہد حسین","gender":"boy","phone":"03326751745"},{"id":"nwer6ko","roll":28,"name":"شیراز رضا","father":"ظفر اقبال","gender":"boy","phone":"03446443436"},{"id":"95mz3dc","roll":29,"name":"لاریب اعجاز","father":"اعجاز حُسین","gender":"girl","phone":"03442745105"},{"id":"3vqpfr1","roll":30,"name":"محمد حفیظ","father":"عبد الحمید","gender":"boy","phone":"03466587313"},{"id":"4eb9izu","roll":31,"name":"قیان عباس","father":"محمد رمضان","gender":"boy","phone":"03452548030"},{"id":"ngo44pp","roll":32,"name":"امیر حمزہ","father":"محمد نواز","gender":"boy","phone":"03467327649"},{"id":"2h18qr9","roll":33,"name":"علیشہ اختر","father":"اختر عباس","gender":"girl"},{"id":"6hnug7y","roll":34,"name":"نعمان ریاض","father":"ریاض احمد","gender":"boy"},{"id":"3ocly1f","roll":35,"name":"محمد ساحل","father":"صفدر عباس","gender":"boy","phone":"03714036901"}],"att":{"2026-11-26":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-25":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}},"2026-11-02":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-03":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"A","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"A","6hnug7y":"P","3ocly1f":"P"}},"2026-11-04":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-05":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"A","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"A","95mz3dc":"P","3vqpfr1":"A","4eb9izu":"P","ngo44pp":"A","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-06":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"A","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"A","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-10":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"A","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"A","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"A","fq1qvy8":"A","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-11":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-12":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"A","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-13":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"A","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-16":{"h":0,"s":{"50111wo":"A","gup50b3":"A","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"A","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"A","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"A","3ocly1f":"P"}},"2026-11-17":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-18":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"A","ngo44pp":"A","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}},"2026-11-19":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"A","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"A","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"A","3ocly1f":"A"}},"2026-11-20":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-23":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"A","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"A","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-24":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"A","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"A","jxrpcj6":"P","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"A"}},"2026-11-27":{"h":0,"s":{"50111wo":"A","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"P","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}},"2026-11-21":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"A","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"A","zs8p3gv":"A","i0pkc40":"P","bf6h6bp":"P","b4tgk68":"A","eksxlbd":"P","z1i6vag":"P","59lnbxl":"P","dlolsk9":"P","jt1x9gg":"A","3f5njz3":"P","fq1qvy8":"A","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"A","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"A","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"},"w":1},"2026-11-30":{"h":0,"s":{"50111wo":"P","gup50b3":"P","twkyd1j":"P","7ao6aqy":"P","s7kewco":"P","ujr2p93":"P","oax2317":"P","mwwpuiq":"P","zv3diuz":"P","2rgvfx1":"P","fl50e6q":"P","8qee0hk":"P","i7bh3ej":"P","zs8p3gv":"P","i0pkc40":"A","bf6h6bp":"P","b4tgk68":"P","eksxlbd":"P","z1i6vag":"P","59lnbxl":"A","dlolsk9":"P","jt1x9gg":"P","3f5njz3":"P","fq1qvy8":"A","jxrpcj6":"A","ib6e55i":"P","5e23bcn":"P","nwer6ko":"P","95mz3dc":"P","3vqpfr1":"P","4eb9izu":"P","ngo44pp":"P","2h18qr9":"P","6hnug7y":"P","3ocly1f":"P"}}},"tests":[{"id":"gh5jswf","month":"2026-11","date":"2026-11-11","title":"Math chapter 3","subjects":[{"k":"czkv7nt","name":"Mathematics","max":60}],"marks":{"zs8p3gv":{"czkv7nt":60},"twkyd1j":{"czkv7nt":60},"95mz3dc":{"czkv7nt":60},"eksxlbd":{"czkv7nt":60},"bf6h6bp":{"czkv7nt":59},"oax2317":{"czkv7nt":59},"b4tgk68":{"czkv7nt":59},"8qee0hk":{"czkv7nt":58},"3f5njz3":{"czkv7nt":56},"fl50e6q":{"czkv7nt":57},"2h18qr9":{"czkv7nt":54},"fq1qvy8":{"czkv7nt":51},"s7kewco":{"czkv7nt":52},"ib6e55i":{"czkv7nt":57},"7ao6aqy":{"czkv7nt":56},"6hnug7y":{"czkv7nt":53},"jxrpcj6":{"czkv7nt":48},"3ocly1f":{"czkv7nt":51},"3vqpfr1":{"czkv7nt":51},"i0pkc40":{"czkv7nt":50},"gup50b3":{"czkv7nt":53},"ujr2p93":{"czkv7nt":52},"50111wo":{"czkv7nt":45},"i7bh3ej":{"czkv7nt":54},"dlolsk9":{"czkv7nt":43},"nwer6ko":{"czkv7nt":45},"4eb9izu":{"czkv7nt":45},"mwwpuiq":{"czkv7nt":40},"5e23bcn":{"czkv7nt":45},"jt1x9gg":{"czkv7nt":32}}},{"id":"ffdob7i","month":"2026-11","date":"2026-11-21","title":"English chapter one","subjects":[{"k":"tiz93im","name":"English","max":54}],"marks":{"50111wo":{"tiz93im":40},"gup50b3":{"tiz93im":21},"7ao6aqy":{"tiz93im":54},"s7kewco":{"tiz93im":32},"ujr2p93":{"tiz93im":38},"mwwpuiq":{"tiz93im":30},"oax2317":{"tiz93im":47},"fl50e6q":{"tiz93im":53},"8qee0hk":{"tiz93im":54},"zs8p3gv":{},"i0pkc40":{"tiz93im":35},"bf6h6bp":{"tiz93im":53},"eksxlbd":{"tiz93im":53},"59lnbxl":{"tiz93im":47},"dlolsk9":{"tiz93im":54},"3f5njz3":{"tiz93im":54},"ib6e55i":{"tiz93im":54},"nwer6ko":{"tiz93im":50},"95mz3dc":{"tiz93im":54},"3vqpfr1":{"tiz93im":30},"4eb9izu":{"tiz93im":32},"2h18qr9":{"tiz93im":47},"6hnug7y":{"tiz93im":27},"3ocly1f":{"tiz93im":50}}},{"id":"e722xj4","month":"2026-11","date":"2026-11-27","title":"Math chapter 4","subjects":[{"k":"qm3sne4","name":"Mathematics","max":50}],"marks":{"gup50b3":{"qm3sne4":40},"twkyd1j":{"qm3sne4":42},"7ao6aqy":{"qm3sne4":50},"s7kewco":{"qm3sne4":35},"ujr2p93":{"qm3sne4":33},"oax2317":{"qm3sne4":47},"mwwpuiq":{"qm3sne4":36},"fl50e6q":{"qm3sne4":49},"8qee0hk":{"qm3sne4":49},"i7bh3ej":{"qm3sne4":48},"zs8p3gv":{"qm3sne4":50},"i0pkc40":{"qm3sne4":47},"bf6h6bp":{"qm3sne4":49},"b4tgk68":{"qm3sne4":50},"eksxlbd":{"qm3sne4":48},"59lnbxl":{"qm3sne4":39},"dlolsk9":{"qm3sne4":50},"jt1x9gg":{"qm3sne4":46},"3f5njz3":{"qm3sne4":49},"fq1qvy8":{"qm3sne4":20},"ib6e55i":{"qm3sne4":49},"nwer6ko":{"qm3sne4":45},"95mz3dc":{"qm3sne4":49},"3vqpfr1":{"qm3sne4":47},"4eb9izu":{"qm3sne4":37},"ngo44pp":{"qm3sne4":17},"2h18qr9":{"qm3sne4":38},"6hnug7y":{"qm3sne4":37},"3ocly1f":{"qm3sne4":40}},"abs":{"jxrpcj6":true,"50111wo":true,"5e23bcn":true}}],"sync":{"base":1796013420566,"dirty":false}}</script>
+<script id="embedded" type="application/json"></script>
 <script>
 "use strict";
 const KEY='classTwoMarksRegister.v1',TKEY='classTwoTheme';
@@ -1399,34 +1399,34 @@ else{
   const es=emb?emb.updatedAt||0:0;
   /* newest copy wins: changes kept on this phone, or the data inside this file */
   if(validData(ls)&&(ls.updatedAt||0)>es)data=ls;
-  else{data=emb||defaultData();if(validData(ls)&&ls.sync&&ls.sync.dirty&&(ls.updatedAt||0)<es)safetyCopy(ls);}
+  else{data=emb||(CLOUD?blankData():defaultData());if(validData(ls)&&ls.sync&&ls.sync.dirty&&(ls.updatedAt||0)<es)safetyCopy(ls);}
   delete data.viewer;fileStamp=es;
 }
+function blankData(){const x=defaultData();return Object.assign(x,{sample:false,blank:true,updatedAt:0,students:[],tests:[],att:{}})}
 const hc=()=>!!(data.viewer&&data.viewer.hideClass);
 if(!data.att)data.att={};
 function persist(){
   if(RO)return;
   /* remember which online version these changes were made on */
   if(!data.sync||!data.sync.dirty)data.sync={base:data.updatedAt||0,dirty:true};
-  data.updatedAt=Math.max(Date.now(),(data.updatedAt||0)+1);dirty=true;
-  saveDevice();badge();cloudQueue();
+  data.updatedAt=Math.max(Date.now(),(data.updatedAt||0)+1);dirty=true;delete data.blank;
+  saveDevice();badge();cloudQueue();dsAskSoon();
 }
 const isUnsynced=()=>!!(data.sync&&data.sync.dirty);
 function badge(){
-  const b=$('badge'),d=$('dirtyl'),fileOld=!RO&&data.updatedAt!==fileStamp;
+  const b=$('badge');
   if(b){if(RO)b.style.display='none';else{const m=!devOK?['dirty','⚠ Not saved on phone']:!CLOUD?['','✓ Saved on this phone']:({saved:['','☁ Saved online'],saving:['dirty','● Saving online…'],offline:['',isUnsynced()?'📱 Saved on phone · waiting':'📱 Offline'],conflict:['dirty','⚠ Choose data to keep'],signedout:['',isUnsynced()?'📱 Saved on phone · sign in':'Not signed in'],connecting:['','☁ Connecting…']}[cst]||['','']);b.className=m[0];b.textContent=m[1]}}
-  if(d)d.textContent=fileOld?'● File needs update':'Up to date';
-  const sp=$('savepill');if(sp)sp.hidden=!fileOld;
-  netBar();
+  netBar();{const e=$('dsstate');if(e)e.textContent=dsState()}
 }
 function netBar(){
   const n=$('netbar');if(!n)return;let h='';
   if(!RO){
-    if(!devOK)h='⚠ This phone could not store your changes. Tap <b>Save to file</b> before closing.';
+    if(!devOK)h='⚠ This phone could not store your changes. <button class="btn sm pri" onclick="exportJson()">Download backup (.json)</button> before closing.';
     else if(CLOUD&&cst==='conflict')h='⚠ Phone data and online data are different. <button class="btn sm pri" onclick="showConflict()">Choose</button>';
     else if(CLOUD&&cst==='offline')h=isUnsynced()?'📱 Offline. Your changes are saved on this phone and will upload when internet returns.':'📱 Offline. Showing the data saved on this phone or in this file.';
     else if(CLOUD&&cst==='signedout'&&isUnsynced())h='📱 Changes are saved on this phone. <button class="btn sm pri" onclick="showLogin()">Sign in to upload</button>';
   }
+  if(!h&&CLOUD&&!RO&&bkOld())h='🗂 Your online backup is older than your data. <button class="btn sm pri" onclick="saveAndBackup()">Save online + backup</button>';
   n.innerHTML=h;n.hidden=!h;
 }
 function download(blobOrText,name,type){
@@ -1437,17 +1437,10 @@ function download(blobOrText,name,type){
 function buildHtml(d,pageTitle){
   const c=document.documentElement.cloneNode(true);
   ['#side','#head','#main','#foot','#bnav','#modal','#toast'].forEach(s=>c.querySelector(s).innerHTML='');
-  c.querySelector('#toast').className='';{const q=c.querySelector('#savepill');if(q)q.hidden=true}c.querySelector('#scrim').className='scrim';c.removeAttribute('data-theme');
+  c.querySelector('#toast').className='';{const q=c.querySelector('#savepill');if(q)q.hidden=true}c.querySelector('#scrim').className='scrim';c.removeAttribute('data-theme');c.querySelectorAll('script[src],iframe').forEach(e=>e.remove());{const x=c.querySelector('#dsask');if(x)x.remove()}
   c.querySelector('title').textContent=pageTitle;
   c.querySelector('#embedded').textContent=JSON.stringify(d).replace(/</g,'\\u003c');
   return '<!DOCTYPE html>\n'+c.outerHTML;
-}
-function savePage(){
-  if(RO)return;
-  const t=new Date(),hm=String(t.getHours()).padStart(2,'0')+String(t.getMinutes()).padStart(2,'0');
-  download(buildHtml(data,'Marks Register – ADMIN'),'Marks-ADMIN-'+today()+'-'+hm+'.html','text/html');
-  fileStamp=data.updatedAt;try{localStorage.setItem(FKEY,String(Date.now()))}catch(e){}
-  dirty=false;badge();drawer(false);toast('File sent to Downloads – keep this newest copy');
 }
 window.addEventListener('beforeunload',e=>{if(!RO&&!devOK&&dirty){e.preventDefault();e.returnValue='';return ''}});
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',2800)}
@@ -1470,7 +1463,7 @@ const sortedGrades=()=>S().grades.slice().sort((a,b)=>b.min-a.min);
 function gIdx(p){if(p==null)return -1;const g=sortedGrades();let i=g.findIndex(x=>p>=x.min);return i<0?g.length-1:i}
 function gradeOf(p){const i=gIdx(p);return i<0?'':sortedGrades()[i].g}
 const DEFREM=['Excellent','Very Good','Good','Satisfactory','Needs Improvement','Alarming','Fail'];
-function remarkOf(p){const i=gIdx(p);if(i<0)return '';const g=sortedGrades();return g[i].r||DEFREM[Math.min(DEFREM.length-1,Math.round(i/Math.max(1,g.length-1)*(DEFREM.length-1)))]}
+function remarkOf(p){const i=gIdx(p);if(i<0)return '';const g=sortedGrades();const r=g[i].r||DEFREM[Math.min(DEFREM.length-1,Math.round(i/Math.max(1,g.length-1)*(DEFREM.length-1)))];return !isBad(p)&&/^fail/i.test(r)?'Weak':r}
 function tone(p){const i=gIdx(p);if(i<0)return -1;const n=sortedGrades().length;return n>1?Math.round(i/(n-1)*5):0}
 const tc=p=>{const t=tone(p);return t<0?'tn':'t'+t};
 const pill=(p,txt)=>`<span class="pill ${tc(p)}">${txt}</span>`;
@@ -1523,7 +1516,7 @@ window.addEventListener('popstate',()=>{if(navHist.length)doBack()});
 function pageTitle(){
   const n=view.name,t=(data.tests||[]).find(x=>x.id===tdId);
   if(n==='dash')return selStudent?'Student Performance':'';
-  return {addstudent:'Add Student',marks:'Enter Marks',monthly:'Testing Records',mdetail:'Test Details',records:'Manage Records',settings:'Settings',leader:'Leaderboard',lbhist:'Leaderboard History',lbstu:'Leaderboard Record',attendance:'Attendance',attday:'Day Attendance',attdetail:'Attendance Details',attcal:'Attendance Calendar',subject:'Subject Tests',yprog:'Yearly Progress',smonth:'Month-wise Summary',tests:'Tests Held',test:t?t.title:'Test',students:'Students',profile:'Student Profile',hlist:hlTitle(hl.kind),strength:'Subjects Strength'}[n]||'';
+  return {addstudent:'Add Student',marks:'Enter Marks',monthly:'Testing Records',mdetail:'Test Details',records:'Manage Records',datasync:'Data & Sync',settings:'Settings',leader:'Leaderboard',lbhist:'Leaderboard History',lbstu:'Leaderboard Record',attendance:'Attendance',attday:'Day Attendance',attdetail:'Attendance Details',attcal:'Attendance Calendar',subject:'Subject Tests',yprog:'Yearly Progress',smonth:'Month-wise Summary',tests:'Tests Held',test:t?t.title:'Test',students:'Students',profile:'Student Profile',hlist:hlTitle(hl.kind),strength:'Subjects Strength'}[n]||'';
 }
 const mainPage=()=>{const n=view.name;if(n==='dash')return !selStudent;return ['marks','monthly'].includes(n)||(n==='attendance')||(n==='leader'&&RO)};
 const topBar=()=>mainPage()?'':`<div class="ptop noprint"><button class="btn sm ptb" onclick="goBack()">← Back</button></div>`;
@@ -1542,7 +1535,7 @@ window.matchMedia('(max-width:899px)').addEventListener&&window.matchMedia('(max
 function navItems(){
   const L=(RO&&hc())?[]:[['leader','trophy','Leaderboard']];
   return RO?[['dash','home','Dashboard'],['students','users','Students'],['attendance','cal','Attendance'],['monthly','chart','Test Reports'],...L]
-    :[['dash','home','Dashboard'],['addstudent','userplus','Add Student'],['students','users','Students'],['marks','edit','Enter Marks'],['attendance','cal','Attendance'],['monthly','chart','Test Reports'],...L,['records','db','Manage Records'],['settings','gear','Settings']];
+    :[['dash','home','Dashboard'],['addstudent','userplus','Add Student'],['students','users','Students'],['marks','edit','Enter Marks'],['attendance','cal','Attendance'],['monthly','chart','Test Reports'],...L,['datasync','save','Data & Sync'],['records','db','Manage Records'],['settings','gear','Settings']];
 }
 function chrome(){
   const s=S(),dark=effTheme()==='dark';
@@ -1550,14 +1543,14 @@ function chrome(){
    <div class="sn">${navItems().map(([v,i,l])=>`<button class="${navOn(v)?'on':''}" onclick="navTap('${v}')">${ic(i,20)}<span>${l}</span></button>`).join('')}</div>`+
    (RO?`<div class="rolebox">${HEAD?'👁 School Head view':'👁 Read-only results'}<small>Updated ${esc(data.viewer.exportedAt||'')}</small></div>`
    :`<div class="sx"><div class="sxh">${ic('save',16)} Export Options</div>
-     <button class="xb g" onclick="savePage()">${ic('save',22)}<span>Save Admin File<small id="dirtyl">Editable</small></span></button>
+     <button class="xb g" onclick="navTap('datasync')">${ic('save',22)}<span>Data &amp; Sync<small>Online, backup, restore</small></span></button>
      <button class="xb p" onclick="drawer(false);openExport()">${ic('file',22)}<span>Export Version<small>For Parents</small></span></button>${CLOUD?`<button class="xb g" style="background:linear-gradient(135deg,#4338ca,#0ea5e9)" onclick="drawer(false);parentLink()">${ic('share',22)}<span>Parent link<small>Always up to date</small></span></button><button class="xb g" style="background:linear-gradient(135deg,#b45309,#f59e0b)" onclick="drawer(false);headLink()">${ic('phone',22)}<span>Head link<small>With parent phone numbers</small></span></button>`:''}</div>`)+
    `<div class="sfoot"><div style="text-align:center;margin-bottom:10px"><span id="badge"></span></div><button class="themebtn" onclick="toggleTheme()">${ic(dark?'sun':'moon',18)} ${dark?'Switch to Bright theme':'Switch to Dark theme'}</button>${CLOUD&&!RO?`<button class="themebtn" style="margin-top:8px" onclick="cloudSignOut()">Sign out</button>`:''}</div>`;
   $('head').innerHTML='';
   const bn=RO?[['dash','home','Home'],['attendance','cal','Attendance'],['monthly','chart','Testing'],...(hc()?[]:[['leader','trophy','Leaders']])]:[['dash','home','Home'],['marks','edit','Marks'],['attendance','cal','Attendance'],['monthly','chart','Testing']];
   $('bnav').innerHTML=bn.map(([v,i,l])=>`<button class="${navOn(v)?'on':''}" onclick="navTap('${v}')">${ic(i,22)}${l}</button>`).join('')+
    `<button onclick="drawer(true)">${ic('menu',22)}More</button>`;
-  $('foot').textContent=RO?'Read-only results · Updated '+(data.viewer.exportedAt||''):'Changes are saved on this phone automatically · Use Save to file for a file backup';
+  $('foot').textContent=RO?'Read-only results · Updated '+(data.viewer.exportedAt||''):'Changes are saved on this phone automatically · Check Data &amp; Sync before updating the website';
   badge();
 }
 function render(){
@@ -1565,7 +1558,7 @@ function render(){
   if(!chipKeys().includes(selMonth))selMonth=defMonth();
   document.title=(HEAD?'Head – ':RO?'Results – ':'')+(S().school||'')+' · Class '+S().cls;
   chrome();
-  const f={dash:vDash,addstudent:vAddStudent,marks:vMarks,monthly:vMonthly,records:vRecords,settings:vSettings,leader:vLeader,attendance:vAttendance,attday:vAttDay,attdetail:vAttDetail,attcal:vAttCal,subject:vSubject,yprog:vYearProg,smonth:vSMonth,mdetail:vMDetail,lbhist:vLbHist,lbstu:vLbStu,tests:vTests,test:vTestDetail,students:vStudents,profile:vProfile,hlist:vHList,strength:vStrength}[view.name]||vDash;
+  const f={dash:vDash,addstudent:vAddStudent,marks:vMarks,monthly:vMonthly,records:vRecords,datasync:vDataSync,settings:vSettings,leader:vLeader,attendance:vAttendance,attday:vAttDay,attdetail:vAttDetail,attcal:vAttCal,subject:vSubject,yprog:vYearProg,smonth:vSMonth,mdetail:vMDetail,lbhist:vLbHist,lbstu:vLbStu,tests:vTests,test:vTestDetail,students:vStudents,profile:vProfile,hlist:vHList,strength:vStrength}[view.name]||vDash;
   $('main').innerHTML=topBar()+'<div class="netbar noprint" id="netbar" hidden></div>'+(!RO&&data.sample&&view.name!=='settings'?`<div class="note"><span><b>Sample data is showing</b> so you can see how it works.</span><button class="btn sm" onclick="startFresh()">Clear sample &amp; start fresh</button></div>`:'')+f();
   if(view.name==='leader')drawLB();
   applySearches();pageFx();badge();
@@ -1892,7 +1885,7 @@ function testListSheet(id){
   sheetList(esc(t.title),`${esc(sdate(t.date))} · ${I.part.length}/${I.rows.length} took part · ${I.pass.length} passed · ${I.fail.length} failed`,[
    {h:`Failed (${I.fail.length})`,rows:I.fail.map(r=>({...rowOf(r,failTag(r)),cls:'fail'})),empty:'Nobody failed.'},
    {h:`Passed (${I.pass.length})`,rows:I.pass.map(r=>rowOf(r)),empty:'Nobody passed.'},
-   {h:`Absent from test (${I.non.length})`,rows:I.non.map(r=>({s:r.s,cls:'fail',r:r.s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<span class="pill t5">Absent from test</span>'})),empty:'Everyone took part.'}]);
+   {h:`Absent from test (${I.non.length})`,rows:I.non.map(r=>({s:r.s,cls:r.s.promoted?'':'fail',r:r.s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<span class="pill t5">Absent from test</span>'})),empty:'Everyone took part.'}]);
 }
 function vTests(){
   const ts=testsOf(selMonth),n=studs().length;
@@ -1913,13 +1906,13 @@ function vTestDetail(){
    <div id="tdb">`+(()=>{
      const card=s=>{const c=calc(t,s.id),took=c.max>0,attr=` data-q="${stuQ(s)}"`;
        if(!took){const rkv=ovR[s.id],ma=attStat(s.id,mDays).A,rmk=stuRemark(s.id);
-         return sCard(s,{attr,cls:'absr',call:true,rk:(!H&&rkv!=null)?rkv+'/'+st.length:null,rl:'Class Rank',rp:true,right:s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<span class="pill tn">Absent</span>',rem:`${rmk?`<div class="rmtxt" style="color:var(--${rmk.cls}f)">${rmk.txt}</div>`:''}<div class="il4"><span class="mo">This month</span><span class="cp a">Absent <b>${ma}</b></span></div>`})}
+         return sCard(s,{attr,cls:s.promoted?'':'absr',call:!s.promoted,tag:s.promoted?'':stuRemTag(s.id),rk:(!H&&rkv!=null)?rkv+'/'+st.length:null,rl:'Class Rank',rp:true,right:s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'',rem:s.promoted?'':`<div class="il4"><span class="mo">This month</span><span class="cp a">Absent <b>${ma}</b></span></div>`})}
        return sCard(s,{attr,cls:(isBad(c.pct)?'fail':'')+' tr3',stamp:esc(remarkOf(c.pct))+(/fail|improv/i.test(remarkOf(c.pct))?'':' result'),stampc:`var(--${tc(c.pct)==='tn'?'mut':tc(c.pct)+'f'})`,right:marksR(c,H||tr[s.id]==null?null:tr[s.id]+'/'+np),});};
      const took=s=>calc(t,s.id).max>0,byPct=(a,b)=>calc(t,b.id).pct-calc(t,a.id).pct;
      const pass=st.filter(s=>took(s)&&!isBad(calc(t,s.id).pct)).sort(byPct),fail=st.filter(s=>took(s)&&isBad(calc(t,s.id).pct)).sort(byPct);
      const promo=st.filter(s=>!took(s)&&s.promoted),absn=st.filter(s=>!took(s)&&!s.promoted);
      const sec=(cls,title,n,extra,list)=>list.length?`<div class="h3s tdsec ${cls}">${title}<span class="tdn">${n}</span>${extra||''}</div><div class="sr3list">${list.map(card).join('')}</div>`:'';
-     return sec('p','Passed',pass.length,promo.length?`<span class="tdn pro">+${promo.length} Promoted</span>`:'',[...pass,...promo])+sec('f','Failed',fail.length,'',fail)+sec('a','Absent from test',absn.length,'',absn);
+     return sec('p','Passed',pass.length,'',[...pass,...promo])+sec('f','Failed',fail.length,'',fail)+sec('a','Absent from test',absn.length,'',absn);
    })()+
    `</div>${act?`<div class="tact noprint">${act}</div>`:''}<button class="btn wfull noprint" style="margin-top:10px" onclick="window.print()">${ic('print',18)} Print</button>`;
 }
@@ -2182,8 +2175,8 @@ function vRecords(){
    box('Previous exams / records',pv.length+' saved','<button class="btn sm" onclick="'+NOCLICK+'openTest(\'prev\')">+ Add</button>',
     pv.length?pv.map(t=>`<div class="tcard" style="margin:0;border-bottom:1px solid var(--line)"><div class="tt"><b>${esc(t.title)}</b> <span class="mut">${esc(sdate(t.date))}</span><div>${t.subjects.map(s=>`<span class="chip">${esc(s.name)} /${s.max}</span>`).join('')}</div></div>
      <button class="btn sm" onclick="openTest('prev','${t.id}')">✎ Edit</button><button class="btn sm red" onclick="delTest('${t.id}')">Delete</button></div>`).join(''):`<div class="empty" style="margin:12px">No previous exam recorded yet.</div>`)+
-   box('Offline backup &amp; restore','','',`<p class="mut" style="margin:0 0 10px">Changes are saved on this phone automatically. A web page cannot change its own file, so tap a button below to put your latest data into a file. Keep backups in a safe place, such as WhatsApp (to yourself) or Google Drive.<br>Last admin file saved: <b>${esc(lastFileText())}</b></p>
-    <div class="bkgrid"><button class="btn grn" onclick="savePage()">⬇ Save admin file</button><button class="btn" onclick="exportJson()">⬇ Backup (.json)</button>
+   box('Offline backup &amp; restore','','',`<p class="mut" style="margin:0 0 10px">Online save, online backup and JSON restore are in <button class="btn sm pri" onclick="go('datasync')">Data &amp; Sync</button></p>
+    <div class="bkgrid"><button class="btn" onclick="exportJson()">⬇ Backup (.json)</button>
     <label class="btn pri" style="margin:0">⬆ Restore from file<input type="file" accept=".html,.htm,.json" style="display:none" onchange="importJson(this)"></label><label class="btn" style="margin:0">Add missing data from older file<input type="file" accept=".html,.htm,.json" style="display:none" onchange="oldFile(this)"></label>
     <button class="btn" onclick="downloadSafety()">Download last safety copy</button><button class="btn pur" onclick="openExport()">Export parent version</button>
     <button class="btn red" onclick="wipe()">Delete all students &amp; tests</button></div>`,true,true);
@@ -2234,7 +2227,7 @@ function mergeOld(){
   oldPending=null;persist();closeModal();render();
   toast(`Merged: ${aP} phone numbers, ${aS} students, ${aT} tests, ${aD} attendance days${aSet?', school/teacher name':''} added`);
 }
-function exportJson(){const d=JSON.parse(JSON.stringify(data));delete d.sync;download(JSON.stringify(d,null,1),'Marks-Backup-'+today()+'.json','application/json')}
+function exportJson(){const d=JSON.parse(JSON.stringify(data));delete d.sync;download(JSON.stringify(d,null,1),'Marks-Backup-'+today()+'-'+new Date().toTimeString().slice(0,5).replace(':','')+'.json','application/json');dsSet('.json',Date.now())}
 function importJson(el){
   const f=el.files&&el.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{
@@ -2248,7 +2241,7 @@ function importJson(el){
     download(JSON.stringify(old,null,1),'Marks-Backup-before-restore-'+today()+'.json','application/json');
     const sy=data.sync,stamp=data.updatedAt;
     data=d;if(!data.att)data.att={};data.sync=sy;data.updatedAt=stamp;data.sample=false;
-    selStudent=null;persist();go('dash');toast('Data restored from file');
+    selStudent=null;delete data.blank;persist();go('datasync');reconnect();toast('Restored on this phone. Check that online data shows as saved.');
   };
   r.readAsText(f);
 }
@@ -2259,6 +2252,127 @@ function downloadSafety(){
 }
 function lastFileText(){let t=0;try{t=+localStorage.getItem(FKEY)||0}catch(e){}return t?new Date(t).toLocaleString():'not yet on this phone'}
 function wipe(){if(!confirm('Delete ALL students and tests? This cannot be undone (unless you have a saved file).'))return;data.students=[];data.tests=[];data.att={};data.sample=false;selStudent=null;persist();render()}
+
+/* ---------- Data & Sync: manual save, refresh, online backup, JSON ---------- */
+const dsGet=k=>{try{return +localStorage.getItem(KEY+k)||0}catch(e){return 0}};
+const dsSet=(k,v)=>{try{localStorage.setItem(KEY+k,String(v))}catch(e){}};
+const dsWhen=t=>t?new Date(t).toLocaleString():'never on this phone';
+const hasRecords=d=>!!((d.students||[]).length||(d.tests||[]).length||Object.keys(d.att||{}).length);
+const bkOld=()=>!data.blank&&hasRecords(data)&&dsGet('.bk')!==data.updatedAt;
+const cleanData=d=>{const x=JSON.parse(JSON.stringify(d));delete x.sync;delete x.viewer;delete x.loading;delete x.blank;return x};
+const mainRef=()=>cdb.collection('register').doc('main'),bkRef=n=>cdb.collection('register').doc(n);
+async function readDoc(ref){const n=await withTimeout(ref.get({source:'server'}));if(!n.exists)return null;const d=JSON.parse(n.data().json);if(!d.att)d.att={};return{d,at:n.data().updatedAt,saved:n.data().savedAt||0}}
+const waitIdle=async()=>{for(let i=0;i<100&&(saving||syncing);i++)await new Promise(r=>setTimeout(r,250))};
+function dsReady(){
+  if(navigator.onLine===false){alert('No internet. Your data is still on this phone. Try again when you are online.');return false}
+  if(!cdb){reconnect();alert('Still connecting. Please try again in a few seconds.');return false}
+  if(!cuser){showLogin('Sign in first.');return false}
+  return true;
+}
+function dsError(e){
+  alert(e&&e.code==='permission-denied'?'Firebase refused this. In Firestore rules, your teacher account needs read and write access to all documents in "register" (main, backup and backup_previous).':'Not completed. Check your internet and try again.');
+}
+let dsBusy=false;
+/* returns true only after reading the online copy back and finding it identical */
+async function pushOnline(){
+  await waitIdle();
+  if(conflict){showConflict();return false}
+  if(cloudReady&&isUnsynced())await cloudSave();else await syncNow();
+  await waitIdle();
+  if(conflict){showConflict();return false}
+  const r=await readDoc(mainRef());
+  if(!r||!sameData(r.d,data)){alert('NOT confirmed: the online data does not match this phone yet. Do not update the website. Try again.');return false}
+  return true;
+}
+async function saveOnlineNow(){
+  if(dsBusy||!dsReady())return;
+  if(!hasRecords(data)){alert('There is no data on this phone to save.');return}
+  dsBusy=true;toast('Saving online…');
+  try{if(await pushOnline()){toast('✓ Online data saved and checked');dsHideAsk()}}catch(e){dsError(e)}
+  dsBusy=false;badge();if(view.name==='datasync')render();
+}
+async function writeBackup(){
+  const copy=cleanData(data),stamp=data.updatedAt,old=await readDoc(bkRef('backup'));
+  if(old){
+    const fewer=looksOlder(copy,old.d)||copy.students.length<old.d.students.length;
+    if(fewer&&!confirm('Warning: your current data has FEWER records than the online backup.\n\nBackup: '+dsCount(old.d)+'\nNow: '+dsCount(copy)+'\n\nReplace the backup anyway?'))return false;
+    if(!sameData(old.d,copy))await withTimeout(bkRef('backup_previous').set({json:JSON.stringify(old.d),updatedAt:old.at,savedAt:old.saved}));
+  }
+  await withTimeout(bkRef('backup').set({json:JSON.stringify(copy),updatedAt:stamp,savedAt:Date.now()}));
+  const r=await readDoc(bkRef('backup'));
+  if(!r||!sameData(r.d,copy)){alert('Backup could not be confirmed. Try again.');return false}
+  dsSet('.bk',stamp);dsSet('.bkat',Date.now());return true;
+}
+async function saveAndBackup(){
+  if(dsBusy||!dsReady())return;
+  if(!hasRecords(data)){alert('There is no data on this phone to save.');return}
+  dsBusy=true;toast('Saving online and backing up…');
+  try{if(await pushOnline()&&await writeBackup()){dsHideAsk();alert('✓ Done and checked.\n\nOnline data and online backup both have:\n'+dsCount(data))}}catch(e){dsError(e)}
+  dsBusy=false;badge();if(view.name==='datasync')render();
+}
+const dsCount=d=>d.students.length+' students, '+d.tests.length+' tests, '+Object.keys(d.att||{}).length+' attendance days';
+async function refreshOnline(){
+  if(dsBusy||!dsReady())return;
+  dsBusy=true;toast('Getting fresh online data…');
+  try{
+    await waitIdle();
+    const r=await readDoc(mainRef());
+    if(!r)alert('There is no online data. Nothing on this phone was changed.');
+    else{
+      r.d.updatedAt=r.at;
+      const differs=!data.blank&&!sameData(r.d,data);
+      if(!differs||confirm((isUnsynced()?'This phone has changes that are NOT saved online. They will be replaced.':'The data on this phone is different from the online data.')+'\n\nOnline: '+dsCount(r.d)+'\nPhone: '+dsCount(data)+'\n\nA JSON copy of the phone data will be downloaded first. Load the online data?')){
+        if(differs){safetyCopy(data);exportJson()}
+        clearTimeout(ctimer);conflict=null;adopt(r.d,r.at);badge();toast('✓ Fresh online data loaded');
+      }
+    }
+  }catch(e){dsError(e)}
+  dsBusy=false;
+}
+async function restoreBackup(name){
+  if(dsBusy||!dsReady())return;
+  dsBusy=true;toast('Reading backup…');
+  try{
+    await waitIdle();
+    const b=await readDoc(bkRef(name));
+    if(!b||!validData(b.d))alert('No backup found here yet.');
+    else if(confirm('Restore this backup? It replaces the data on this phone AND online.\n\nBackup saved: '+dsWhen(b.saved)+'\n'+dsCount(b.d)+'\n\nNow: '+dsCount(data)+'\n\nA JSON copy of the current data will be downloaded first.')){
+      const m=await readDoc(mainRef());
+      if(hasRecords(data)){safetyCopy(data);exportJson()}
+      else if(m)safetyCopy(m.d);
+      clearTimeout(ctimer);conflict=null;
+      data=b.d;data.sample=false;data.updatedAt=Math.max(Date.now(),(m?m.at:0)+1);data.sync={base:m?m.at:null,dirty:true};
+      saveDevice();cloudReady=true;selMonth=defMonth();selStudent=null;render();
+      if(await pushOnline())alert('✓ Backup restored and saved online.');
+    }
+  }catch(e){dsError(e)}
+  dsBusy=false;badge();
+}
+const dsState=()=>!CLOUD?'':isUnsynced()?'⚠ Some changes are not saved online yet':cst==='saved'?'✓ Online data is up to date':'Online status not checked';
+function vDataSync(){
+  const card=(t,p,btns)=>`<div class="card pad" style="margin-bottom:12px"><b style="font-size:16px">${t}</b><p class="mut" style="margin:6px 0 12px">${p}</p><div class="bkgrid">${btns}</div></div>`;
+  const state=dsState();
+  return `<div class="bar"><h2>${ic('save',24)} Data &amp; Sync</h2></div>
+  <div class="card pad" style="margin-bottom:12px"><b id="dsstate">${state}</b><div class="mut" style="margin-top:6px">${dsCount(data)}<br>Online backup: ${esc(dsWhen(dsGet('.bkat')))}${bkOld()?' · <b style="color:var(--red)">older than your data</b>':''}<br>JSON file downloaded: ${esc(dsWhen(dsGet('.json')))}</div></div>`+
+  card('1. Before updating the website','Saves your data online, updates the online backup, then reads both back to check them. Wait for the “Done and checked” message.','<button class="btn grn" onclick="saveAndBackup()">✓ Save online + backup</button><button class="btn pri" onclick="saveOnlineNow()">Save online only</button>')+
+  card('2. Refresh','Loads fresh data straight from Firebase.','<button class="btn pri" onclick="refreshOnline()">⟳ Refresh from online</button>')+
+  card('3. Restore online backup','Use this if data is lost or wrong. The previous backup is the one before your latest backup.','<button class="btn" onclick="restoreBackup(\'backup\')">Restore latest backup</button><button class="btn" onclick="restoreBackup(\'backup_previous\')">Restore previous backup</button>')+
+  card('4. File on your phone (.json)','Download a copy to keep offline. Importing it replaces your data, then uploads it online when you are signed in. If it asks which data to keep, check the counts first. This file contains private details.','<button class="btn" onclick="exportJson();render()">⬇ Download JSON</button><label class="btn pri" style="margin:0">⬆ Import JSON<input type="file" accept=".json" style="display:none" onchange="importJson(this)"></label>');
+}
+/* reminder after new changes */
+let dsT;
+function dsHideAsk(){clearTimeout(dsT);const e=$('dsask');if(e)e.remove()}
+function dsAskSoon(){
+  if(!CLOUD||RO)return;dsHideAsk();
+  dsT=setTimeout(function show(){
+    if(!bkOld())return;
+    if(dsBusy||$('modal').innerHTML){dsT=setTimeout(show,2000);return}
+    const e=document.createElement('div');e.id='dsask';e.className='noprint';e.setAttribute('role','status');
+    e.style.cssText='position:fixed;left:12px;right:12px;bottom:92px;max-width:440px;margin:0 auto;z-index:60;padding:14px;border-radius:18px;background:var(--solid);border:2px solid var(--t0f);box-shadow:0 14px 34px -12px rgba(0,0,0,.45)';
+    e.innerHTML='<b>New changes added</b><div class="mut" style="margin:4px 0 10px">Update the online data and online backup now?</div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" onclick="dsHideAsk()">Later</button><button class="btn grn" onclick="saveAndBackup()">Save online + backup</button></div>';
+    document.body.appendChild(e);
+  },3000);
+}
 
 /* ---------- parent (read-only) export ---------- */
 function openExport(){
@@ -3564,10 +3678,12 @@ async function syncNow(){
   syncing=true;
   try{
     const snap=await withTimeout(cdb.collection('register').doc('main').get({source:'server'}));
+    if(!snap.exists&&data.blank){cloudReady=true;cst='saved';syncing=false;badge();toast('No online data found. Restore a backup or import a JSON file.');return}
     if(!snap.exists){data.sync={base:null,dirty:true};data.sample=false;cloudReady=true;syncing=false;await cloudSave();return}
     const c=JSON.parse(snap.data().json),cu=snap.data().updatedAt;if(!c.att)c.att={};c.updatedAt=cu;
     const sy=data.sync;
-    if(sameData(c,data)){
+    if(data.blank){adopt(c,cu);toast('Online data loaded')}
+    else if(sameData(c,data)){
       if(fileStamp===data.updatedAt)fileStamp=cu;
       data.updatedAt=cu;data.sync={base:cu,dirty:false};saveDevice();cloudReady=true;conflict=null;cst='saved';dirty=false;
     }else if(sy&&sy.dirty&&(sy.base===cu||sy.sent===cu)){
@@ -3575,9 +3691,6 @@ async function syncNow(){
     }else if(!(sy&&sy.dirty)&&cu>=(data.updatedAt||0)&&!looksOlder(c,data)){
       if($('modal').innerHTML.includes('overlay')&&!$('lgE')){syncing=false;setTimeout(syncNow,5000);return}
       safetyCopy(data);adopt(c,cu);toast('Latest online data loaded');
-    }else if(!(sy&&sy.dirty)&&cu<(data.updatedAt||0)){
-      /* this phone / file is newer than the online copy: upload it, keep the online copy as a safety copy */
-      safetyCopy(c);data.sync={base:cu,dirty:true};cloudReady=true;conflict=null;syncing=false;await cloudSave();return;
     }else{
       const first=!conflict;cloudReady=false;conflict={c,cu};cst='conflict';badge();if(first)showConflict();
     }
@@ -3706,6 +3819,7 @@ function boot(){
 }
 boot();
 </script>
+
 
 
 </body></html>
