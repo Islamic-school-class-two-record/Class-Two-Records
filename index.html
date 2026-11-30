@@ -1265,12 +1265,26 @@ button.ym.t0 small,button.ym.t3 small,button.ym.t5 small{color:var(--mut);font-w
 .tdsec.p{--c:#16a34a;color:#15803d}.tdsec.f{--c:#dc2626;color:#b91c1c}.tdsec.a{--c:#64748b;color:var(--mut)}
 .tdn{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 10px;border-radius:99px;font-size:16px;font-weight:900;color:#fff;background:var(--c)}
 .tdn.pro{background:linear-gradient(135deg,#be185d,#ec4899);font-size:13.5px}
+
+/* promoted-student testing card */
+.recc.recpro{cursor:default}.recc.recpro:active{transform:none}
+.recc.recpro>b{font-size:16px;line-height:1.3;margin-top:6px}
+.recc.recpro .rcm{font-size:11px;font-weight:600;line-height:1.4;margin-top:4px;opacity:.9}
+.lbh-tags .pill.pro{font-size:12px}
+/* PDF of student lists: same look as the app (phone-width cards), no stamp / Fail tag / crown */
+@media print{
+ .sr3 .stamp,.sr3 .htag.nop,.sr3 .cf3{display:none!important}
+ .sr3list .crown{display:none!important}
+ .sr3list .crw{margin-top:0!important}
+ .sr3list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:start}
+ .sr3list>.sr3{margin:0}.sr3list>.sr3.hang{margin-top:12px}
+}
 </style>
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="app">
- <aside class="side open" id="side"></aside>
+ <aside class="side" id="side"></aside>
  <div class="scrim" id="scrim" onclick="drawer(false)"></div>
  <div class="mainwrap">
   <header class="head" id="head"></header>
@@ -1426,7 +1440,7 @@ function netBar(){
     else if(CLOUD&&cst==='offline')h=isUnsynced()?'📱 Offline. Your changes are saved on this phone and will upload when internet returns.':'📱 Offline. Showing the data saved on this phone or in this file.';
     else if(CLOUD&&cst==='signedout'&&isUnsynced())h='📱 Changes are saved on this phone. <button class="btn sm pri" onclick="showLogin()">Sign in to upload</button>';
   }
-  if(!h&&CLOUD&&!RO&&bkOld())h='🗂 Your online backup is older than your data. <button class="btn sm pri" onclick="saveAndBackup()">Save online + backup</button>';
+  if(!h&&CLOUD&&!RO&&bkOld())h='🗂 Your online backup is older than your data. <button class="btn sm pri" onclick="saveAndBackup()">Save online + backup</button> <button class="btn sm" onclick="refreshOnline()">Get online data</button>';
   n.innerHTML=h;n.hidden=!h;
 }
 function download(blobOrText,name,type){
@@ -1660,11 +1674,11 @@ function vHList(){
     const keys3=[...new Set(I.part.map(I.K))].sort((a,b)=>b-a).slice(0,3);
     const passS=[...I.pass].sort((a,b)=>b.c.pct-a.c.pct||(num(a.s.roll)??1e9)-(num(b.s.roll)??1e9));
     const crw=r=>{const k=keys3.indexOf(I.K(r));return k>=0?crownAv(r.s,40,k):r.c.pct>=lb.thr?crownAv(r.s,40,3):''};
-    body=`<div class="gstats gs3"><div class="gs gc t2"><b>${tmax}</b><span>Total marks</span></div><div class="gs gc t0"><b>${I.pass.length}</b><span>Passed</span></div><div class="gs gc t5"><b>${I.fail.length}</b><span>Failed</span></div></div>`+grp(`Passed (${I.pass.length})`,passS.map(r=>row(r,false,'',crw(r))),'Nobody passed.')+grp(`Failed (${I.fail.length})`,I.fail.map(r=>row(r,true,'<span class="htag h5">Fail</span>')),'Nobody failed.')+`<button class="btn wfull noprint" style="margin-top:14px" onclick="window.print()">${ic('print',18)} Print</button>`;
+    body=`<div class="gstats gs3"><div class="gs gc t2"><b>${tmax}</b><span>Total marks</span></div><div class="gs gc t0"><b>${I.pass.length}</b><span>Passed</span></div><div class="gs gc t5"><b>${I.fail.length}</b><span>Failed</span></div></div>`+grp(`Passed (${I.pass.length})`,passS.map(r=>row(r,false,'',crw(r))),'Nobody passed.')+grp(`Failed (${I.fail.length})`,I.fail.map(r=>row(r,true,'<span class="htag h5 nop">Fail</span>')),'Nobody failed.')+`<button class="btn wfull noprint" style="margin-top:14px" onclick="window.print()">${ic('print',18)} Print</button>`;
   }else{
     icn='trophy';const arr=kind==='high'?I.hi:I.lo;
     sub=`${esc(t.title)} · ${mkLabel(arr)}${arr.length?' · '+fp(arr[0].c.pct):''}`;
-    body=grp('',arr.map(r=>row(r,isBad(r.c.pct),kind==='low'&&isBad(r.c.pct)?'<span class="htag h5">Fail</span>':'',kind==='high'?crownAv(r.s,40,0):'')),'No marks yet.');
+    body=grp('',arr.map(r=>row(r,isBad(r.c.pct),kind==='low'&&isBad(r.c.pct)?'<span class="htag h5 nop">Fail</span>':'',kind==='high'?crownAv(r.s,40,0):'')),'No marks yet.');
   }
   return `<h3 class="sttl"><span class="sti">${ic(icn,28)}</span><span class="stx">${hlTitle(kind)}</span>${kind==='high'&&I.hi.length?`<span class="hlcnt">${I.hi.length}</span>`:''}</h3><p class="hlsub">${sub}</p><div class="hldate">${ic('cal',16)} ${esc(t.date?dLong(t.date):mlabel(t.month))}</div>`+body;
 }
@@ -1696,7 +1710,7 @@ function stuInfo(s,rk,H,link,ph){
   return `<div class="pinfo">
    <div class="pn"><h2 class="c-name${link?' plink':''}" dir="auto"${go_}>${esc(s.name)}</h2></div>
    ${s.father?`<div class="pf"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span class="fn2" dir="auto">${esc(s.father)}</span></div>`:''}
-   <div class="pm">${H||rk==null?'':`<span class="rkp">Class Rank ${rk}/${data.students.length}</span>`}</div>
+   <div class="pm">${H||rk==null?'':`<span class="rkp">Class Rank ${rk}/${data.students.length}</span>`}${s.promoted?'<span class="pill pro">Promoted to Class 3</span>':''}</div>
    ${ph&&s.phone&&(!RO||HEAD)?`<div class="pph"><a class="callb" href="tel:${esc(telOf(s.phone))}">${ic('phone',14)} Call</a><span class="phn" dir="ltr">${esc(s.phone)}</span></div>`:''}</div>`;
 }
 function stuHead(s,ovp,rk,H,link,ph){
@@ -1710,7 +1724,9 @@ function recCards(sid,t1,t2){
   const card=(cls,i,title,val,month,fnc)=>`<button class="recc ${cls}" onclick="${fnc}"><span class="rch">${ic(i,14)}<span>${title}</span></span><b>${val}</b><span class="rcm">${esc(month)}</span><em>Tap for details <i>›</i></em></button>`;
   return `<div class="recgrid">`+
     card('ra','cal',t1,days.length?fp(a.pct):'–',mlabel(am),`openAttCal('${sid}','${am}')`)+
-    card('rt','chart',t2,m.att?fp(m.pct):'–',mlabel(tm),`openSMonth('${sid}','${tm}')`)+`</div>`;
+    ((data.students.find(x=>x.id===sid)||{}).promoted&&!m.att
+      ?`<div class="recc rt recpro"><span class="rch">${ic('chart',14)}<span>${t2}</span></span><b>Promoted to Class 3</b><span class="rcm">Has not attended any test in this class. No record available.</span></div>`
+      :card('rt','chart',t2,m.att?fp(m.pct):'–',mlabel(tm),`openSMonth('${sid}','${tm}')`))+`</div>`;
 }
 function vDetail(sid,showBack){
   const s=data.students.find(x=>x.id===sid);if(!s)return '';
@@ -2284,11 +2300,20 @@ async function pushOnline(){
   if(!r||!sameData(r.d,data)){alert('NOT confirmed: the online data does not match this phone yet. Do not update the website. Try again.');return false}
   return true;
 }
+/* never let a smaller / older phone copy silently replace richer online data */
+async function okToOverwriteOnline(){
+  const r=await readDoc(mainRef());
+  if(!r||sameData(r.d,data))return true;
+  const o=r.d;
+  if(looksOlder(data,o)||data.students.length<o.students.length)
+    return confirm('CAREFUL: the online data has MORE records than this phone.\n\nOnline: '+dsCount(o)+'\nPhone: '+dsCount(data)+'\n\nSaving now would replace the online data (and the backup) with this smaller phone data.\n\nPress Cancel to keep the online data safe, then use \u201cGet last saved data from online\u201d.\n\nPress OK only if the phone data is the correct one.');
+  return true;
+}
 async function saveOnlineNow(){
   if(dsBusy||!dsReady())return;
   if(!hasRecords(data)){alert('There is no data on this phone to save.');return}
   dsBusy=true;toast('Saving online…');
-  try{if(await pushOnline()){toast('✓ Online data saved and checked');dsHideAsk()}}catch(e){dsError(e)}
+  try{if(await okToOverwriteOnline()&&await pushOnline()){toast('✓ Online data saved and checked');dsHideAsk()}}catch(e){dsError(e)}
   dsBusy=false;badge();if(view.name==='datasync')render();
 }
 async function writeBackup(){
@@ -2307,13 +2332,13 @@ async function saveAndBackup(){
   if(dsBusy||!dsReady())return;
   if(!hasRecords(data)){alert('There is no data on this phone to save.');return}
   dsBusy=true;toast('Saving online and backing up…');
-  try{if(await pushOnline()&&await writeBackup()){dsHideAsk();alert('✓ Done and checked.\n\nOnline data and online backup both have:\n'+dsCount(data))}}catch(e){dsError(e)}
+  try{if(await okToOverwriteOnline()&&await pushOnline()&&await writeBackup()){dsHideAsk();alert('✓ Done and checked.\n\nOnline data and online backup both have:\n'+dsCount(data))}}catch(e){dsError(e)}
   dsBusy=false;badge();if(view.name==='datasync')render();
 }
 const dsCount=d=>d.students.length+' students, '+d.tests.length+' tests, '+Object.keys(d.att||{}).length+' attendance days';
 async function refreshOnline(){
   if(dsBusy||!dsReady())return;
-  dsBusy=true;toast('Getting fresh online data…');
+  dsBusy=true;toast('Getting last saved online data…');
   try{
     await waitIdle();
     const r=await readDoc(mainRef());
@@ -2323,7 +2348,7 @@ async function refreshOnline(){
       const differs=!data.blank&&!sameData(r.d,data);
       if(!differs||confirm((isUnsynced()?'This phone has changes that are NOT saved online. They will be replaced.':'The data on this phone is different from the online data.')+'\n\nOnline: '+dsCount(r.d)+'\nPhone: '+dsCount(data)+'\n\nA JSON copy of the phone data will be downloaded first. Load the online data?')){
         if(differs){safetyCopy(data);exportJson()}
-        clearTimeout(ctimer);conflict=null;adopt(r.d,r.at);badge();toast('✓ Fresh online data loaded');
+        clearTimeout(ctimer);conflict=null;adopt(r.d,r.at);badge();toast('✓ Last saved online data loaded');
       }
     }
   }catch(e){dsError(e)}
@@ -2354,8 +2379,8 @@ function vDataSync(){
   const state=dsState();
   return `<div class="bar"><h2>${ic('save',24)} Data &amp; Sync</h2></div>
   <div class="card pad" style="margin-bottom:12px"><b id="dsstate">${state}</b><div class="mut" style="margin-top:6px">${dsCount(data)}<br>Online backup: ${esc(dsWhen(dsGet('.bkat')))}${bkOld()?' · <b style="color:var(--red)">older than your data</b>':''}<br>JSON file downloaded: ${esc(dsWhen(dsGet('.json')))}</div></div>`+
-  card('1. Before updating the website','Saves your data online, updates the online backup, then reads both back to check them. Wait for the “Done and checked” message.','<button class="btn grn" onclick="saveAndBackup()">✓ Save online + backup</button><button class="btn pri" onclick="saveOnlineNow()">Save online only</button>')+
-  card('2. Refresh','Loads fresh data straight from Firebase.','<button class="btn pri" onclick="refreshOnline()">⟳ Refresh from online</button>')+
+  card('1. Get last saved data from online','Only READS the last saved data from Firebase and loads it on this phone. It never saves anything, so your online data and backups stay untouched. Use this on a new or empty phone, or when this phone is behind.','<button class="btn pri" onclick="refreshOnline()">⬇ Get last saved data from online</button>')+
+  card('2. Before updating the website','Saves your data online, updates the online backup, then reads both back to check them. Wait for the “Done and checked” message. This button only SAVES; it does not retrieve data.','<button class="btn grn" onclick="saveAndBackup()">✓ Save online + backup</button><button class="btn pri" onclick="saveOnlineNow()">Save online only</button>')+
   card('3. Restore online backup','Use this if data is lost or wrong. The previous backup is the one before your latest backup.','<button class="btn" onclick="restoreBackup(\'backup\')">Restore latest backup</button><button class="btn" onclick="restoreBackup(\'backup_previous\')">Restore previous backup</button>')+
   card('4. File on your phone (.json)','Download a copy to keep offline. Importing it replaces your data, then uploads it online when you are signed in. If it asks which data to keep, check the counts first. This file contains private details.','<button class="btn" onclick="exportJson();render()">⬇ Download JSON</button><label class="btn pri" style="margin:0">⬆ Import JSON<input type="file" accept=".json" style="display:none" onchange="importJson(this)"></label>');
 }
@@ -3559,15 +3584,15 @@ function vLbHist(){
   if(!H.total)return `<div class="empty">No test results yet – the history appears after marks are entered.</div>`;
   const rk=overallRanks(),ro=routine();
   const lp=r=>{let g=0,m=0;r.list.forEach(x=>{g+=x.got||0;m+=x.max||0});return m?g/m:0};
-  H.rows=[...H.rows].sort((a,b)=>b.n-a.n||(a.n?(Math.round((lp(b)-lp(a))*1e6)||b.top-a.top):(rk[a.s.id]??1e9)-(rk[b.s.id]??1e9))||(num(a.s.roll)??1e9)-(num(b.s.roll)??1e9));
+  H.rows=[...H.rows].sort((a,b)=>(a.s.promoted?1:0)-(b.s.promoted?1:0)||b.n-a.n||(a.n?(Math.round((lp(b)-lp(a))*1e6)||b.top-a.top):(rk[a.s.id]??1e9)-(rk[b.s.id]??1e9))||(num(a.s.roll)??1e9)-(num(b.s.roll)??1e9));
   const card=r=>{
     const s=r.s,k=rk[s.id],p=overallOf(s.id),n=ro.filter(t=>calc(t,s.id).max>0).length,top=k!=null&&k<=3;
     const O=n=>n+(n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'})[n%10]||'th');
     const T=n=>`<span class="lbh-ct"><i>${n}</i> time${n===1?'':'s'}</span>`;
     const ab=r.n-r.top;
     const posT=`<span class="lbh-tag gold">🏆 In top 3 positions ${T(r.top)}</span>`+((r.top>0&&ab===0)?'':`<span class="lbh-tag on">In ${fn(lb.thr)}%+ list ${T(ab)}</span>`);
-    const tags=posT;
-    return `<div class="lbh-card${r.n?'':' none'}" data-q="${stuQ(s)}" onclick="openLbStu('${s.id}')" role="button" tabindex="0">${avatar(s,46)}<div class="lbh-in"><span class="nmt" dir="auto">${esc(s.name)}</span>${s.father?`<div class="il2"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></div>`:''}${tags?`<div class="lbh-tags">${tags}</div>`:''}</div><div class="lbh-nw"><span class="lbh-nl">On leaderboard</span><span class="lbh-n"><b>${r.n}</b><small>time${r.n===1?'':'s'}</small></span></div></div>`;
+    const tags=s.promoted?'<span class="pill pro">Promoted to Class 3</span>':posT;
+    return `<div class="lbh-card${r.n&&!s.promoted?'':' none'}" data-q="${stuQ(s)}" onclick="openLbStu('${s.id}')" role="button" tabindex="0">${avatar(s,46)}<div class="lbh-in"><span class="nmt" dir="auto">${esc(s.name)}</span>${s.father?`<div class="il2"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></div>`:''}${tags?`<div class="lbh-tags">${tags}</div>`:''}</div>${s.promoted?'':`<div class="lbh-nw"><span class="lbh-nl">On leaderboard</span><span class="lbh-n"><b>${r.n}</b><small>time${r.n===1?'':'s'}</small></span></div>`}</div>`;
   };
   return `<p class="mut" style="margin:0 2px 12px">Counted when a student was in the top 3 positions or at ${lb.thr}% and above in a test. Order: most leaderboard appearances first, equal appearances by marks in those tests, then by top 3 count · students never on the leaderboard come last, by class rank · ${H.total} test${H.total===1?'':'s'} in total.</p>`+
    `<div class="sbox lbh-s noprint">${ic('search',18)}<input type="search" id="sq_lbh" data-sel=".lbh-card" value="${esc(SQ.lbh||'')}" placeholder="Search student in leaderboard history…" oninput="SQ.lbh=this.value;flt(this);lbhNone()" autocomplete="off"></div>`+
@@ -3578,6 +3603,7 @@ function vLbStu(){
   const s=data.students.find(x=>x.id===selStudent);if(!s)return `<div class="empty">Student not found.</div>`;
   const H=lbHistory(),r=H.rows.find(x=>x.s.id===s.id)||{list:[],n:0,top:0};
   const lab=p=>p?['1st','2nd','3rd'][p-1]+' position':'Above '+lb.thr+'%';
+  if(s.promoted)return fullHead(s)+`<div class="card pad" style="text-align:center"><div class="h3s" style="margin-top:0">Leaderboard record</div><p class="mut" style="margin:0">This student was promoted to Class 3 and has not attended any test in this class, so there is no leaderboard record.</p></div>`;
   return fullHead(s)+`
    ${atTiles([['t2','Tests',H.total],['t0','On leaderboard',r.n],['t3','Top 3',r.top],['t4','Missed',H.total-r.n]])}
    <div class="h3s">Leaderboard appearances</div>`+(r.list.length?`<div class="card tw"><table><thead><tr><th class="l">Test</th><th>Date</th><th>Marks</th><th>%</th><th>Place</th></tr></thead><tbody>`+r.list.map(x=>`<tr><td class="l"><b>${esc(x.t.title)}</b></td><td>${esc(x.t.date?sdate(x.t.date):mlabel(x.t.month))}</td><td>${fn(x.got)} / ${x.max}</td><td>${pill(x.pct,fp(x.pct))}</td><td>${esc(lab(x.pos))}</td></tr>`).join('')+`</tbody></table></div>`:`<div class="empty">This student has not appeared on a leaderboard yet.</div>`);
