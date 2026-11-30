@@ -1259,8 +1259,14 @@ button.ym.t0 small,button.ym.t3 small,button.ym.t5 small{color:var(--mut);font-w
 .tpt-t{display:flex;flex-direction:column;line-height:1.15;min-width:0}
 .tpt-t small{font-size:13px;font-weight:700;color:var(--mut);margin-top:3px}
 .hlcnt{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 12px;margin-left:2px;border-radius:999px;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 8px 18px -8px #059669;vertical-align:middle;-webkit-text-fill-color:#fff}
+.pill.pro{color:#fff;background:linear-gradient(135deg,#be185d,#ec4899);border:0;font-weight:800;box-shadow:0 6px 14px -8px #db2777}
+.tdsec{display:flex;align-items:center;gap:10px;margin:22px 2px 12px;font-size:21px;font-weight:900;letter-spacing:-.01em}
+.tdsec::before{content:"";flex:none;width:6px;height:26px;border-radius:4px;background:var(--c)}
+.tdsec.p{--c:#16a34a;color:#15803d}.tdsec.f{--c:#dc2626;color:#b91c1c}.tdsec.a{--c:#64748b;color:var(--mut)}
+.tdn{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 10px;border-radius:99px;font-size:16px;font-weight:900;color:#fff;background:var(--c)}
+.tdn.pro{background:linear-gradient(135deg,#be185d,#ec4899);font-size:13.5px}
 </style>
-<script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=debug_error/exm=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_1?le=scs,fedcm_migration_mod" async=""></script><script src="https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0?le=scs,fedcm_migration_mod" async=""></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://apis.google.com/js/api.js?onload=__iframefcb613213" type="text/javascript" charset="UTF-8" gapi_processed="true"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script></head>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://apis.google.com/js/api.js?onload=__iframefcb613213" type="text/javascript" charset="UTF-8"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script></head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="app">
@@ -1886,7 +1892,7 @@ function testListSheet(id){
   sheetList(esc(t.title),`${esc(sdate(t.date))} · ${I.part.length}/${I.rows.length} took part · ${I.pass.length} passed · ${I.fail.length} failed`,[
    {h:`Failed (${I.fail.length})`,rows:I.fail.map(r=>({...rowOf(r,failTag(r)),cls:'fail'})),empty:'Nobody failed.'},
    {h:`Passed (${I.pass.length})`,rows:I.pass.map(r=>rowOf(r)),empty:'Nobody passed.'},
-   {h:`Absent from test (${I.non.length})`,rows:I.non.map(r=>({s:r.s,cls:'fail',r:'<span class="pill t5">Absent from test</span>'})),empty:'Everyone took part.'}]);
+   {h:`Absent from test (${I.non.length})`,rows:I.non.map(r=>({s:r.s,cls:'fail',r:r.s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<span class="pill t5">Absent from test</span>'})),empty:'Everyone took part.'}]);
 }
 function vTests(){
   const ts=testsOf(selMonth),n=studs().length;
@@ -1904,13 +1910,17 @@ function vTestDetail(){
   return (H?'':`<div class="gstats">${tile(I.rows.length,'Total students','t2')}${tile(I.part.length,'Participants','sky')}${tile(I.pass.length,'Passed','t0')}${tile(I.fail.length,'Failed','t5')}</div>`)+
    `<div class="tdtools noprint"><label class="f">Test · ${esc(mlabel(t.month))}<select onchange="tdId=this.value;render()">${testsOf(t.month).map(opt).join('')}</select></label>${sbox('td','#tdb .sr3','Search student…')}</div>
    <div class="only-print" style="margin-bottom:8px"><b>${esc(t.title)}</b>${t.date?' · '+esc(sdate(t.date)):''}</div>
-   <div class="sr3list" id="tdb">`+
-   [...st].sort((a,b)=>{const x=calc(t,a.id),y=calc(t,b.id),px=x.max>0?x.pct:-1,py=y.max>0?y.pct:-1;return py-px}).map(s=>{const c=calc(t,s.id),took=c.max>0,attr=` data-q="${stuQ(s)}"`;
-     if(!took){const rkv=ovR[s.id],ma=attStat(s.id,mDays).A;
-       const rmk=stuRemark(s.id);
-       return sCard(s,{attr,cls:'absr',call:true,rk:(!H&&rkv!=null)?rkv+'/'+st.length:null,rl:'Class Rank',rp:true,right:'<span class="pill tn">Absent</span>',rem:`${rmk?`<div class="rmtxt" style="color:var(--${rmk.cls}f)">${rmk.txt}</div>`:''}<div class="il4"><span class="mo">This month</span><span class="cp a">Absent <b>${ma}</b></span></div>`})}
-     return sCard(s,{attr,cls:(isBad(c.pct)?'fail':'')+' tr3',stamp:esc(remarkOf(c.pct))+(/fail|improv/i.test(remarkOf(c.pct))?'':' result'),stampc:`var(--${tc(c.pct)==='tn'?'mut':tc(c.pct)+'f'})`,right:marksR(c,H||tr[s.id]==null?null:tr[s.id]+'/'+np),});
-   }).join('')+
+   <div id="tdb">`+(()=>{
+     const card=s=>{const c=calc(t,s.id),took=c.max>0,attr=` data-q="${stuQ(s)}"`;
+       if(!took){const rkv=ovR[s.id],ma=attStat(s.id,mDays).A,rmk=stuRemark(s.id);
+         return sCard(s,{attr,cls:'absr',call:true,rk:(!H&&rkv!=null)?rkv+'/'+st.length:null,rl:'Class Rank',rp:true,right:s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<span class="pill tn">Absent</span>',rem:`${rmk?`<div class="rmtxt" style="color:var(--${rmk.cls}f)">${rmk.txt}</div>`:''}<div class="il4"><span class="mo">This month</span><span class="cp a">Absent <b>${ma}</b></span></div>`})}
+       return sCard(s,{attr,cls:(isBad(c.pct)?'fail':'')+' tr3',stamp:esc(remarkOf(c.pct))+(/fail|improv/i.test(remarkOf(c.pct))?'':' result'),stampc:`var(--${tc(c.pct)==='tn'?'mut':tc(c.pct)+'f'})`,right:marksR(c,H||tr[s.id]==null?null:tr[s.id]+'/'+np),});};
+     const took=s=>calc(t,s.id).max>0,byPct=(a,b)=>calc(t,b.id).pct-calc(t,a.id).pct;
+     const pass=st.filter(s=>took(s)&&!isBad(calc(t,s.id).pct)).sort(byPct),fail=st.filter(s=>took(s)&&isBad(calc(t,s.id).pct)).sort(byPct);
+     const promo=st.filter(s=>!took(s)&&s.promoted),absn=st.filter(s=>!took(s)&&!s.promoted);
+     const sec=(cls,title,n,extra,list)=>list.length?`<div class="h3s tdsec ${cls}">${title}<span class="tdn">${n}</span>${extra||''}</div><div class="sr3list">${list.map(card).join('')}</div>`:'';
+     return sec('p','Passed',pass.length,promo.length?`<span class="tdn pro">+${promo.length} Promoted</span>`:'',[...pass,...promo])+sec('f','Failed',fail.length,'',fail)+sec('a','Absent from test',absn.length,'',absn);
+   })()+
    `</div>${act?`<div class="tact noprint">${act}</div>`:''}<button class="btn wfull noprint" style="margin-top:10px" onclick="window.print()">${ic('print',18)} Print</button>`;
 }
 /* ---- subject-wise test list ---- */
@@ -1987,7 +1997,7 @@ function vSMonth(){
   }
   cal+='</div><div class="legend"><span><i class="ad P">✓</i> Passed</span><span><i class="ad A">✕</i> Failed</span><span><i class="ad L">M</i> Missed</span></div>';
   const list=ts.map(t=>{const c=calc(t,s.id),took=c.max>0;
-    return `<div class="mtest"><div class="nm"><b>${esc(t.title)}</b><small>${esc(sdate(t.date))||'No date'}</small></div>${took?`<div class="tmk"><b class="${isBad(c.pct)?'bad':''}">${fn(c.got)} / ${c.max}</b>${pill(c.pct,fp(c.pct))}</div><div class="mrm"><span class="pill rmk ${tc(c.pct)}">${esc(remarkOf(c.pct))}</span></div>`:'<div class="tmk"><span class="pill t3">Missed</span></div>'}</div>`}).join('');
+    return `<div class="mtest"><div class="nm"><b>${esc(t.title)}</b><small>${esc(sdate(t.date))||'No date'}</small></div>${took?`<div class="tmk"><b class="${isBad(c.pct)?'bad':''}">${fn(c.got)} / ${c.max}</b>${pill(c.pct,fp(c.pct))}</div><div class="mrm"><span class="pill rmk ${tc(c.pct)}">${esc(remarkOf(c.pct))}</span></div>`:`<div class="tmk">${s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<span class="pill t3">Missed</span>'}</div>`}</div>`}).join('');
   return stuHead(s,overallOf(s.id),null,true,false)+`
    <label class="f noprint" style="margin-bottom:12px">Select month<select onchange="smSt.mo=this.value;render()">${mos.map(x=>`<option value="${x}" ${x===k?'selected':''}>${esc(mlabel(x))}</option>`).join('')}</select></label>
    <div class="card pad" style="margin-bottom:14px"><div class="calnav" style="justify-content:center"><b>${esc(mlabel(k))}</b></div>
@@ -2018,10 +2028,10 @@ let D=null;
 function openTest(key,id){
   if(RO)return;
   const old=id&&data.tests.find(x=>x.id===id);
-  if(old){D={id:old.id,month:old.month,title:old.title,date:old.date,marks:JSON.parse(JSON.stringify(old.marks)),abs:Object.assign({},old.abs||{}),subs:old.subjects.map(s=>({k:s.k,name:s.name,max:s.max,on:true}))}}
+  if(old){D={id:old.id,month:old.month,title:old.title,date:old.date,marks:JSON.parse(JSON.stringify(old.marks)),abs:Object.assign({},old.abs||{}),subs:old.subjects.map(s=>({k:s.k,name:s.name,max:s.max,on:true}))};data.students.forEach(x=>{if(x.promoted&&!(D.marks[x.id]&&Object.keys(D.marks[x.id]).length))D.abs[x.id]=true})}
   else{
     const d=today().slice(0,7)===key?today():(key==='prev'?'':key+'-01');
-    D={id:uid(),month:key,title:key==='prev'?'Previous Exam':'Routine Test',date:d,marks:{},abs:{},subs:S().subjects.map(s=>({k:uid(),name:s.name,max:s.max,on:true}))};
+    D={id:uid(),month:key,title:key==='prev'?'Previous Exam':'Routine Test',date:d,marks:{},abs:Object.fromEntries(data.students.filter(x=>x.promoted).map(x=>[x.id,true])),subs:S().subjects.map(s=>({k:uid(),name:s.name,max:s.max,on:true}))};
   }
   drawModal();
 }
@@ -2054,7 +2064,7 @@ function isDone(sid){if(D.abs[sid])return true;const on=D.subs.filter(s=>s.on);i
 function rowHtml(s,o){
   const on=D.subs.filter(x=>x.on),q=stuQ(s);
   const nm=`<td class="l stk">${esc(s.name)}</td>`;
-  if(D.abs[s.id])return `<tr id="r_${s.id}" data-q="${q}" data-o="${o}">${nm}<td colspan="${on.length+2}"><span class="pill t5">Absent from test</span></td><td><button class="btn sm" onclick="undoAbs('${s.id}')">Undo</button></td></tr>`;
+  if(D.abs[s.id])return `<tr id="r_${s.id}" data-q="${q}" data-o="${o}">${nm}<td colspan="${on.length+2}">${s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<span class="pill t5">Absent from test</span>'}</td><td><button class="btn sm" onclick="undoAbs('${s.id}')">${s.promoted?'Add marks':'Undo'}</button></td></tr>`;
   return `<tr id="r_${s.id}" data-q="${q}" data-o="${o}">${nm}`+on.map(x=>{const v=(D.marks[s.id]||{})[x.k];
     return `<td><input type="number" inputmode="decimal" step="any" min="0" data-s="${s.id}" data-k="${x.k}" value="${v==null?'':v}" oninput="setMark(this)" onchange="chk('${s.id}')" onkeydown="enterNext(event,this)"></td>`}).join('')+
    `<td id="t_${s.id}"></td><td id="p_${s.id}"></td><td><button class="btn sm red absb" onclick="markAbs('${s.id}')">Absent</button></td></tr>`;
@@ -2148,13 +2158,14 @@ function openStuEditor(id){
     <label class="f">Father's name<input id="seFather" value="${esc(s.father||'')}" dir="auto"></label>
     <label class="f">Parent phone<input id="sePhone" type="tel" inputmode="tel" value="${esc(s.phone||'')}"></label>
     <label class="f">Avatar<select id="seGender"><option value="girl" ${s.gender==='girl'?'selected':''}>Girl</option><option value="boy" ${s.gender==='boy'?'selected':''}>Boy</option><option value="" ${!s.gender?'selected':''}>Initial only</option></select></label>
+    <label class="f">Class status<select id="sePromo"><option value="" ${!s.promoted?'selected':''}>In Class 2</option><option value="1" ${s.promoted?'selected':''}>Promoted to Class 3</option></select></label>
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn pri" onclick="saveStuEditor('${id}')">✓ Save</button><button class="btn" onclick="closeModal();openStudent('${id}')">${ic('chart',16)} View report</button><span class="sp"></span><button class="btn red" onclick="closeModal();delStu('${id}')">Remove</button></div></div></div>`;
 }
 function saveStuEditor(id){
   const s=data.students.find(x=>x.id===id);if(!s)return;
   const n=$('seName').value.trim();if(!n){alert('Please type the student name.');return}
-  s.name=n;s.father=$('seFather').value.trim();s.phone=$('sePhone').value.trim();s.gender=$('seGender').value;
+  s.name=n;s.father=$('seFather').value.trim();s.phone=$('sePhone').value.trim();s.gender=$('seGender').value;s.promoted=$('sePromo').value==='1';
   persist();closeModal();render();toast('Student saved');
 }
 function editStu(id,f,v){const s=data.students.find(x=>x.id===id);s[f]=f==='roll'?(num(v)??v):v.trim();persist();render()}
@@ -2386,7 +2397,7 @@ function attDayRow(s,c){
   const dk=at.date,pre=dk===today()?'Today ':dk===dAdd(today(),-1)?'Yesterday ':'',rm=stuRemark(s.id);
   const rmkTag=rm?`<span class="dtag rmk" style="--dc:var(--${rm.cls}f)">${rm.txt}</span>`:'';
   const rkCol=rk!=null?`<div class="ds"><small>Class Rank</small><span class="rktag">${rk}<small>/${data.students.length}</small></span></div>`:'';
-  const lastBlk=t||rkCol?`<div class="dsg dsg-l"><span class="dsg-c">${t?'Last test':'Ranking'}</span><div class="dsg-r">${t?(lt&&lt.max>0?`<div class="ds"><small>Marks</small><span class="mkl">${fn(lt.got)} / ${lt.max}</span></div><div class="ds"><small>%age</small>${pill(lt.pct,fp(lt.pct))}</div>`:`<div class="ds"><small>Result</small><span class="pill tn">Absent</span></div>`):''}${rkCol}</div></div>`:'';
+  const lastBlk=t||rkCol?`<div class="dsg dsg-l"><span class="dsg-c">${t?'Last test':'Ranking'}</span><div class="dsg-r">${t?(lt&&lt.max>0?`<div class="ds"><small>Marks</small><span class="mkl">${fn(lt.got)} / ${lt.max}</span></div><div class="ds"><small>%age</small>${pill(lt.pct,fp(lt.pct))}</div>`:`<div class="ds"><small>Result</small>${s.promoted?'<span class="pill pro">Promoted</span>':'<span class="pill tn">Absent</span>'}</div>`):''}${rkCol}</div></div>`:'';
   const monBlk=`<div class="dsg dsg-m"><span class="dsg-c">This month</span><div class="dsg-r"><div class="ds"><small>Absent</small><span class="cp a"><b>${a.A}</b></span></div></div></div>`;
   return `<div class="dayrow dr2${rm?' hasrm':''} ${abs?'abs':c==='L'?'lv':'pre'}" onclick="if(!event.target.closest('a'))openAtt('${s.id}')">${rmkTag}<div class="dr-top">${rk!=null&&rk<=3?crownAv(s,36,rk-1):avatar(s,36)}<div class="dr-id"><b class="dr-nm" dir="auto">${esc(s.name)}</b>${s.father?`<div class="il2"><b class="so">${s.gender==='girl'?'D/O':'S/O'}</b><span dir="auto">${esc(s.father)}</span></div>`:''}</div></div><div class="dr-stats">${lastBlk}${monBlk}</div>${abs&&s.phone&&(!RO||HEAD)?`<div class="cf3">${callRow(s)}</div>`:''}</div>`;
 }
@@ -3689,7 +3700,6 @@ function boot(){
 }
 boot();
 </script>
-
 
 
 </body></html>
