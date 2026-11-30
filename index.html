@@ -1270,8 +1270,8 @@ button.ym.t0 small,button.ym.t3 small,button.ym.t5 small{color:var(--mut);font-w
 .recc.recpro{cursor:default}.recc.recpro:active{transform:none}
 .recc.recpro>b{font-size:16px;line-height:1.3;margin-top:6px}
 .recc.recpro .rcm{font-size:11px;font-weight:600;line-height:1.4;margin-top:4px;opacity:.9}
-.lbh-pr{width:auto;max-width:96px}
-.lbh-pr .pill{white-space:normal;text-align:center;line-height:1.2;padding:6px 10px;font-size:11.5px}
+.lbh-pr{width:auto;max-width:none;flex:none}
+.lbh-pr .pill,.cscore .pill.pro{white-space:nowrap;text-align:center;line-height:1.2;padding:5px 10px;font-size:11px}
 /* PDF of student lists: same look as the app (phone-width cards), no stamp / Fail tag / crown */
 @media print{
  .sr3 .stamp,.sr3 .htag.nop,.sr3 .cf3{display:none!important}
@@ -1565,7 +1565,7 @@ function chrome(){
   const bn=RO?[['dash','home','Home'],['attendance','cal','Attendance'],['monthly','chart','Testing'],...(hc()?[]:[['leader','trophy','Leaders']])]:[['dash','home','Home'],['marks','edit','Marks'],['attendance','cal','Attendance'],['monthly','chart','Testing']];
   $('bnav').innerHTML=bn.map(([v,i,l])=>`<button class="${navOn(v)?'on':''}" onclick="navTap('${v}')">${ic(i,22)}${l}</button>`).join('')+
    `<button onclick="drawer(true)">${ic('menu',22)}More</button>`;
-  $('foot').textContent=RO?'Read-only results · Updated '+(data.viewer.exportedAt||''):'Changes are saved on this phone automatically · Check Data &amp; Sync before updating the website';
+  $('foot').textContent=RO?'Read-only results · Updated '+(data.viewer.exportedAt||''):'Changes are saved on this phone automatically · Check Data & Sync before updating the website';
   badge();
 }
 function render(){
@@ -1827,7 +1827,7 @@ function compList(){
       <span class="crank">${x.r??'–'}</span>
       <span class="cav">${top?`<span class="crown">${CROWN}</span>`:''}${avatar(s,44)}${star?`<span class="cstarm">${ic('star',11)}</span>`:''}</span>
       <span class="cinfo"><span class="cname" dir="auto">${esc(s.name)}</span>${s.father?`<span class="cfather"><i>${s.gender==='girl'?'D/O':'S/O'}</i> <bdi>${esc(s.father)}</bdi></span>`:''}${badge}</span>
-      <span class="cscore">${x.p==null?'<small>No result</small>':`<b class="cr-pct">${fp(x.p)}</b><small>${x.n}/${ro.length} test${ro.length>1?'s':''}</small>`}</span>
+      <span class="cscore">${x.p==null?(s.promoted?'<span class="pill pro">Promoted to Class 3</span>':'<small>No result</small>'):`<b class="cr-pct">${fp(x.p)}</b><small>${x.n}/${ro.length} test${ro.length>1?'s':''}</small>`}</span>
       <span class="cbar"><i style="width:${Math.max(0,Math.min(100,x.p||0))}%"></i></span></button>`}).join('');
   return `<section class="comp"><div class="comp-h"><span class="comp-ic">${ic('trophy',22)}</span><div><b>Class competition ranking</b><small>All ${ro.length} test${ro.length===1?'':'s'} · ${data.students.length} students · updates automatically</small></div></div><div class="crule"><b>How rank is decided</b><ul><li><b>Percentage</b> = marks obtained ÷ total marks of the tests the student took × 100.</li><li>Higher percentage gets a higher rank. Same percentage gets the same rank.</li><li>Missed tests do not lower the percentage. In a tie, the student with more tests is listed first.</li></ul></div><div class="clist">${rows}</div></section>`;
 }
